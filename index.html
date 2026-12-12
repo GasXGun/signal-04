@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>零時電台 II ｜ 逆光航線</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#080b18"><title>零時電台 II ｜ 逆光航線</title>
 <style>
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#222548,#080b18 80%);color:#f6f5ff;margin:auto;max-width:1120px;padding:1.5vw;font:16px/1.5 system-ui,sans-serif;min-height:100vh}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2,p{margin:0}h1{font-size:clamp(18px,3vw,30px);letter-spacing:3px}b,small{color:#8df1dc;font: bold 13px monospace;letter-spacing:2px}button,a{cursor:pointer;background:#202640;color:#fff;border:1px solid #42486b;padding:9px 14px;border-radius:9px;font:inherit;text-decoration:none;touch-action:manipulation}button:hover{filter:brightness(1.25)}section{position:relative;margin:14px 0;border-radius:18px;overflow:hidden;border:1px solid #53547a}canvas{width:100%;display:block;touch-action:none}#overlay{position:absolute;inset:0;background:linear-gradient(90deg,#070d22ef,transparent);padding:5%;display:flex;flex-direction:column;justify-content:center;align-items:start}#overlay:empty{display:none}h2{font-size:clamp(24px,5vw,66px);letter-spacing:5px;font-style:italic}p{max-width:520px;margin:8px 0 16px;color:#dbdef9}#overlay button{background:#96f5de;color:#122035;font-weight:bold;margin:3px}nav button{flex:1;min-width:0;position:relative;text-align:left;padding:0;overflow:hidden;color:var(--c);font-weight:bold}nav svg{height:auto;width:40%;float:left}nav span{display:block;padding-top:6%}nav small{display:block;color:white;letter-spacing:0}nav .on{border-color:var(--c);background:linear-gradient(105deg,#323555,#11182d);box-shadow:inset 0 -3px var(--c)}footer{margin-top:10px;color:#bbc1e4;font-size:14px}#skill{background:#8ff4dc;color:#0e1932;font-weight:bold}#bio{flex:1}dialog{background:#171c34;color:white;border:1px solid #677298;border-radius:15px;max-width:min(90%,560px)}dialog::backdrop{background:#050818ce}@media(max-width:750px){body{font-size:12px}button,a{padding:6px}nav{gap:4px}nav svg{width:100%;float:none;display:block}nav button{text-align:center}nav span{padding:0}small,nav small,b{font-size:10px}header b{display:none}#overlay{padding:3%}p{margin:3px 0}footer{font-size:11px}section{margin:6px 0}}@media(max-height:500px) and (orientation:landscape){body{max-width:155vh;padding:0;margin-left:0}header,nav svg,#bio{display:none}nav,footer{position:absolute;right:1%;top:10%;width:13%;flex-direction:column}nav button{width:100%;padding:4px}footer{top:72%}section{margin:0}nav button{flex:auto}nav span{padding:0}nav small{display:none}}
 
@@ -38,8 +38,40 @@ footer{position:static;grid-column:1;grid-row:1;width:100%;display:flex;flex-dir
 nav svg{background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--c) 42%,transparent),transparent 80%)}
 @media(max-width:600px){#overlay h2{font-size:clamp(16px,5vw,24px)}#overlay p{font-size:11px;line-height:1.25}#overlay button{min-height:36px}#overlay b{font-size:9px}#overlay .hero{top:3%}}
 @media(orientation:portrait){#bio{grid-row:1}}
+
+/* Use the visible viewport even when the browser does not support native fullscreen. */
+body{padding-left:max(1.5vw,env(safe-area-inset-left));padding-right:max(1.5vw,env(safe-area-inset-right))}
+#fullscreenBtn{white-space:nowrap}
+body.immersive{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;max-width:none;margin:0;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:5px;overflow:auto}
+body.immersive section{grid-area:2/1;width:100%;height:100%;min-height:0;margin:0;display:grid;place-items:center;background:#080b18}
+body.immersive canvas{width:100%;height:100%;min-height:0;object-fit:contain}
+body.immersive nav{grid-area:3/1}
+body.immersive nav button{position:relative;height:auto;min-height:38px}
+body.immersive nav svg{float:left;width:38px;height:38px}
+body.immersive footer{grid-area:4/1;margin:0}
+body.immersive #bio{display:none}
+@media(max-width:600px) and (orientation:portrait){
+  body.immersive header h1{font-size:14px}
+  body.immersive header button{padding:3px 5px;min-height:38px;font-size:12px}
+  body.immersive nav svg{float:none;margin:auto;width:28px;height:28px}
+  body.immersive nav small{display:none}
+  body.immersive #pad{width:min(27vw,13dvh)}
+  body.immersive footer button{height:clamp(44px,8dvh,68px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+  body.immersive{grid-template-columns:minmax(74px,15%) minmax(0,1fr) minmax(74px,15%);grid-template-rows:auto minmax(0,1fr)}
+  body.immersive header{position:static;grid-area:1/1/2/4;width:100%;text-align:right}
+  body.immersive header button{min-height:32px;padding:3px 8px}
+  body.immersive section{grid-area:2/2}
+  body.immersive nav{grid-area:2/3;align-self:center}
+  body.immersive nav svg{display:none}
+  body.immersive nav button{min-height:0;height:clamp(30px,16dvh,60px)}
+  body.immersive footer{grid-area:2/1;margin:0;align-self:center}
+  body.immersive footer button{height:clamp(40px,14dvh,65px)}
+  body.immersive #pad{width:min(100%,26dvh)}
+}
 </style>
-<header><h1>零時電台 II <b> SIGNAL / 04</b></h1><div><button id=audioBtn>音效 關</button> <button onclick="help()">說明</button> <button onclick="pause()">暫停</button></div></header>
+<header><h1>零時電台 II <b> SIGNAL / 04</b></h1><div><button id=audioBtn>音效 關</button> <button id="fullscreenBtn" type="button" aria-pressed="false">全屏</button> <button onclick="help()">說明</button> <button onclick="pause()">暫停</button></div></header>
 <section><canvas id=screen width=1000 height=540></canvas><div id=overlay></div></section>
 <nav id=crew></nav><footer><div id="pad" aria-label="移動搖桿"><i></i></div><div id=bio></div><button onclick="dash()">衝刺</button><button id=skill onclick="special()">技能</button></footer>
 <dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3>手機用左側搖桿移動，右側按鈕施放技能或衝刺，點角色換人。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，P 暫停。<p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><button onclick="$('manual').close()">關閉</button> <a href="classic.html">回合制原版</a></dialog>
@@ -136,8 +168,14 @@ rect(0,0,1000,42,'#080c22ce');label('0'+(z+1)+'  '+zone[z],16,27);rect(160,15,20
 rect(0,507,1000,33,'#080c22cc');label(T<until?line:kit[id],16,530,c);label('衝刺 '+(blink>0?blink.toFixed(1):'READY')+'　'+(boost>0?'暴走 '+boost.toFixed(1):slow>0?'緩速 '+slow.toFixed(1):'技能 '+(cd[id]?cd[id].toFixed(1):'READY')),754,530)
 }
 onkeydown=e=>{if($('manual').open||$('gallery').open)return;keys[e.code]=1;if(e.code=='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;if(e.code=='KeyP')pause();if(e.code=='Space')special();if(e.key=='Shift')dash();if(/^[1234]$/.test(e.key))choose(+e.key-1)}
-onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={};if(mode=='run')pause()}
-function point(e){let r=cv.getBoundingClientRect();drag={x:(e.clientX-r.left)*1000/r.width,y:(e.clientY-r.top)*540/r.height}}
+onkeyup=e=>keys[e.code]=0;
+window.addEventListener('blur',()=>{keys={}});
+function point(e){
+  const r=cv.getBoundingClientRect(), scale=Math.min(r.width/cv.width,r.height/cv.height);
+  if(!scale)return;
+  const left=r.left+(r.width-cv.width*scale)/2, top=r.top+(r.height-cv.height*scale)/2;
+  drag={x:(e.clientX-left)/scale,y:(e.clientY-top)/scale};
+}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);point(e)};cv.onpointermove=e=>{if(drag)point(e)};cv.onlostpointercapture=()=>drag=null
 
 const pad=$('pad');let stick=null
@@ -146,7 +184,38 @@ function releaseStick(){stick=null;pad.firstChild.style.transform=''}
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);moveStick(e)}
 pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))moveStick(e)}
 pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=releaseStick
-window.addEventListener('blur',releaseStick)
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)return;
+  keys={};drag=null;releaseStick();
+  if(mode==='run')pause();
+});
+const fullscreenButton=$('fullscreenBtn');
+const fullscreenRoot=document.documentElement;
+const nativeFullscreen=()=>document.fullscreenElement===fullscreenRoot;
+function setImmersive(on){
+  document.body.classList.toggle('immersive',on);
+  fullscreenButton.textContent=on?'退出全屏':'全屏';
+  fullscreenButton.setAttribute('aria-pressed',String(on));
+}
+let usedNativeFullscreen=false;
+fullscreenButton.onclick=async()=>{
+  if(nativeFullscreen()){
+    if(typeof document.exitFullscreen==='function'){
+      try{await document.exitFullscreen()}catch{return}
+    }
+    if(!nativeFullscreen())setImmersive(false);
+    return;
+  }
+  const on=!document.body.classList.contains('immersive');
+  setImmersive(on);
+  if(on&&document.fullscreenEnabled&&typeof fullscreenRoot.requestFullscreen==='function'){
+    try{await fullscreenRoot.requestFullscreen()}catch{/* Keep the large-screen layout on iPhone and embedded browsers. */}
+  }
+};
+document.addEventListener('fullscreenchange',()=>{
+  if(nativeFullscreen()){usedNativeFullscreen=true;setImmersive(true)}
+  else if(usedNativeFullscreen){usedNativeFullscreen=false;setImmersive(false)}
+});
 let last=0;function frame(ms){let d=Math.min(.033,(ms-last)/1000);last=ms;if(mode=='run'||mode=='title'){T+=d;if(mode=='run')update(d);draw();for(let i=0;i<4;i++){let s=cd[i]?cd[i].toFixed(1)+' s':kit[i].split(' · ')[1];if($('c'+i).textContent!=s)$('c'+i).textContent=s}}requestAnimationFrame(frame)}
 home();requestAnimationFrame(frame)
 if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
