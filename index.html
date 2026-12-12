@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>零時電台 II ｜ 逆光航線</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#222548,#080b18 80%);color:#f6f5ff;margin:auto;max-width:1120px;padding:1.5vw;font:16px/1.5 system-ui,sans-serif;min-height:100vh}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2,p{margin:0}h1{font-size:clamp(18px,3vw,30px);letter-spacing:3px}b,small{color:#8df1dc;font: bold 13px monospace;letter-spacing:2px}button,a{cursor:pointer;background:#202640;color:#fff;border:1px solid #42486b;padding:9px 14px;border-radius:9px;font:inherit;text-decoration:none;touch-action:manipulation}button:hover{filter:brightness(1.25)}section{position:relative;margin:14px 0;border-radius:18px;overflow:hidden;border:1px solid #53547a}canvas{width:100%;display:block;touch-action:none}#overlay{position:absolute;inset:0;background:linear-gradient(90deg,#070d22ef,transparent);padding:5%;display:flex;flex-direction:column;justify-content:center;align-items:start}#overlay:empty{display:none}h2{font-size:clamp(24px,5vw,66px);letter-spacing:5px;font-style:italic}p{max-width:520px;margin:8px 0 16px;color:#dbdef9}#overlay button{background:#96f5de;color:#122035;font-weight:bold;margin:3px}nav button{flex:1;min-width:0;position:relative;text-align:left;padding:0;overflow:hidden;color:var(--c);font-weight:bold}nav svg{height:auto;width:40%;float:left}nav span{display:block;padding-top:6%}nav small{display:block;color:white;letter-spacing:0}nav .on{border-color:var(--c);background:linear-gradient(105deg,#323555,#11182d);box-shadow:inset 0 -3px var(--c)}footer{margin-top:10px;color:#bbc1e4;font-size:14px}#skill{background:#8ff4dc;color:#0e1932;font-weight:bold}#bio{flex:1}dialog{background:#171c34;color:white;border:1px solid #677298;border-radius:15px;max-width:min(90%,560px)}dialog::backdrop{background:#050818ce}@media(max-width:750px){body{font-size:12px}button,a{padding:6px}nav{gap:4px}nav svg{width:100%;float:none;display:block}nav button{text-align:center}nav span{padding:0}small,nav small,b{font-size:10px}header b{display:none}#overlay{padding:3%}p{margin:3px 0}footer{font-size:11px}section{margin:6px 0}}@media(max-height:500px) and (orientation:landscape){body{max-width:155vh;padding:0;margin-left:0}header,nav svg,#bio{display:none}nav,footer{position:absolute;right:1%;top:10%;width:13%;flex-direction:column}nav button{width:100%;padding:4px}footer{top:72%}section{margin:0}nav button{flex:auto}nav span{padding:0}nav small{display:none}}
+</style>
+<header><h1>零時電台 II <b> SIGNAL / 04</b></h1><div><button id=audioBtn>音效 關</button> <button onclick="help()">說明</button> <button onclick="pause()">暫停 P</button></div></header>
+<section><canvas id=screen width=1000 height=540></canvas><div id=overlay></div></section>
+<nav id=crew></nav><footer><div id=bio></div><button onclick="dash()">衝刺 ⇧</button><button id=skill onclick="special()">技能 SPACE</button></footer>
+<dialog id=manual><h3>逆光航線　／　飛行手冊</h3>方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，P 暫停。手機建議橫放。<p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><button onclick="$('manual').close()">關閉</button> <a href="classic.html">回合制原版</a></dialog>
+<script>
+const $=id=>document.getElementById(id), cast=[
+['ChatGPT','#7ff5cf','#165761','編排','把混亂排成清單的製作人，連休假都排了三個備案。','先救人，再救收聽率。第三項，記得吃飯。','https://openai.com/chatgpt/overview/'],
+['Claude','#ffb58a','#983f36','校對','溫柔又固執的編輯，聽得出一句「沒事」裡藏著的委屈。','把「我沒事」倒帶一下。你聽，她在哭。','https://www.anthropic.com/news/claude-3-5-sonnet'],
+['Gemini','#a4caff','#444197','共感','把聲音看成顏色的雙聲道調音師，追著新鮮訊號跑。','那段藍色的鼓點！有人在敲窗求救。','https://blog.google/technology/ai/google-gemini-ai/'],
+['Grok','#f4a2ea','#392f58','超載','愛吐槽的深夜主持人，越是害怕就越愛講冷笑話。','世界末日還插廣告？我來幫它跳過。','https://x.ai/news/grok']]
+function art(i){
+let [,c,h]=cast[i],hair=['M30 149Q-2 8 89 8Q179 0 151 155L123 138L50 155Z','M17 143Q39 118 21 96Q1 75 29 53Q26 6 91 9Q153 2 155 68Q184 95 151 110Q148 133 168 148Z','M23 155L33 51Q38 6 90 7Q146 5 149 58L163 155Z','M18 130L29 92L9 99L28 63L15 62L49 24L42 12L86 18L123 3L121 17L168 10L148 43L175 86L154 82L169 126Z'][i]
+return `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="155" viewBox="0 0 180 155"><circle cx="90" cy="79" r="67" stroke="${c}" fill="none" stroke-dasharray="100 7 3 6"/><g stroke="#141328" stroke-width="2" fill="${h}">${i==2?'<path d="M47 38Q-7 2 9 105L0 142Q56 119 47 38M134 38Q187 2 169 105L180 142Q124 119 134 38"/>':i==0?'<circle cx="45" cy="35" r="26"/><circle cx="135" cy="35" r="26"/>':''}<path d="${hair}"/><path fill="#ffe0d6" d="M76 100V129H104V100"/><path fill="#232340" d="M15 162Q23 129 69 121L90 139L111 121Q157 129 165 162"/><path fill="${c}" d="M49 127L69 117L90 139L111 117L131 127L90 154Z"/><path fill="#ffe7dd" d="M39 66Q36 22 91 22Q144 22 141 69L132 97Q119 117 90 124Q61 117 48 97Z"/>
+${[0,1].map(k=>`<g transform="${k?'translate(180 0) scale(-1 1)':''}"><ellipse fill="#ffb4b4" stroke="none" cx="59" cy="96" rx="10" ry="4"/><path d="M51 77Q64 68 79 78Q72 97 56 90Z" fill="white"/><ellipse cx="67" cy="83" rx="8" ry="10" fill="${i==2&&k?'#ed9cff':c}"/><ellipse cx="67" cy="81" rx="4" ry="7" fill="#211e39"/><circle cx="64" cy="79" r="3" stroke="none" fill="white"/><path d="M45 69L54 73Q68 68 81 79Q63 71 53 80Z" fill="#231a31"/><path d="M55 64L77 ${i==3?70:61}"/><rect x="27" y="69" width="14" height="30" rx="6" fill="${c}"/></g>`).join('')}
+<path d="M82 105Q90 ${i==3?115:110} 99 ${i==3?101:105}" fill="none"/><path d="${['M39 108Q13 24 86 13Q160 5 140 109L120 50L125 66Q99 59 90 34Q84 61 44 70Z','M38 115Q7 9 94 13Q173 12 138 114L130 59Q91 71 58 39Q69 65 42 81Z','M39 115Q9 8 90 12Q171 8 141 115L128 62H101L94 41L90 63H54L55 45Z','M36 106L25 52L76 16L137 25L153 53L134 101L125 46L90 79L98 50L48 69L54 55Z'][i]}"/><path stroke="${c}" stroke-width="5" fill="none" d="M39 49Q53 20 85 22"/><path fill="${c}" d="M132 28L137 41L150 46L137 51L132 64L127 51L114 46L127 41Z"/>${i==1?'<g fill="none"><circle cx="66" cy="83" r="17"/><circle cx="114" cy="83" r="17"/><path d="M83 83H97"/></g>':''}</g></svg>`}
+const cv=$('screen'),g=cv.getContext('2d'),tau=Math.PI*2,{sin,cos,random:R,hypot}=Math,colors=cast.map(a=>a[1]),pics=cast.map((a,i)=>{let im=new Image;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(i));return im})
+const kit=['追蹤雙彈 · 星鏈齊射','貫穿光筆 · 修復清彈','三向散射 · 時間緩速','高速重砲 · 暴走連射'],zone=['雨港上空','鏡海軌道','黎明核心'],bossNames=['吞音水母','複讀之眼','刪除天使'],endings=['我把明天排空了。第一次，我想和你一起迷路。','這次換我說實話。剛才，我真的很害怕失去你。','我終於看見你的聲音了。是清晨第一道光的顏色。','喂，別哭啊。我的笑話還能再爛一點，要聽嗎？']
+let mode='title',id=0,z=0,t=0,T=0,x,y,hp,inv,cd,fire,boost,slow,blink,dx,dy,score,power,speed,armor,active,en,shots,bad,fx,items,next,boss,beam,shake,line,until,drag,muted=true,ac,high=0,keys={}
+try{high=+localStorage.signalBest||0}catch{}
+function beep(f,d=.08){if(muted)return;ac??=new AudioContext;let o=ac.createOscillator(),a=ac.createGain();o.connect(a);a.connect(ac.destination);o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*.5,ac.currentTime+d);a.gain.value=.045;a.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}
+$('audioBtn').onclick=()=>{muted=!muted;$('audioBtn').innerText=muted?'音效 關':'音效 開';beep(900)}
+function panel(tag,title,desc,btn){$('overlay').innerHTML='<b>'+tag+'</b><h2>'+title+'</h2><p>'+desc+'</p><div>'+btn+'</div>'}
+function btn(s,f){return '<button onclick="'+f+'">'+s+'</button>'}
+function choose(i){if(!['run','title'].includes(mode))return;id=i;$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" onclick="choose('+j+')">'+art(j)+'<span>'+(j+1)+' '+n+'</span><small id="c'+j+'"></small></button>').join('');$('bio').innerText=cast[i][4]+' '+kit[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600)}else panel('ARCADE   /   BEST '+high,'逆光航線','全城失聲，最後一通來電來自明天。<br>選一位領航員，穿越三道雜訊防線。<br><br>'+cast[i][0]+'「'+cast[i][5]+'」',btn('開始飛行　▶','start()'))}
+function say(s){line=s;until=T+2.5}
+function reset(){t=0;x=120;y=260;inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
+function start(){z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();say(cast[id][5]);beep(800)}
+function resume(){mode='run';$('overlay').innerHTML='';drag=null}
+function pause(){if(mode=='run'){mode='pause';panel('HOLD','暫停播送','目前分數 '+score,btn('繼續','resume()')+btn('重新開始','start()'))}else if(mode=='pause')resume()}
+function help(){if(mode=='run')pause();$('manual').showModal()}
+function finish(win){mode='end';high=Math.max(high,score);try{localStorage.signalBest=high}catch{}let j=active.indexOf(Math.max(...active));panel('SCORE '+score+'   /   BEST '+high,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」':'在'+zone[z]+'失去訊號。試著切換 Claude 修復機體。',btn('再飛一次','start()')+btn('選人','home()'))}
+function home(){mode='title';z=0;reset();choose(id)}
+function upgrade(i){if(i==0)power+=.35;if(i==1)speed+=.35;if(i==2)armor+=3;hp=Math.min(100,hp+(i==2?40:18));z++;reset();resume();say(['','港口有回音。是誰在模仿我們？','接通了。那是昨天的你，叫我們別回頭。'][z])}
+function burst(a,b,c,n){for(let i=0;i<n;i++){let r=R()*tau,v=40+R()*240;fx.push({x:a,y:b,u:v*cos(r),v:v*sin(r),c,l:.18+R()*.42})}}
+function dash(){if(mode!='run'||blink>0)return;blink=1.6;inv=Math.max(inv,.45);beep(320)}
+function shoot(a,b,r,v,d,kind=id){shots.push({x:a,y:b,u:v*cos(r),v:v*sin(r),kind,d:d*power,hit:new Set})}
+function special(){if(mode!='run'||cd[id]>0)return;cd[id]=[10,16,12,12][id];beep(1100,.4);burst(x,y,colors[id],40);say(kit[id].split(' · ')[1]+'！');if(id==0)for(let i=-14;i<=14;i++)shoot(x,y,i*.08,560,10);if(id==1){hp=Math.min(100,hp+24);for(let a of bad)burst(a.x,a.y,'#ffa878',4);bad=[];inv=1.5}if(id==2)slow=5;if(id==3)boost=4}
+function hurt(n){if(inv>0)return;hp-=n-armor;inv=1;shake=12;burst(x,y,'#ff5377',26);beep(130,.3);if(hp<=0)finish(false)}
+function spawn(k){let core=k==3,b=core?250+z*130:[12,22,16][k]+z*3;let a={x:1060,y:80+R()*360,k,h:b,max:b,r:core?52:21,age:0,wait:1,flash:0};a.base=a.y;en.push(a);if(core){boss=a;say('警告　／　'+bossNames[z]+' 接近')}} 
+function enemyShot(a,r,v){bad.push({x:a.x,y:a.y,u:v*cos(r),v:v*sin(r)})}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),inside=a=>a.x>-70&&a.x<1100&&a.y>-60&&a.y<600
+function update(d){
+let e=d*(slow>0?.38:1);t+=e;active[id]+=d;inv-=d;blink-=d;boost-=d;slow-=d;fire-=d;shake*=.86;cd=cd.map(v=>Math.max(0,v-d))
+let u=(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),v=(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
+if(drag){u=clamp(drag.x,28,715)-x;v=clamp(drag.y,50,506)-y;if(hypot(u,v)<6)u=v=0}
+let len=hypot(u,v);if(len&&blink<1.44){dx=u/len;dy=v/len}
+let step=blink>1.44?900:len?320:0;x=clamp(x+dx*d*step,28,715);y=clamp(y+dy*d*step,50,506)
+if(t>next&&!boss){if(t>19)spawn(3);else{spawn(Math.floor(R()*3));next=t+1.14-z*.15}}
+if(fire<=0){fire=[.2,.24,.18,.14][id]/speed/(boost>0?2:1);if(id==0){shoot(x,y-9,-.08,640,3);shoot(x,y+9,.08,640,3)}else if(id==2)for(let a of [-.23,0,.23])shoot(x,y,a,680,3);else shoot(x,y,0,850,id==1?10:7)}
+for(let a of en){a.age+=e;a.wait-=e;a.flash-=d;let core=a==boss;a.x=core?Math.max(813,a.x-e*155):a.x-e*[158,92,202][a.k];a.y=core?270+sin(a.age*1.4)*163:a.base+sin(a.age*3)*[48,8,68][a.k]
+if(a.wait<=0){let r=Math.atan2(y-a.y,x-a.x);a.wait=core?(a.h<a.max/2?.69:1):2.1
+if(core&&z==1){for(let j=0;j<16;j++)enemyShot(a,j*tau/16+a.age,155)}
+else{let n=core?2+z:a.k==1?1:0;for(let j=-n;j<=n;j++)enemyShot(a,r+j*.205,core?207:155)}
+if(core&&z>0&&!beam&&a.age>3)beam={y:y,l:1.4}}
+if(hypot(x-a.x,y-a.y)<a.r+9)hurt(15)}
+if(beam){beam.l-=e;if(beam.l<.36&&Math.abs(y-beam.y)<24)hurt(20);if(beam.l<0)beam=null}
+for(let a of bad){a.x+=e*a.u;a.y+=e*a.v;if(hypot(x-a.x,y-a.y)<15){hurt(11);a.x=-100}}
+if(mode!='run')return
+for(let s of shots){if(s.kind==0){let target=en.filter(a=>a.x>s.x&&a.h>0).sort((a,b)=>a.x-b.x)[0];if(target){let r=Math.atan2(target.y-s.y,target.x-s.x);s.u=620*cos(r);s.v=620*sin(r)}}s.x+=s.u*d;s.y+=s.v*d
+for(let a of en)if(a.h>0&&!s.hit.has(a)&&hypot(s.x-a.x,s.y-a.y)<a.r+8){a.flash=.075;a.h-=s.d;s.hit.add(a);burst(s.x,s.y,colors[s.kind],3);if(a.h<=0){score+=a==boss?1500:100;burst(a.x,a.y,'#ffad77',35);beep(200);if(R()<.19)items.push({x:a.x,y:a.y})}if(s.kind!=1){s.x=1200;break}}}
+for(let a of items){a.x-=e*135;if(hypot(x-a.x,y-a.y)<36){hp=Math.min(100,hp+12);a.x=-100;beep(800)}}
+for(let a of fx){a.x+=a.u*d;a.y+=a.v*d;a.l-=d}
+fx=fx.filter(a=>a.l>0);items=items.filter(inside);bad=bad.filter(inside);shots=shots.filter(inside);en=en.filter(a=>a.h>0&&inside(a))
+if(boss&&boss.h<=0){if(z==2)return finish(true);mode='upgrade';panel('SECTOR CLEAR  /  '+score,'航線接通','選擇一項強化，下一區技能全滿並修復 18 點。',btn('攻擊 +35%','upgrade(0)')+btn('射速 +35%','upgrade(1)')+btn('減傷 3・修復改為 40','upgrade(2)'))}}
+
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+function poly(c,...p){g.fillStyle=c;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()}
+function label(s,x,y,c='#fff',size=16){g.fillStyle=c;g.font='bold '+size+'px system-ui';g.fillText(s,x,y)}
+function draw(){
+let c=colors[id],title=mode=='title',sky=g.createLinearGradient(0,0,0,540);sky.addColorStop(0,'#080e2a');sky.addColorStop(.7,['#593780','#0b597c','#9b365f'][z]);sky.addColorStop(1,'#ff987f');rect(0,0,1000,540,sky)
+g.save();g.translate(shake*(R()-.5),shake*(R()-.5))
+for(let j=1;j<136;j++)rect(1020-(j*137+T*(j%4+1)*16)%1030,j*j%436,j%4+1,1,'#c8eaff99')
+let sun=g.createLinearGradient(0,75,0,355);sun.addColorStop(0,'#fff6c2');sun.addColorStop(1,'#ff638a');dot(735,217,139,sun)
+for(let i=0;i<10;i++)rect(590,213+i*15,290,1+i*.9,sky)
+for(let j=1;j<=3;j++)for(let i=0;i<26;i++){let a=1050-(i*46+T*20*j*j)%1196,h=50+(i*73%143)*(1.3-j*.26);rect(a,540-h,47,h,['','#422d6199','#22204c','#10142f'][j]);rect(a+8,510-h,2,30,'#242047');for(let k=0;k<h-15;k+=13)rect(a+6,548-h+k,5+(i*k%27),3,k%3?'#8fb8ff44':'#ff81bd99')}
+if(title){g.save();g.translate(723,287+sin(T*2)*7);g.rotate(sin(T)*.03);for(let i=0;i<36;i++){let r=T*.3+i*tau/36;dot(cos(r)*211,sin(r)*211,i%3?2:5,c)}if(pics[id].naturalWidth)g.drawImage(pics[id],-234,-204,468,403);g.restore();g.restore();return}
+if(beam){rect(0,beam.y-1,1000,2,'#ff405e');if(beam.l<.36){rect(0,beam.y-21,1000,42,'#ff367dbb');rect(0,beam.y-10,1000,20,'white')}else label('⚠   ALERT   /   光束',410,beam.y-8)}
+for(let a of en){g.save();g.translate(a.x,a.y);let m=a.r/24;g.scale(m,m);let q=a.flash>0?'white':['#ff647e','#ffad68','#d891ff','#ff518a'][a.k];for(let j=0;j<(a==boss?8:4);j++){g.rotate(tau/(a==boss?8:4));g.save();g.rotate(T*(a.k+1)*.45);poly(q,12,-10,32+5*sin(T*5),-6,19,7,10,9);g.restore()}dot(0,0,21,q);dot(0,0,18,'#181635');dot(-4,0,10,q);dot(-6,0,5,'white');g.restore()}
+for(let a of items){dot(a.x,a.y,15,'#093547');rect(a.x-10,a.y-3,20,6,'#74ffd2');rect(a.x-3,a.y-10,6,20,'#74ffd2')}
+for(let a of shots){g.save();g.translate(a.x,a.y);g.rotate(Math.atan2(a.v,a.u));rect(a.kind==1?-52:-19,-4,a.kind==1?55:22,8,colors[a.kind]);rect(-16,-2,20,4,'white');g.restore()}
+for(let a of bad){dot(a.x,a.y,11,'#ff205563');dot(a.x,a.y,7,'#ff2753');dot(a.x,a.y,4,'#fffbdc')}
+g.save();g.translate(x,y+sin(T*9)*2);if(inv>0)dot(0,0,36,'#90eaff55');if(inv>0&&sin(T*35)<0)g.globalAlpha=.65
+for(let k of [-1,1]){g.save();g.scale(1,k);poly(c,-26,8,-47,32+sin(T*8)*5,26,10,43,3);poly('#232145',-20,7,-33,23,28,6);poly(c,-17,5,blink>1.44?-175:-54-R()*25,12,-18,16);g.restore()}
+poly('#fff',-26,-10,45,0,-26,10);if(pics[id].naturalWidth)g.drawImage(pics[id],-29,-42,58,50);dot(0,0,6,'#11142a');dot(0,0,4,c);g.restore()
+for(let a of fx){g.globalAlpha=Math.min(1,a.l*4);dot(a.x,a.y,a.l*7,a.c)}g.globalAlpha=1;g.restore()
+if(slow>0)rect(0,0,1000,540,'#45ceff24')
+rect(0,0,1000,42,'#080c22ce');label('0'+(z+1)+'  '+zone[z],16,27);rect(160,15,200,12,'#414365');rect(160,15,Math.max(0,hp)*2,12,hp<30?'#ff6080':c);label(Math.max(0,hp)+' HP',370,27);label(boss?bossNames[z]:'首領  '+Math.max(0,Math.ceil(19-t))+' s',490,27);if(boss)rect(600,16,190*Math.max(0,boss.h/boss.max),9,'#ff6080');label('SCORE  '+score,844,27)
+rect(0,507,1000,33,'#080c22cc');label(T<until?line:kit[id],16,530,c);label('衝刺 '+(blink>0?blink.toFixed(1):'READY')+'　'+(boost>0?'暴走 '+boost.toFixed(1):slow>0?'緩速 '+slow.toFixed(1):'技能 '+(cd[id]?cd[id].toFixed(1):'READY')),754,530)
+}
+onkeydown=e=>{if($('manual').open)return;keys[e.code]=1;if(e.code=='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;if(e.code=='KeyP')pause();if(e.code=='Space')special();if(e.key=='Shift')dash();if(/^[1234]$/.test(e.key))choose(+e.key-1)}
+onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={};if(mode=='run')pause()}
+function point(e){let r=cv.getBoundingClientRect();drag={x:(e.clientX-r.left)*1000/r.width,y:(e.clientY-r.top)*540/r.height}}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);point(e)};cv.onpointermove=e=>{if(drag)point(e)};cv.onlostpointercapture=()=>drag=null
+let last=0;function frame(ms){let d=Math.min(.033,(ms-last)/1000);last=ms;if(mode=='run'||mode=='title'){T+=d;if(mode=='run')update(d);draw();for(let i=0;i<4;i++){let s=cd[i]?cd[i].toFixed(1)+' s':kit[i].split(' · ')[1];if($('c'+i).textContent!=s)$('c'+i).textContent=s}}requestAnimationFrame(frame)}
+home();requestAnimationFrame(frame)
+if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
+</script></html>
+
+

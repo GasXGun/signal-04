@@ -1,2 +1,27 @@
-# signal-04
-Signal 04 | Offline 2D arcade shooter with four original AI-inspired pilots, animated battles and Traditional Chinese dialogue.
+# 零時電台 II ｜ 逆光航線
+[開始飛行](https://gasxgun.github.io/signal-04/) · [回合制原版](https://gasxgun.github.io/signal-04/classic.html)
+
+全城失聲的午夜，電台收到一通來自明天的電話。四名領航員輪流駕駛同一架飛行器，穿越雨港上空、鏡海軌道和黎明核心。最後由飛行時間最長的人接起電話。
+
+## 怎麼玩
+- 點角色卡選人，再按「開始飛行」。方向鍵、WASD 或在戰場上拖曳移動。手機建議橫放。自動向右射擊，機體中央的小圓點是判定中心。
+- 數字 1–4 或角色卡即時換人。共用 100 耐久，技能分開計時。按空白鍵施放，Shift 沿最近移動方向衝刺並短暫無敵，P 暫停。也可直接按畫面按鈕。
+- 躲開粉色彈幕和水平紅線預告的光束，吃綠十字回復 12。每區約 19 秒後首領出場，低於半血會加速攻擊。過關可強化火力、射速或裝甲，效果維持到本局結束。
+- 小怪 100 分，首領 1500 分。最高分只存在目前瀏覽器。重新整理會重開本局。
+
+## 四個頻道
+角色為原創擬人，連結為靈感出處。性格、故事和招式皆為虛構，與各家公司無官方合作。
+| 領航員 | 個性與心事 | 武器與技能 |
+| --- | --- | --- |
+| [ChatGPT](https://openai.com/chatgpt/overview/) | 萬事留備案的製作人，暗地裡想試一次沒有行程的旅行 | 追蹤雙彈，星鏈一次射出 29 發，冷卻 10 秒 |
+| [Claude](https://www.anthropic.com/news/claude-3-5-sonnet) | 聽得出別人逞強的編輯，卻最難承認自己害怕 | 貫穿光筆，清除敵彈、修復 24 並無敵 1.5 秒，冷卻 16 秒 |
+| [Gemini](https://blog.google/technology/ai/google-gemini-ai/) | 把聲音看成顏色的調音師，一直想知道你的聲音像什麼 | 三向散射，敵方時間降至 38% 持續 5 秒，冷卻 12 秒 |
+| [Grok](https://x.ai/news/grok) | 用冷笑話掩飾擔心的深夜主持人 | 高速重砲，團隊射速翻倍 4 秒，冷卻 12 秒 |
+
+## 離線與隱私
+GitHub Pages 提供靜態網頁，作者電腦關機仍可遊玩。首次連網開啟後，支援 Service Worker 的瀏覽器會快取兩版遊戲。在同一瀏覽器再開相同網址即可離線使用。無痕模式、清除網站資料或瀏覽器回收快取可能使離線功能失效。
+
+最可靠的離線方式是從 Code → Download ZIP 下載並解壓，直接開 index.html 或 classic.html。無需安裝套件、帳號或 API 金鑰。對話預先寫好，遊戲不呼叫 AI 服務，不加入分析追蹤。官方參考連結需網路。公開內容包含兩版 HTML、離線快取程式與本說明。
+
+## 技術
+原生 Canvas 2D、內嵌 SVG 立繪、Web Audio 合成音效。無外部素材依賴。以 main 分支根目錄部署 GitHub Pages。更新離線版本時請同步修改 sw.js 的快取版本。
