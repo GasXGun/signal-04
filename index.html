@@ -65,7 +65,7 @@ function beep(f,d=.08){if(muted)return;ac??=new AudioContext;let o=ac.createOsci
 $('audioBtn').onclick=()=>{muted=!muted;$('audioBtn').innerText=muted?'音效 關':'音效 開';beep(900)}
 function panel(tag,title,desc,btn){$('overlay').innerHTML='<b>'+tag+'</b><h2>'+title+'</h2><p>'+desc+'</p><div>'+btn+'</div>'}
 function btn(s,f){return '<button onclick="'+f+'">'+s+'</button>'}
-function choose(i){if(!['run','title'].includes(mode))return;id=i;$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" onclick="choose('+j+')">'+art(j)+'<span>'+(j+1)+' '+n+'</span><small id="c'+j+'"></small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' '+kit[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600)}else{panel('SIGNAL 04  /  BEST '+high,'逆光航線',cast[i][0]+' · '+titles[i]+'<br>「'+cast[i][5]+'」',btn('開始飛行','start()')+btn('全身立繪','gallery(id)'));hero(i)}}
+function choose(i){if(!['run','title'].includes(mode))return;id=i;$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" onclick="choose('+j+')">'+art(j)+'<span>'+(j+1)+' '+n+'</span><small id="c'+j+'"></small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' '+kit[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600)}else{panel('SIGNAL 04  /  BEST '+high,'逆光航線',cast[i][0]+' · '+titles[i]+'<br>「'+cast[i][5]+'」',btn('開始飛行','start()')+btn('全身立繪','gallery('+i+')'));hero(i)}}
 function hero(i){$('overlay').innerHTML+='<img class="hero" src="'+source(i)+'" alt="'+titles[i]+'">'}
 function say(s){line=s;until=T+2.5}
 function reset(){flashAt=-10;t=0;x=120;y=260;inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
@@ -151,5 +151,6 @@ let last=0;function frame(ms){let d=Math.min(.033,(ms-last)/1000);last=ms;if(mod
 home();requestAnimationFrame(frame)
 if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
 </script></html>
+
 
 
