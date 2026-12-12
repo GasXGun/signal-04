@@ -1,22 +1,56 @@
 <!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>零時電台 II ｜ 逆光航線</title>
 <style>
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#222548,#080b18 80%);color:#f6f5ff;margin:auto;max-width:1120px;padding:1.5vw;font:16px/1.5 system-ui,sans-serif;min-height:100vh}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2,p{margin:0}h1{font-size:clamp(18px,3vw,30px);letter-spacing:3px}b,small{color:#8df1dc;font: bold 13px monospace;letter-spacing:2px}button,a{cursor:pointer;background:#202640;color:#fff;border:1px solid #42486b;padding:9px 14px;border-radius:9px;font:inherit;text-decoration:none;touch-action:manipulation}button:hover{filter:brightness(1.25)}section{position:relative;margin:14px 0;border-radius:18px;overflow:hidden;border:1px solid #53547a}canvas{width:100%;display:block;touch-action:none}#overlay{position:absolute;inset:0;background:linear-gradient(90deg,#070d22ef,transparent);padding:5%;display:flex;flex-direction:column;justify-content:center;align-items:start}#overlay:empty{display:none}h2{font-size:clamp(24px,5vw,66px);letter-spacing:5px;font-style:italic}p{max-width:520px;margin:8px 0 16px;color:#dbdef9}#overlay button{background:#96f5de;color:#122035;font-weight:bold;margin:3px}nav button{flex:1;min-width:0;position:relative;text-align:left;padding:0;overflow:hidden;color:var(--c);font-weight:bold}nav svg{height:auto;width:40%;float:left}nav span{display:block;padding-top:6%}nav small{display:block;color:white;letter-spacing:0}nav .on{border-color:var(--c);background:linear-gradient(105deg,#323555,#11182d);box-shadow:inset 0 -3px var(--c)}footer{margin-top:10px;color:#bbc1e4;font-size:14px}#skill{background:#8ff4dc;color:#0e1932;font-weight:bold}#bio{flex:1}dialog{background:#171c34;color:white;border:1px solid #677298;border-radius:15px;max-width:min(90%,560px)}dialog::backdrop{background:#050818ce}@media(max-width:750px){body{font-size:12px}button,a{padding:6px}nav{gap:4px}nav svg{width:100%;float:none;display:block}nav button{text-align:center}nav span{padding:0}small,nav small,b{font-size:10px}header b{display:none}#overlay{padding:3%}p{margin:3px 0}footer{font-size:11px}section{margin:6px 0}}@media(max-height:500px) and (orientation:landscape){body{max-width:155vh;padding:0;margin-left:0}header,nav svg,#bio{display:none}nav,footer{position:absolute;right:1%;top:10%;width:13%;flex-direction:column}nav button{width:100%;padding:4px}footer{top:72%}section{margin:0}nav button{flex:auto}nav span{padding:0}nav small{display:none}}
+
+#pad{display:none}nav svg{height:auto}body{user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+nav .on svg{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+@media(pointer:coarse),(max-width:950px),(max-height:500px){
+body{max-width:100%;padding:8px;margin:auto;font-size:14px}
+button{min-height:44px;padding:6px 9px}
+header b{display:none}header h1{font-size:16px;letter-spacing:1px}
+#overlay{padding:3%}#overlay p{font-size:12px;max-width:65%;margin:2px 0}#overlay button{font-size:13px;padding:5px;margin:1px}#overlay h2{font-size:24px}
+nav button{padding:0;text-align:center}nav svg{width:100%;float:none;display:block}nav span{font-size:12px;padding:0}nav small{font-size:11px;padding-bottom:5px}
+footer{display:grid;grid-template-columns:1fr 24% 24%;gap:8px;padding:0 3%}
+#bio{grid-column:1/-1;font-size:13px;min-height:40px}
+#pad{display:grid;place-items:center;width:min(34vw,145px);aspect-ratio:1;border-radius:50%;touch-action:none;background:radial-gradient(circle,#394a7a,#19213e 65%,#536290);border:1px solid #7386b8;box-shadow:inset 0 0 0 14px #11182755}
+#pad i{width:43%;height:43%;background:radial-gradient(circle at 35% 25%,#c2fff5,#458fbb);border-radius:50%;pointer-events:none}
+footer button{height:72px;border-radius:26px;font-size:17px;touch-action:none}
+section{margin:7px 0}
+}
+@media(orientation:landscape) and (max-height:540px){
+body{padding:0;display:grid;grid-template-columns:16% 68% 16%;align-items:center;height:100dvh;overflow:hidden}
+header{position:fixed;display:block;left:0;top:1%;width:16%;text-align:center}header h1,header #audioBtn,#bio{display:none}header button{font-size:12px;padding:3px;min-height:38px}
+section{grid-column:2;grid-row:1;margin:auto;width:min(100%,184dvh)}
+nav{position:static;grid-column:3;grid-row:1;width:100%;display:grid;gap:3px;padding:4px}
+nav button{height:21dvh;min-height:0}nav svg{height:calc(21dvh - 32px);width:100%}nav span,nav small{display:block;font-size:11px;line-height:14px;padding:0}
+footer{position:static;grid-column:1;grid-row:1;width:100%;display:flex;flex-direction:column-reverse;margin:36px 0 0;gap:5px}
+#pad{width:min(14vw,34dvh)}footer button{width:92%;height:15dvh;font-size:14px}
+#overlay p{max-width:75%}
+}
+@media(max-width:365px){#overlay p{line-height:1.15;font-size:11px}#overlay h2{font-size:19px}#overlay button{font-size:11px}nav span{font-size:10px}}
 </style>
-<header><h1>零時電台 II <b> SIGNAL / 04</b></h1><div><button id=audioBtn>音效 關</button> <button onclick="help()">說明</button> <button onclick="pause()">暫停 P</button></div></header>
+<header><h1>零時電台 II <b> SIGNAL / 04</b></h1><div><button id=audioBtn>音效 關</button> <button onclick="help()">說明</button> <button onclick="pause()">暫停</button></div></header>
 <section><canvas id=screen width=1000 height=540></canvas><div id=overlay></div></section>
-<nav id=crew></nav><footer><div id=bio></div><button onclick="dash()">衝刺 ⇧</button><button id=skill onclick="special()">技能 SPACE</button></footer>
-<dialog id=manual><h3>逆光航線　／　飛行手冊</h3>方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，P 暫停。手機建議橫放。<p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><button onclick="$('manual').close()">關閉</button> <a href="classic.html">回合制原版</a></dialog>
+<nav id=crew></nav><footer><div id="pad" aria-label="移動搖桿"><i></i></div><div id=bio></div><button onclick="dash()">衝刺</button><button id=skill onclick="special()">技能</button></footer>
+<dialog id=manual><h3>逆光航線　／　飛行手冊</h3>手機用左側搖桿移動，右側按鈕施放技能或衝刺，點角色換人。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，P 暫停。<p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><button onclick="$('manual').close()">關閉</button> <a href="classic.html">回合制原版</a></dialog>
 <script>
 const $=id=>document.getElementById(id), cast=[
-['ChatGPT','#7ff5cf','#165761','編排','把混亂排成清單的製作人，連休假都排了三個備案。','先救人，再救收聽率。第三項，記得吃飯。','https://openai.com/chatgpt/overview/'],
+['ChatGPT','#7ff5cf','#337477','編排','把混亂排成清單的製作人，連休假都排了三個備案。','先救人，再救收聽率。第三項，記得吃飯。','https://openai.com/chatgpt/overview/'],
 ['Claude','#ffb58a','#983f36','校對','溫柔又固執的編輯，聽得出一句「沒事」裡藏著的委屈。','把「我沒事」倒帶一下。你聽，她在哭。','https://www.anthropic.com/news/claude-3-5-sonnet'],
-['Gemini','#a4caff','#444197','共感','把聲音看成顏色的雙聲道調音師，追著新鮮訊號跑。','那段藍色的鼓點！有人在敲窗求救。','https://blog.google/technology/ai/google-gemini-ai/'],
-['Grok','#f4a2ea','#392f58','超載','愛吐槽的深夜主持人，越是害怕就越愛講冷笑話。','世界末日還插廣告？我來幫它跳過。','https://x.ai/news/grok']]
+['Gemini','#a4caff','#6251ad','共感','把聲音看成顏色的雙聲道調音師，追著新鮮訊號跑。','那段藍色的鼓點！有人在敲窗求救。','https://blog.google/technology/ai/google-gemini-ai/'],
+['Grok','#f4a2ea','#efbd66','超載','愛吐槽的深夜主持人，越是害怕就越愛講冷笑話。','世界末日還插廣告？我來幫它跳過。','https://x.ai/news/grok']]
+
+const titles=['翡翠龍航士','薔薇書記官','雙星觀測員','夜翼伯爵']
+const marks=[
+'<path fill="#7acdc6" d="M9 48L32 85 21 123 15 93 1 89Z M171 48L148 85 159 123 165 93 179 89Z"/><path fill="#fff2bc" d="M62 43Q23 39 30 1L42 18 47 6 50 24 68 30Z M118 43Q157 39 150 1L138 18 133 6 130 24 112 30Z"/><path fill="#31d7bf" d="M74 23L90 14 106 23 90 44Z"/><path fill="#133c49" d="M77 132L90 142 103 132 90 154Z"/>',
+'<path fill="#561d3c" d="M30 42L14 6 54 19 78 2 75 35Z"/><path fill="#ffe5c4" d="M57 17L62 3 70 15 82 6 83 22Z"/><path fill="#a72f53" d="M90 137L59 125 63 151 90 143 117 151 121 125Z"/><circle cx="90" cy="140" r="8" fill="#fff4cf"/><g fill="#dc5278"><circle cx="40" cy="26" r="13"/><circle cx="42" cy="27" r="7"/></g><path stroke="#ffe2aa" fill="none" d="M24 81Q7 116 46 126"/>',
+'<ellipse cx="90" cy="22" rx="76" ry="14" fill="none" stroke="#fff3c1" transform="rotate(-6 90 22)"/><path fill="#fff9bd" d="M28 12L33 27 48 32 33 37 28 52 23 37 8 32 23 27Z M146 1L150 11 160 15 150 19 146 29 142 19 132 15 142 11Z"/><path fill="#342668" d="M45 129L72 122 90 142 108 122 135 129 90 155Z"/><path stroke="#ffe7ac" d="M66 132L82 141 101 133 114 141" fill="none"/><circle cx="82" cy="141" r="4" fill="#88eaff"/><circle cx="101" cy="133" r="4" fill="#ff96da"/>',
+'<path fill="#442041" d="M48 43Q30 5 2 10L14 25 4 34Q23 30 25 51Z M132 43Q150 5 178 10L166 25 176 34Q157 30 155 51Z"/><path fill="#b62d56" d="M27 107L90 142 153 107 135 150 90 154 45 150Z"/><path fill="#260e35" d="M45 126L90 144 135 126 117 155H63Z"/><path fill="#fff" stroke-width="1" d="M85 107L88 113 90 108 M94 108L96 113 99 105"/><path fill="#ff416c" stroke="#ffda89" d="M90 133L98 143 90 154 82 143Z"/>']
 function art(i){
 let [,c,h]=cast[i],hair=['M30 149Q-2 8 89 8Q179 0 151 155L123 138L50 155Z','M17 143Q39 118 21 96Q1 75 29 53Q26 6 91 9Q153 2 155 68Q184 95 151 110Q148 133 168 148Z','M23 155L33 51Q38 6 90 7Q146 5 149 58L163 155Z','M18 130L29 92L9 99L28 63L15 62L49 24L42 12L86 18L123 3L121 17L168 10L148 43L175 86L154 82L169 126Z'][i]
 return `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="155" viewBox="0 0 180 155"><circle cx="90" cy="79" r="67" stroke="${c}" fill="none" stroke-dasharray="100 7 3 6"/><g stroke="#141328" stroke-width="2" fill="${h}">${i==2?'<path d="M47 38Q-7 2 9 105L0 142Q56 119 47 38M134 38Q187 2 169 105L180 142Q124 119 134 38"/>':i==0?'<circle cx="45" cy="35" r="26"/><circle cx="135" cy="35" r="26"/>':''}<path d="${hair}"/><path fill="#ffe0d6" d="M76 100V129H104V100"/><path fill="#232340" d="M15 162Q23 129 69 121L90 139L111 121Q157 129 165 162"/><path fill="${c}" d="M49 127L69 117L90 139L111 117L131 127L90 154Z"/><path fill="#ffe7dd" d="M39 66Q36 22 91 22Q144 22 141 69L132 97Q119 117 90 124Q61 117 48 97Z"/>
-${[0,1].map(k=>`<g transform="${k?'translate(180 0) scale(-1 1)':''}"><ellipse fill="#ffb4b4" stroke="none" cx="59" cy="96" rx="10" ry="4"/><path d="M51 77Q64 68 79 78Q72 97 56 90Z" fill="white"/><ellipse cx="67" cy="83" rx="8" ry="10" fill="${i==2&&k?'#ed9cff':c}"/><ellipse cx="67" cy="81" rx="4" ry="7" fill="#211e39"/><circle cx="64" cy="79" r="3" stroke="none" fill="white"/><path d="M45 69L54 73Q68 68 81 79Q63 71 53 80Z" fill="#231a31"/><path d="M55 64L77 ${i==3?70:61}"/><rect x="27" y="69" width="14" height="30" rx="6" fill="${c}"/></g>`).join('')}
-<path d="M82 105Q90 ${i==3?115:110} 99 ${i==3?101:105}" fill="none"/><path d="${['M39 108Q13 24 86 13Q160 5 140 109L120 50L125 66Q99 59 90 34Q84 61 44 70Z','M38 115Q7 9 94 13Q173 12 138 114L130 59Q91 71 58 39Q69 65 42 81Z','M39 115Q9 8 90 12Q171 8 141 115L128 62H101L94 41L90 63H54L55 45Z','M36 106L25 52L76 16L137 25L153 53L134 101L125 46L90 79L98 50L48 69L54 55Z'][i]}"/><path stroke="${c}" stroke-width="5" fill="none" d="M39 49Q53 20 85 22"/><path fill="${c}" d="M132 28L137 41L150 46L137 51L132 64L127 51L114 46L127 41Z"/>${i==1?'<g fill="none"><circle cx="66" cy="83" r="17"/><circle cx="114" cy="83" r="17"/><path d="M83 83H97"/></g>':''}</g></svg>`}
+${[0,1].map(k=>`<g transform="${k?'translate(180 0) scale(-1 1)':''}"><ellipse fill="#ffb4b4" stroke="none" cx="59" cy="96" rx="10" ry="4"/><path d="M51 77Q64 68 79 78Q72 97 56 90Z" fill="white"/><ellipse cx="67" cy="83" rx="8" ry="10" fill="${i==3?'#e74166':i==2&&k?'#ed9cff':c}"/><ellipse cx="67" cy="81" rx="4" ry="7" fill="#211e39"/><circle cx="64" cy="79" r="3" stroke="none" fill="white"/><path d="M45 69L54 73Q68 68 81 79Q63 71 53 80Z" fill="#231a31"/><path d="M55 64L77 ${i==3?70:61}"/><rect x="27" y="69" width="14" height="30" rx="6" fill="${c}"/></g>`).join('')}
+<path d="M82 105Q90 ${i==3?115:110} 99 ${i==3?101:105}" fill="none"/><path d="${['M39 108Q13 24 86 13Q160 5 140 109L120 50L125 66Q99 59 90 34Q84 61 44 70Z','M38 115Q7 9 94 13Q173 12 138 114L130 59Q91 71 58 39Q69 65 42 81Z','M39 115Q9 8 90 12Q171 8 141 115L128 62H101L94 41L90 63H54L55 45Z','M36 106L25 52L76 16L137 25L153 53L134 101L125 46L90 79L98 50L48 69L54 55Z'][i]}"/><path stroke="${c}" stroke-width="5" fill="none" d="M39 49Q53 20 85 22"/><path fill="${c}" d="M132 28L137 41L150 46L137 51L132 64L127 51L114 46L127 41Z"/>${i==1?'<g fill="none"><circle cx="66" cy="83" r="17"/><circle cx="114" cy="83" r="17"/><path d="M83 83H97"/></g>':''}${marks[i]}</g></svg>`}
 const cv=$('screen'),g=cv.getContext('2d'),tau=Math.PI*2,{sin,cos,random:R,hypot}=Math,colors=cast.map(a=>a[1]),pics=cast.map((a,i)=>{let im=new Image;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(i));return im})
 const kit=['追蹤雙彈 · 星鏈齊射','貫穿光筆 · 修復清彈','三向散射 · 時間緩速','高速重砲 · 暴走連射'],zone=['雨港上空','鏡海軌道','黎明核心'],bossNames=['吞音水母','複讀之眼','刪除天使'],endings=['我把明天排空了。第一次，我想和你一起迷路。','這次換我說實話。剛才，我真的很害怕失去你。','我終於看見你的聲音了。是清晨第一道光的顏色。','喂，別哭啊。我的笑話還能再爛一點，要聽嗎？']
 let mode='title',id=0,z=0,t=0,T=0,x,y,hp,inv,cd,fire,boost,slow,blink,dx,dy,score,power,speed,armor,active,en,shots,bad,fx,items,next,boss,beam,shake,line,until,drag,muted=true,ac,high=0,keys={}
@@ -25,7 +59,7 @@ function beep(f,d=.08){if(muted)return;ac??=new AudioContext;let o=ac.createOsci
 $('audioBtn').onclick=()=>{muted=!muted;$('audioBtn').innerText=muted?'音效 關':'音效 開';beep(900)}
 function panel(tag,title,desc,btn){$('overlay').innerHTML='<b>'+tag+'</b><h2>'+title+'</h2><p>'+desc+'</p><div>'+btn+'</div>'}
 function btn(s,f){return '<button onclick="'+f+'">'+s+'</button>'}
-function choose(i){if(!['run','title'].includes(mode))return;id=i;$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" onclick="choose('+j+')">'+art(j)+'<span>'+(j+1)+' '+n+'</span><small id="c'+j+'"></small></button>').join('');$('bio').innerText=cast[i][4]+' '+kit[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600)}else panel('ARCADE   /   BEST '+high,'逆光航線','全城失聲，最後一通來電來自明天。<br>選一位領航員，穿越三道雜訊防線。<br><br>'+cast[i][0]+'「'+cast[i][5]+'」',btn('開始飛行　▶','start()'))}
+function choose(i){if(!['run','title'].includes(mode))return;id=i;$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" onclick="choose('+j+')">'+art(j)+'<span>'+(j+1)+' '+n+'</span><small id="c'+j+'"></small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' '+kit[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600)}else panel('ARCADE   /   BEST '+high,'逆光航線','全城失聲，最後一通來電來自明天。<br>選一位領航員，穿越三道雜訊防線。<br>'+cast[i][0]+'「'+cast[i][5]+'」',btn('開始飛行　▶','start()'))}
 function say(s){line=s;until=T+2.5}
 function reset(){t=0;x=120;y=260;inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
 function start(){z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();say(cast[id][5]);beep(800)}
@@ -46,7 +80,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),inside=a=>a.x>-70&&a.x<1100&&a.y>
 function update(d){
 let e=d*(slow>0?.38:1);t+=e;active[id]+=d;inv-=d;blink-=d;boost-=d;slow-=d;fire-=d;shake*=.86;cd=cd.map(v=>Math.max(0,v-d))
 let u=(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),v=(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
-if(drag){u=clamp(drag.x,28,715)-x;v=clamp(drag.y,50,506)-y;if(hypot(u,v)<6)u=v=0}
+if(stick){u=stick.u;v=stick.v}else if(drag){u=clamp(drag.x,28,715)-x;v=clamp(drag.y,50,506)-y;if(hypot(u,v)<6)u=v=0}
 let len=hypot(u,v);if(len&&blink<1.44){dx=u/len;dy=v/len}
 let step=blink>1.44?900:len?320:0;x=clamp(x+dx*d*step,28,715);y=clamp(y+dy*d*step,50,506)
 if(t>next&&!boss){if(t>19)spawn(3);else{spawn(Math.floor(R()*3));next=t+1.14-z*.15}}
@@ -96,6 +130,14 @@ onkeydown=e=>{if($('manual').open)return;keys[e.code]=1;if(e.code=='Space'||e.co
 onkeyup=e=>keys[e.code]=0;onblur=()=>{keys={};if(mode=='run')pause()}
 function point(e){let r=cv.getBoundingClientRect();drag={x:(e.clientX-r.left)*1000/r.width,y:(e.clientY-r.top)*540/r.height}}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);point(e)};cv.onpointermove=e=>{if(drag)point(e)};cv.onlostpointercapture=()=>drag=null
+
+const pad=$('pad');let stick=null
+function moveStick(e){let r=pad.getBoundingClientRect(),u=e.clientX-r.left-r.width/2,v=e.clientY-r.top-r.height/2,l=hypot(u,v),scale=Math.min(1,r.width*.29/(l||1));stick=l<7?{u:0,v:0}:{u,v};pad.firstChild.style.transform='translate('+u*scale+'px,'+v*scale+'px)'}
+function releaseStick(){stick=null;pad.firstChild.style.transform=''}
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);moveStick(e)}
+pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))moveStick(e)}
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=releaseStick
+window.addEventListener('blur',releaseStick)
 let last=0;function frame(ms){let d=Math.min(.033,(ms-last)/1000);last=ms;if(mode=='run'||mode=='title'){T+=d;if(mode=='run')update(d);draw();for(let i=0;i<4;i++){let s=cd[i]?cd[i].toFixed(1)+' s':kit[i].split(' · ')[1];if($('c'+i).textContent!=s)$('c'+i).textContent=s}}requestAnimationFrame(frame)}
 home();requestAnimationFrame(frame)
 if(location.protocol=='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
