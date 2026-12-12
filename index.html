@@ -221,7 +221,7 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
  #overlay h2 .seaSeal{animation:seaRing .66s cubic-bezier(.2,.82,.2,1) both}
  @keyframes seaRing{0%{transform:scaleX(.19) scaleY(1.4);color:transparent;background:#ffebb0}35%{transform:scaleX(1.15) scaleY(.95)}100%{transform:none}}
 }
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v32 · 潮汐</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v33 · 逐浪</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -1085,7 +1085,7 @@ function duelStatus(){
  if(!q||phaseGate||!boss)return null;
  if(q.mode==='won')return {kind:'skill',tag:'反制 +180',line:duet.partner?'雙塔斷鏈 · 雙核暴露':'反制成功 · 弱點暴露'};
  return {kind:q.mode==='wind'?'warn':'live',tag:duetNames[z]+' '+q.time.toFixed(1)+'s',
-  line:q.mode==='wind'?duetHints[z][q.last?1:0]:'避開實線與紅區'};
+  line:q.mode==='wind'&&q.shift?(q.shift.locked?'紅帶已鎖 · 離開或進青圈':'預判虛線 · 進青圈可煞停'):q.mode==='wind'?duetHints[z][q.last?1:0]:'避開實線與紅區'};
 }
 function placePartner(a){
  // Two independent hulls, one health reserve. A projectile can only bill the reserve once.
@@ -1102,6 +1102,70 @@ function placePartner(a){
  m.x=good[0].x;m.y=good[0].y;
  duet.partner=m;
 }
+// Optional drill: an actual sidestep, never a camera shift or a hidden homing hitbox.
+// Pick one stroke at cast time. The settled laser pivots about the ORIGINAL player position.
+function planRefraction(q,b){
+ const p=q.origin, t=q.target, stop=q.last?.78:.86;
+ let best=-Infinity,chosen=null;
+ const toward=Math.atan2(p.y-b.y,p.x-b.x),spin=q.last?-1:1;
+ const rx=clamp(p.x-b.x,-200,200),ry=clamp(p.y-b.y,-200,200);
+ const want=Math.atan2(ry,rx)+spin*.75;
+ for(let i=0;i<16;i++){
+  const dir=toward+i*tau/16;
+  const reach=q.last?204:175;
+  const xx=clamp(b.x+cos(dir)*reach,74,worldW-74),yy=clamp(b.y+sin(dir)*reach,75,worldH-75);
+  const dx=xx-b.x,dy=yy-b.y,dist=hypot(dx,dy);
+  if(dist<100)continue;
+  // Prefer pressure without parking on the reward circle, its entrance, or the pilot.
+  const score=cos(dir-want)*90+dist*.31+Math.min(160,hypot(xx-p.x,yy-p.y))
+    -(swept(p.x,p.y,t.x,t.y,{x:xx,y:yy},156)?380:0)
+    -(swept(b.x,b.y,xx,yy,t,125)?180:0);
+  if(score>best){best=score;chosen={x:b.x,y:b.y,dx,dy,dir:Math.atan2(dy,dx),stop};}
+ }
+ if(!chosen)return;
+ const side=(q.last?-chosen.dx:chosen.dy)>=0?1:-1;
+ const swing=(q.last?.305:.235)*side;
+ const base=q.last?tau/4:0;
+ const line=q.lines[0];
+ // Clamp is normally unnecessary, but near camera edges keep every part of the
+ // counter circle outside the active lane. Fall back to the original beam if not.
+ const gap=Math.abs((t.x-p.x)*sin(base+swing)-(t.y-p.y)*cos(base+swing));
+ chosen.base=base;chosen.swing=gap>line.r+t.r+6?swing:0;
+ q.shift=chosen;
+}
+function stepRefraction(q,b){
+ const s=q.shift;
+ if(!s||s.locked||q.mode!=='wind')return;
+ const k=clamp((q.total-q.time-.14)/(q.total-s.stop-.14),0,1);
+ const u=k*k*(3-2*k);
+ b.x=s.x+s.dx*u;b.y=s.y+s.dy*u;
+ if(mirrorShielded())placeMirror();
+ const a=s.base+s.swing*u,p=q.origin,r=hypot(worldW,worldH);
+ const line=q.lines[0];
+ line.a.x=p.x-cos(a)*r;line.a.y=p.y-sin(a)*r;
+ line.b.x=p.x+cos(a)*r;line.b.y=p.y+sin(a)*r;
+ if(q.time<=s.stop){
+  s.locked=true;
+  tone(405,.11,{type:'triangle',end:211,vol:.051});
+  tone(810,.11,{at:.06,end:811,vol:.03});
+ }
+}
+function drawRefraction(q){
+ const s=q.shift;
+ if(!s||q.mode!=='wind'||s.locked)return;
+ const p=q.origin, a=s.base+s.swing,r=hypot(worldW,worldH);
+ const toX=s.x+s.dx,toY=s.y+s.dy;
+ g.save();
+ // A short wake, two enamel chevrons, and the center of the upcoming locked line.
+ if(!reduceMotion()){
+  for(const d of [-1,1])chordLine(s.x+sin(s.dir)*d*23,s.y-cos(s.dir)*d*23,boss.x,boss.y,'#99eaff62',6);
+ }
+ chordLine(boss.x,boss.y,toX,toY,'#fbe5a3',3,true);
+ for(const d of [0,21])seaArrow(toX-cos(s.dir)*d,toY-sin(s.dir)*d,s.dir,'#ffe5a1');
+ if(s.swing)chordLine(p.x-r*cos(a),p.y-r*sin(a),p.x+r*cos(a),p.y+r*sin(a),'#ffcf9aac',3,true);
+ g.restore();
+}
+
 function inviteDuel(a){
  if(!expert||rehearsal||!a||!a.deepPass||phaseGate||tide||a.h<=0)return;
  const last=a.deepPass>=2, time=last?1.74:2.04;
@@ -1123,6 +1187,7 @@ function inviteDuel(a){
    q.lines.push({a:{x,y:0},b:{x,y:worldH},r:42});
    q.target=point(x+(x>worldW*.5?-142:142),y,56)
   }else{horizontal(y,44);q.target=point(x,y+hDir*129,56)}
+  if(training?.drift)planRefraction(q,a);
  }else if(z===2){
   // Hot annuli move neither the camera nor the player. Enter the cold vent to divert them.
   const spot=point(x+65*side,y,48);
@@ -1180,6 +1245,7 @@ function tickDuet(e){
  if(!q||!boss||phaseGate)return false;
  q.time-=e;
  if(q.mode==='wind'){
+  if(q.shift)stepRefraction(q,boss);
   if(z===4&&q.last&&!q.marked&&q.time<1.13){
    q.marked=true;if(hypot(x-q.origin.x,y-q.origin.y)>77)q.zones.push({x,y,inner:0,outer:93});
   }
@@ -3401,6 +3467,7 @@ function drawDuet(){
  if(!q)return;
  g.save();
  const warn=q.mode==='wind',ok=q.mode==='won';
+ if(q.shift)drawRefraction(q);
  const danger=ok?'#84ffdc':warn?'#ffad72':'#fff1da';
  const fill=ok?'#81ffe326':warn?'#ff57383d':'#fb3659c9';
  if(ok)g.globalAlpha=clamp(q.time*2,0,1);
@@ -4089,7 +4156,7 @@ function updateReadout(){
  if(mode!=='run'&&!$('beatCard').hidden)$('beatCard').hidden=true;const phase='0'+(z+1)+' / 0'+zoneTotal();
   drawBuffDock();
  if(mode==='run'){
-  put($('zoneHud'),practice?(training?'演練 · '+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
+  put($('zoneHud'),practice?(training?(training.drift?'逐浪 · ':'演練 · ')+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
   put($('hpHud'),val+' / 100 HP');
   const meter=$('hpMeter');
   if(meter.getAttribute('aria-valuenow')!==val){meter.setAttribute('aria-valuenow',val);meter.dataset.level=health<=30?'low':health<=60?'mid':'high';$('hpFill').style.width=val+'%'}
@@ -4260,11 +4327,13 @@ const drillFocus=[
  ['衝刺穿過兩塔之間的金線；沿線平行衝不算。','十字合擊只需截斷兩塔原本的金線。'],
  ['先離開起點 112 單位，再衝回起點星痕。','會再記下一個足跡，仍只需要衝回第一顆星。']
 ];
-let drillZone=0,drillRound=1,training=null;
+let drillZone=0,drillRound=1,training=null,drillDrift=false;
+function chooseDrift(on){if(drillZone===1&&typeof on==='boolean'){drillDrift=on;drillChooser()}}
 function drillRecords(){const r=storageObject(drillKey);return r&&typeof r==='object'&&!Array.isArray(r)?r:{}}
-function drillSlot(stage,round){return String(stage+':'+round)}
-function drillStats(stage,round){const x=drillRecords()[drillSlot(stage,round)]||{};return {tries:Math.max(0,Math.min(9999,Number(x.tries)||0)),wins:Math.max(0,Math.min(9999,Number(x.wins)||0)),best:Math.max(0,Number(x.best)||0)}}
-function drillBrief(stage,round){
+function drillSlot(stage,round,drift=drillDrift){return stage+':'+round+(stage===1&&drift?':drift':'')}
+function drillStats(stage,round,drift=drillDrift){const x=drillRecords()[drillSlot(stage,round,drift)]||{};return {tries:Math.max(0,Math.min(9999,Number(x.tries)||0)),wins:Math.max(0,Math.min(9999,Number(x.wins)||0)),best:Math.max(0,Number(x.best)||0)}}
+function drillBrief(stage,round,drift=drillDrift){
+ if(stage===1&&drift)return (round?'':'先拆投影。')+'金箭標示移位，紅帶轉向虛線後鎖定。離開紅帶，或進青圈停 0.32 秒煞停反制。';
  if(!round&&stage===1)return '停住讓 Claude 貫穿，或 Gemini 開技立刻切 Grok。破鏡或反制後，2.2 秒內不受擊、完成眼上提示，取得追奏印記。';
  if(!round)return '保留實戰攻擊和三階段機制。建議先各練一次反制，再試完整戰。';
  return drillFocus[stage][round-1];
@@ -4276,6 +4345,9 @@ function drillChooser(){
  body.innerHTML='<div class="drillChoices" aria-label="選擇首領">'+bossNames.map((b,i)=>
   '<button type="button" data-cmd="chooseDrillBoss('+i+')" aria-pressed="'+(i===drillZone)+'"><small>0'+(i+1)+' · '+zone[i]+'</small>'+b+'</button>').join('')+'</div>'+
   '<div class="drillPhases" aria-label="選擇演練項目">'+drillModes.map((n,i)=>'<button type="button" data-cmd="chooseDrillPhase('+i+')" aria-pressed="'+(i===drillRound)+'">'+n+'</button>').join('')+'</div>'+
+  (drillZone===1?'<div class="drillPhases" style="grid-template-columns:1fr 1fr" aria-label="鏡海演練型態">'+
+  '<button type="button" data-cmd="chooseDrift(false)" aria-pressed="'+!drillDrift+'">原版</button>'+
+  '<button type="button" data-cmd="chooseDrift(true)" aria-pressed="'+drillDrift+'">逐浪 · 移動施法</button></div>':'')+
   '<p class="drillBrief">'+drillBrief(drillZone,drillRound)+'</p>'+
   '<p class="drillStats">'+summary+'</p>'+
   '<button class="drillStart" type="button" data-cmd="startDrill('+drillZone+','+drillRound+')">開始演練</button>';
@@ -4288,7 +4360,7 @@ function startDrill(stage,round){
  if(!Number.isInteger(stage)||stage<0||stage>=bossNames.length||![0,1,2].includes(round))return;
  $('drillDialog').close();
  startExpeditionPractice(stage+1);
- drillZone=stage;drillRound=round;training={stage,round,since:T,concluded:false,finished:false,outcome:null};
+ drillZone=stage;drillRound=round;training={stage,round,drift:stage===1&&drillDrift,since:T,concluded:false,finished:false,outcome:null};
  if(round){
   boss.deepPass=round;
   boss.h=boss.max*(round===1?.67:.34);
@@ -4308,12 +4380,12 @@ function drillEnd(win){
  if(!training||training.concluded)return;
  const a=training;a.concluded=true;
  const elapsed=Math.round(Math.max(0.1,T-a.since)*10)/10;
- const key=drillSlot(a.stage,a.round), all=drillRecords(), last=drillStats(a.stage,a.round);
+ const key=drillSlot(a.stage,a.round,a.drift), all=drillRecords(), last=drillStats(a.stage,a.round,a.drift);
  all[key]={tries:Math.min(9999,last.tries+1),wins:Math.min(9999,last.wins+(win?1:0)),best:win?Math.min(last.best||elapsed,elapsed):last.best};
  keepObject(drillKey,all);
  const title=a.round?(win?'反制成功':a.outcome==='dodge'?'安全閃過':'反制未完成'):(win?'首領擊破':'演練中斷');
  const note=a.round?(win?'成功解除攻勢。遠征中，反制會露核並補盾。':a.outcome==='dodge'?'保守路線也成立。若要拿反制獎勵，再試下面的動作。':'盯住前兆，別等警示區變紅才移動。'):(win?'已走完完整首領戰。要針對單一階段加練，可返回選單。':'可改練二階或三階反制，不用重走前面的波次。');
- transition('end');panel(zone[a.stage]+' · '+drillModes[a.round],title,note+'<br>'+drillBrief(a.stage,a.round)+'<span class="tactic">本次 '+elapsed.toFixed(1)+' 秒 · 剩餘耐久 '+Math.ceil(hp)+' · 反制 '+duet.wins+' 次<br>只記本機演練，不影響遠征存點或排名。</span>',
+ transition('end');panel(zone[a.stage]+(a.drift?' · 逐浪':'')+' · '+drillModes[a.round],title,note+'<br>'+drillBrief(a.stage,a.round,a.drift)+'<span class="tactic">本次 '+elapsed.toFixed(1)+' 秒 · 剩餘耐久 '+Math.ceil(hp)+' · 反制 '+duet.wins+' 次<br>只記本機演練，不影響遠征存點或排名。</span>',
  btn('再練一次','startDrill('+a.stage+','+a.round+')')+btn('返回演練選單','openDrills()')+(readCheckpoint()?btn('回到遠征存點','restoreExpedition()'):'')+btn('返回主選單','goMain()'));
 }
 
@@ -4330,7 +4402,7 @@ function transition(next){
  }
 }
 const actions=Object.freeze({
- openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
+ openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
  pilotRetry,retryWith,start,startRehearsal,startMirrorPractice,startExpeditionPractice,startDeepPractice,
  dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,refreshRankBoard,submitRank,removeRank,
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
