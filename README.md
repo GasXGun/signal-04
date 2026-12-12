@@ -24,7 +24,9 @@ GitHub Pages 提供靜態網頁，作者電腦關機仍可遊玩。首次連網�
 最可靠的離線方式是從 Code → Download ZIP 下載並解壓，直接開 index.html 或 classic.html。無需安裝套件、帳號或 API 金鑰。對話預先寫好，遊戲不呼叫 AI 服務，不加入分析追蹤。官方參考連結需網路。公開內容包含兩版 HTML、離線快取程式與本說明。
 
 ## 技術
-原生 Canvas 2D、內嵌 SVG 立繪、Web Audio 合成音效。無外部素材依賴。以 main 分支根目錄部署 GitHub Pages。更新離線版本時請同步修改 sw.js 的快取版本。
+原生 Canvas 2D、透明 WebP 立繪、Web Audio 合成音效。無外部素材依賴。以 main 分支根目錄部署 GitHub Pages。更新離線版本時請同步修改 sw.js 的快取版本。
 
-## 角色造型
-參考 [藍色大肥魚角色索引](https://xn--pssy23gqgbz2d718b.com/zh-hant/characters) 的龍娘、大小姐、雙子星與金髮吸血鬼主題。四位領航員分別配戴翡翠龍角、薔薇領結、雙星軌環與夜翼飾物。圖形以內嵌 SVG 繪製，沒有載入該站圖片。
+## 角色造型與來源
+動作版採用專案提供者授權公開的四張立繪，分別為白龍 ChatGPT、橙髮持書的 Claude、星飾貓耳 Gemini 與金髮藍眼的 Grok。選角時按「全身立繪」可切換檢視。圖片沿用原始 893 × 1600 解析度，僅轉換成 WebP。角色參考索引為[藍色大肥魚](https://xn--pssy23gqgbz2d718b.com/zh-hant/characters)。圖片權利歸原作者所有。回合制原版保留初版 SVG 造型。
+
+離線請將四個 pilot*.webp 檔與 index.html 放在同一目錄。
