@@ -70,10 +70,21 @@ body.immersive #bio{display:none}
   body.immersive footer button{height:clamp(40px,14dvh,65px)}
   body.immersive #pad{width:min(100%,26dvh)}
 }
+/* Keep movement under the left thumb and actions under the right. */
+#flightActions{display:contents}
+@media(orientation:landscape) and (max-height:540px){
+  body:not(.immersive) nav,body.immersive nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;align-self:start;padding:4px;min-width:0}
+  body:not(.immersive) nav button,body.immersive nav button{min-width:0;height:clamp(36px,13dvh,56px);min-height:0;padding:2px}
+  body:not(.immersive) nav svg,body.immersive nav svg,body:not(.immersive) nav small,body.immersive nav small{display:none}
+  nav span{font-size:clamp(9px,1.4vw,12px);overflow-wrap:anywhere}
+  body:not(.immersive) footer,body.immersive footer{margin:0;justify-content:center}
+  #flightActions{position:fixed;z-index:2;right:max(4px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));width:calc(15vw - max(4px,env(safe-area-inset-right)));display:flex;flex-direction:column;gap:6px}
+  body:not(.immersive) #flightActions button,body.immersive #flightActions button{width:100%;min-height:44px;height:clamp(44px,14dvh,62px);font-size:clamp(13px,2vw,16px)}
+}
 </style>
 <header><h1>零時電台 II <b> SIGNAL / 04</b></h1><div><button id=audioBtn>音效 關</button> <button id="fullscreenBtn" type="button" aria-pressed="false">全屏</button> <button onclick="help()">說明</button> <button onclick="pause()">暫停</button></div></header>
 <section><canvas id=screen width=1000 height=540></canvas><div id=overlay></div></section>
-<nav id=crew></nav><footer><div id="pad" aria-label="移動搖桿"><i></i></div><div id=bio></div><button onclick="dash()">衝刺</button><button id=skill onclick="special()">技能</button></footer>
+<nav id=crew></nav><footer><div id="pad" aria-label="移動搖桿"><i></i></div><div id=bio></div><div id="flightActions"><button onclick="dash()">衝刺</button><button id=skill onclick="special()">技能</button></div></footer>
 <dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3>手機用左側搖桿移動，右側按鈕施放技能或衝刺，點角色換人。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，P 暫停。<p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><button onclick="$('manual').close()">關閉</button> <a href="classic.html">回合制原版</a></dialog>
 <script>
 const $=id=>document.getElementById(id), cast=[
