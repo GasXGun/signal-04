@@ -356,7 +356,7 @@ body[data-deep=yes][data-state=run] #chipCompact{display:none!important}
 <label>戰鬥音效<input type="range" id="sfxVolume" min="0" max="100" step="5"><output id="sfxPercent"></output></label>
 <label>背景配樂<input type="range" id="musicVolume" min="0" max="100" step="5"><output id="musicPercent"></output></label>
 <button type="button" onclick="previewHits()">試聽打擊</button> <button type="button" onclick="document.getElementById('audioDialog').close()">完成</button>
-<p id="audioMessage" role="status"></p></dialog><dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3><p>公開試玩版 v21｜失真遠征：五關新路線。</p><p><button type="button" onclick="document.getElementById('manual').close();openAudio()">音量設定</button></p><p>失真遠征：前三區後接霧橋、失真天頂。每次換區只選一項改造；第 4、5 關的青色信標可停留接通，會改變首領戰，不佔按鈕。</p><div class="fieldGuide"><div style="--guide:#ffb07d"><strong>切線獵手</strong>：長橘線鎖定後直衝，看到線就往側面閃。</div><div style="--guide:#8cecff"><strong>稜鏡堡壘</strong>：正面護甲會擋彈，繞背、用 Claude 貫穿，或用 Gemini 標記打開缺口。</div><div style="--guide:#e6a6ff"><strong>水母播雷</strong>：撤退時留下倒數雷區，圈變亮前撤開。</div></div>手機在畫面左側任意按住，搖桿會出現在手指落點，往想飛的方向拖動。右側按鈕施放技能或衝刺，點角色換人。武器會朝最近的敵人轉向；看小地圖與四向預警，戰場開放後可往外飛。青色訊號箱非必拿，回收後有護盾、技能冷卻縮短並加分。突襲有更多敵機、更密的首領攻勢。雨港 Boss 的紅帶會先預警；離開紅帶，或在發射瞬間衝刺穿過以暴露核心。Gemini 掃描後可換 Grok 爆發；超載結束前換 Claude 則可獲得護盾。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，Q 副武裝，P 暫停。<p><strong>局內武裝：</strong>敵機固定掉藍色晶片，接近會吸收；經驗滿可選並升級副武裝，換人也會保留。綠色修復、金色補盾。尖矛要橫躲，鏡牆找缺口，迴旋刃會轉彎。</p><p><strong>突襲遭遇：</strong>雨港雙向夾擊需斜移；鏡海先打青線另一頭的護航機；核心離開干擾區，技能才會恢復正常充能。音效、滿版和說明在戰鬥時移到暫停畫面。打完前兩關可選下一區合約：停在救援圈換補給，或限時擊落信使換晶片；也可以跳過。</p><p><strong>深域試煉：</strong>每個首領有兩次封鎖，相應血量亮起時先過陣型，再回頭輸出。沒開無敵時擦過敵彈會存反相；充滿後，下次衝刺會清開沿線的子彈，但無法消掉光束和地雷。</p><p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><p><strong>鏡海第二關：</strong>兩座投影器替首領擋彈。可分別擊破；也可用 Claude 沿連線一發貫穿兩座，或用 Gemini 開技能後在倒數內切 Grok，直接打開短爆發窗口。演練不寫入最佳分數。</p><button onclick="$('manual').close()">關閉</button> <button onclick="$('manual').close();openControls()">觸控設定</button> <button onclick="$('manual').close();startMirrorPractice()">鏡海演練</button> <a href="classic.html">回合制原版</a><p>iPhone 要隱藏瀏覽器工具列：在 Safari 點分享 → 加入主畫面 → 開啟為網頁 App，再從主畫面開啟。旋轉後會自動調整，不重開本局。</p></dialog>
+<p id="audioMessage" role="status"></p></dialog><dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3><p>公開試玩版 v22｜失真遠征・本機接關。</p><p><button type="button" onclick="document.getElementById('manual').close();openAudio()">音量設定</button> <a href="?classic=1">經典三關模式</a></p><p>失真遠征：前三區後接霧橋、失真天頂。每關開場自動儲存。失敗可重打本關；同裝置、同瀏覽器可關掉再回來，不需帳號。全程與接關紀錄分開。每次換區只選一項改造；第 4、5 關的青色信標可停留接通，會改變首領戰，不佔按鈕。</p><div class="fieldGuide"><div style="--guide:#ffb07d"><strong>切線獵手</strong>：長橘線鎖定後直衝，看到線就往側面閃。</div><div style="--guide:#8cecff"><strong>稜鏡堡壘</strong>：正面護甲會擋彈，繞背、用 Claude 貫穿，或用 Gemini 標記打開缺口。</div><div style="--guide:#e6a6ff"><strong>水母播雷</strong>：撤退時留下倒數雷區，圈變亮前撤開。</div></div>手機在畫面左側任意按住，搖桿會出現在手指落點，往想飛的方向拖動。右側按鈕施放技能或衝刺，點角色換人。武器會朝最近的敵人轉向；看小地圖與四向預警，戰場開放後可往外飛。青色訊號箱非必拿，回收後有護盾、技能冷卻縮短並加分。突襲有更多敵機、更密的首領攻勢。雨港 Boss 的紅帶會先預警；離開紅帶，或在發射瞬間衝刺穿過以暴露核心。Gemini 掃描後可換 Grok 爆發；超載結束前換 Claude 則可獲得護盾。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，Q 副武裝，P 暫停。<p><strong>局內武裝：</strong>敵機固定掉藍色晶片，接近會吸收；經驗滿可選並升級副武裝，換人也會保留。綠色修復、金色補盾。尖矛要橫躲，鏡牆找缺口，迴旋刃會轉彎。</p><p><strong>突襲遭遇：</strong>雨港雙向夾擊需斜移；鏡海先打青線另一頭的護航機；核心離開干擾區，技能才會恢復正常充能。音效、滿版和說明在戰鬥時移到暫停畫面。打完前兩關可選下一區合約：停在救援圈換補給，或限時擊落信使換晶片；也可以跳過。</p><p><strong>深域試煉：</strong>每個首領有兩次封鎖，相應血量亮起時先過陣型，再回頭輸出。沒開無敵時擦過敵彈會存反相；充滿後，下次衝刺會清開沿線的子彈，但無法消掉光束和地雷。</p><p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><p><strong>鏡海第二關：</strong>兩座投影器替首領擋彈。可分別擊破；也可用 Claude 沿連線一發貫穿兩座，或用 Gemini 開技能後在倒數內切 Grok，直接打開短爆發窗口。演練不寫入最佳分數。</p><button onclick="$('manual').close()">關閉</button> <button onclick="$('manual').close();openControls()">觸控設定</button> <button onclick="$('manual').close();startMirrorPractice()">鏡海演練</button> <a href="classic.html">回合制原版</a><p>iPhone 要隱藏瀏覽器工具列：在 Safari 點分享 → 加入主畫面 → 開啟為網頁 App，再從主畫面開啟。旋轉後會自動調整，不重開本局。</p></dialog>
 <script>
 const $=id=>document.getElementById(id), cast=[
 ['ChatGPT','#ded4ff','#337477','編排','把混亂排成清單的製作人，連休假都排了三個備案。','先救人，再救收聽率。第三項，記得吃飯。','https://openai.com/chatgpt/overview/'],
@@ -543,10 +543,73 @@ $('audioBtn').onclick=async()=>{
 
 function panel(tag,title,desc,btn){state();$('overlay').innerHTML='<b>'+tag+'</b><h2>'+title+'</h2><p>'+desc+'</p><div>'+btn+'</div>'}
 function btn(s,f){return '<button onclick="'+f+'">'+s+'</button>'}
+const checkpointKey='signal04-expedition-checkpoint-v22', assistBestKey='signal04-expedition-continue-best-v22';
+const statNames=['score','xp','collection','kills','contractsWon','secured','missed','flawless','relays','breaks','near','shotCount','counterUse','cleanGates','gateTotal','damageSerial','beaconsTaken','mirrorFlanks','mirrorRelays','stageHits'];
+let storedCheckpoint,checkpointDisk=true,attemptRestarts=0;
+const oldModes=/(?:^|[?&])classic=1(?:&|$)/.test(routeQuery);
+function assistBest(){try{return Number(localStorage.getItem(assistBestKey))||0;}catch{return 0;}}
+function unpackCheckpoint(c){
+ if(!c||c.v!==1||!['flight','reward'].includes(c.phase)||!Number.isInteger(c.z)||c.z<0||c.z>4||(c.phase==='reward'&&c.z===4)
+  ||!Number.isInteger(c.pilot)||c.pilot<0||c.pilot>3||!Array.isArray(c.ranks)||c.ranks.length!==4||!Array.isArray(c.mods)||!Array.isArray(c.active)
+  ||c.active.length!==4||!c.stats||!Number.isFinite(c.hp)||c.hp<=0||c.hp>100)return null;
+ const n=(value,min,max)=>Number.isFinite(value)?Math.min(max,Math.max(min,value)):min;
+ const int=(value,min,max)=>Math.floor(n(value,min,max));
+ const rank=c.ranks.map(x=>int(x,0,3));
+ const mods=[...new Set(c.mods.filter(x=>Number.isInteger(x)&&x>=0&&x<moduleNames.length))].slice(0,c.z);
+ return {v:1,phase:c.phase,z:c.z,pilot:c.pilot,hp:n(c.hp,1,100),sh:n(c.sh,0,30),power:n(c.power,1,1.4),speed:n(c.speed,1,1.3),armor:n(c.armor,0,4),
+  ranks:rank,gear:int(c.gear,0,3),gearCD:n(c.gearCD,0,20),routeBonus:int(c.routeBonus,-1,8),mission:int(c.mission,-1,1),
+  drones:n(c.drones,0,10),flux:n(c.flux,0,100),seed:int(c.seed,0,4294967295),retries:int(c.retries,0,9999),
+  mods,active:c.active.map(x=>n(x,0,10000)),salvagedHere:!!c.salvagedHere,stats:Object.fromEntries(statNames.map(k=>[k,int(c.stats[k],0,1000000)]))};
+}
+function readCheckpoint(){
+ if(storedCheckpoint!==undefined)return storedCheckpoint;
+ try{storedCheckpoint=unpackCheckpoint(JSON.parse(localStorage.getItem(checkpointKey)));}
+ catch{storedCheckpoint=null;checkpointDisk=false;}
+ return storedCheckpoint;
+}
+function writeCheckpoint(c){
+ storedCheckpoint=c;
+ try{if(c)localStorage.setItem(checkpointKey,JSON.stringify(c));else localStorage.removeItem(checkpointKey);checkpointDisk=true;}
+ catch{checkpointDisk=false;}
+}
+function saveCheckpoint(phase='flight'){
+ if(!expedition||practice||hp<=0)return;
+ const stats={score,xp,collection,kills,contractsWon,secured,missed,flawless,relays,breaks,near,shotCount,counterUse,cleanGates,gateTotal,damageSerial,beaconsTaken,mirrorFlanks,mirrorRelays,stageHits};
+ writeCheckpoint({v:1,phase,z,pilot:id,hp,sh:shield,power,speed,armor,ranks:[...ranks],gear,gearCD,routeBonus,mission:contract?.type??-1,drones,flux,seed,retries:attemptRestarts,mods:[...modules],active:[...active],salvagedHere,stats});
+}
+function newExpedition(){
+ const cp=readCheckpoint();
+ if(!cp){start(true,true,true);return;}
+ panel('本機進度｜第 '+(cp.z+1)+' 關','要開新遠征嗎？','重新出發會覆蓋這次的存檔，不會刪除你的最佳紀錄。',btn('覆蓋進度，從第一關開始','start(true,true,true)')+btn('返回','home()'));
+}
+function restoreExpedition(){
+ const cp=readCheckpoint();if(!cp)return false;
+ mode='title';choose(cp.pilot);
+ start(true,true,true,true);
+ z=cp.z;reset();
+ hp=cp.hp;shield=cp.sh;power=cp.power;speed=cp.speed;armor=cp.armor;ranks=[...cp.ranks];gear=cp.gear;gearCD=cp.gearCD;routeBonus=cp.routeBonus;
+ drones=cp.drones;flux=cp.flux;seed=cp.seed;modules=new Set(cp.mods);active=[...cp.active];salvagedHere=cp.salvagedHere;
+ ({score,xp,collection,kills,contractsWon,secured,missed,flawless,relays,breaks,near,shotCount,counterUse,cleanGates,gateTotal,damageSerial,beaconsTaken,mirrorFlanks,mirrorRelays,stageHits}=cp.stats);
+ attemptRestarts=cp.retries;
+ if(cp.phase==='reward'){
+  showSectorClear();signalTime=0;updateReadout();return true;
+ }
+ if(cp.mission>=0)contract={type:cp.mission,state:'waiting',t:0,x:0,y:0,progress:0};
+ attemptRestarts++;queuedBuild=ranks.some(v=>v<3)&&xp>=xpNeed();resume();saveCheckpoint();
+ signal('接關｜第 '+(z+1)+' 關從頭、保留配裝',2.2);updateReadout();return true;
+}
+function titleControls(i){
+ const practiceButton=expeditionStage?btn('開始遠征演練','startExpeditionPractice('+expeditionStage+')'):expertStage?btn('開始深域演練','startDeepPractice('+expertStage+')'):mirrorLink?btn('開始鏡海演練','startMirrorPractice()'):'';
+ if(oldModes)return practiceButton+btn('開始飛行','start(false)')+btn('突襲・高難','start(true)')+btn('深域試煉','start(true,true)')+btn('全身立繪','gallery('+i+')');
+ const cp=readCheckpoint();
+ const label=cp?(cp.phase==='reward'?'繼續遠征・選第 '+(cp.z+2)+' 關改造':'繼續遠征・第 '+(cp.z+1)+' 關'):'';
+ return practiceButton+(cp?btn(label,'restoreExpedition()'):'')+btn(cp?'開新遠征':'開始五關遠征','newExpedition()')+btn('全身立繪','gallery('+i+')');
+}
+
 function choose(i){if(!['run','title'].includes(mode))return;const previous=id;id=i;document.body.style.setProperty('--pilot',colors[id]);if(mode==='run'&&id!==previous){relays++;if(previous===relay){if(modules.has(0)){drones=Math.max(drones,2.5);mark=Math.max(mark,1.15);}if(previous===0&&id===2){mark=Math.max(mark,3.8);signal('接力・Dot 鎖定掃描')}
 if(previous===2&&id===3){if(!mirror){openCore=Math.max(openCore,3.4);signal('接力・破綻超載')}else if(mirror.scan>0&&mirror.open<=0){openMirror('relay');}}
 if(previous===3&&id===1){shield=Math.max(shield,19);signal('接力・緊急校對')}
-if(previous===1&&id===0){drones=Math.max(drones,2.6);signal('接力・偵察自律')}}relay=-1;}$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" aria-pressed="'+(i===j)+'" onclick="choose('+j+')">'+art(j)+'<span>'+n+'</span><small id="c'+j+'">'+kit[j].split(' · ')[1]+'</small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' ｜ '+tactics[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600)}else{panel('標準 '+bestFor()+' ｜ 突襲 '+bestFor(true)+' ｜ 深域 '+bestFor(true,true)+' ｜ 遠征 '+bestFor(true,true,true),'逆光航線',cast[i][0]+' · '+titles[i]+'<br>「'+cast[i][5]+'」',(expeditionStage?btn('開始遠征演練','startExpeditionPractice('+expeditionStage+')'):expertStage?btn('開始深域演練','startDeepPractice('+expertStage+')'):mirrorLink?btn('開始鏡海演練','startMirrorPractice()'):'')+btn('開始飛行','start(false)')+btn('突襲・高難','start(true)')+btn('深域試煉','start(true,true)').replace('<button','<button class="deepLaunch"')+btn('失真遠征・五關','start(true,true,true)').replace('<button','<button class=longLaunch')+btn('全身立繪','gallery('+i+')'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">'+tactics[i]+'</span>');hero(i)}}
+if(previous===1&&id===0){drones=Math.max(drones,2.6);signal('接力・偵察自律')}}relay=-1;}$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" aria-pressed="'+(i===j)+'" onclick="choose('+j+')">'+art(j)+'<span>'+n+'</span><small id="c'+j+'">'+kit[j].split(' · ')[1]+'</small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' ｜ '+tactics[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600) }else{const tag=oldModes?'標準 '+bestFor()+' ｜ 突襲 '+bestFor(true)+' ｜ 深域 '+bestFor(true,true):'失真遠征 ｜ 五關 ｜ 全程最佳 '+bestFor(true,true,true)+' ｜ 接關最佳 '+assistBest();panel(tag,'逆光航線',cast[i][0]+' · '+titles[i]+'<br>「'+cast[i][5]+'」',titleControls(i));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">'+tactics[i]+'</span>');hero(i)}}
 function hero(i){$('overlay').innerHTML+='<img class="hero" src="'+source(i)+'" alt="'+titles[i]+'">'}
 function say(s){line=s;until=T+2.5}
 function reset(){
@@ -554,7 +617,7 @@ function reset(){
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
   skillUntil=scanHits=0;hitNote=null;lastHit=null;mines=[];mirror=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
-function start(hard=raid,deep=false,long=false){expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'遠征 ｜ 五區航線、局內改造':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800)}
+function start(hard=raid,deep=false,long=false,skipSave=false){attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'遠征 ｜ 五區航線、局內改造':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(!skipSave)saveCheckpoint();}
 function startMirrorPractice(){
  start(false);practice=true;z=1;reset();worldW=maps[1].w;worldH=maps[1].h;
  x=520;y=worldH*.5;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
@@ -566,19 +629,33 @@ function startDeepPractice(n=1){
  t=25;wave=4;salvageIssued=true;inv=1.6;gear=0;ranks[0]=1;spawn(3);
 }
 function startExpeditionPractice(n=4){
- start(true,true,true);practice=true;z=clamp(n-1,3,4);reset();worldW=maps[z].w;worldH=maps[z].h;
+ start(true,true,true,true);practice=true;z=clamp(n-1,3,4);reset();worldW=maps[z].w;worldH=maps[z].h;
  x=worldW*.42;y=worldH*.52;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
  t=25;wave=4;salvageIssued=true;inv=1.6;gear=0;ranks[0]=2;spawn(3);
 }
-function restart(){if(practice){if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else start(raid,expert,expedition);}
+function restart(){if(practice){if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
 function resume(){mode='run';state();$('overlay').innerHTML='';clearInput();}
-function pause(){if(mode=='run'){mode='pause';clearInput();panel('飛行暫停','暫停播送','目前分數 '+score,btn('繼續','resume()')+btn('觸控設定','openControls()')+btn('音量設定','openAudio()')+btn('重新開始','restart()'))}else if(mode=='pause')resume()}
+function pause(){if(mode=='run'){mode='pause';clearInput();panel('飛行暫停','暫停播送','目前分數 '+score,btn('繼續','resume()')+btn('觸控設定','openControls()')+btn('音量設定','openAudio()')+btn(expedition&&!practice?'重打本關':'重新開始','restart()')+(expedition&&!practice?btn('回首頁・保留進度','home()'):''))}else if(mode=='pause')resume()}
 function help(){if(mode=='run')pause();$('manual').showModal()}
 function finish(win){mode='end';clearInput();
  if(practice){
    panel((expert?'深域演練':'鏡海演練')+' ・ 不計最佳分數',win?(expert?'試煉通過':'拆盾成功'):'演練中斷',expert?(win?'成功擊破首領。':'讀清陣型預警，封鎖解除再輸出。')+'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ｜ 反相 '+counterUse+' 次':(win?'鏡面已解除。':'再試一次：先讓投影器失效，再攻擊本體。')+'<br>拆投影 '+mirrorFlanks+' 次 ｜ 掃描接力 '+mirrorRelays+' 次',btn('再練一局','restart()')+btn('選人','home()'));hero(id);return;
  }
- high=Math.max(high,score);try{localStorage.setItem(scoreKey(raid,expert,expedition),String(high))}catch{}let j=active.indexOf(Math.max(...active));panel(gameMode()+' ・ 本局 '+score+'／最佳 '+high,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」':'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>',btn('再飛一次','restart()')+btn('選人','home()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span>');hero(win?j:id)}
+ if(expedition){
+   high=attemptRestarts?assistBest():bestFor(true,true,true);
+   if(win){
+    high=Math.max(high,score);
+    try{localStorage.setItem(attemptRestarts?assistBestKey:scoreKey(true,true,true),String(high));}catch{}
+    writeCheckpoint(null);
+   }
+ }else{
+   high=Math.max(high,score);try{localStorage.setItem(scoreKey(raid,expert),String(high))}catch{}
+ }
+ let j=active.indexOf(Math.max(...active));
+ const tag=gameMode()+' ・ 本局 '+score+'／'+(expedition?(attemptRestarts?'接關最佳 ':'全程最佳 '):'最佳 ')+high;
+ const recovery=expedition&&!win?'<br>可重打本關，帶回進關時的耐久和配裝。'+(!checkpointDisk?'目前瀏覽器未允許永久儲存，請勿關閉這頁。':''):'';
+ const replay=expedition?(win?btn('開始新遠征','newExpedition()'):btn('重打第 '+(z+1)+' 關','restoreExpedition()')):btn('再飛一次','restart()');
+ panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition&&attemptRestarts?'<br>接關通關・重打 '+attemptRestarts+' 次':''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+btn(expedition?'回首頁':'選人','home()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span>');hero(win?j:id)}
 function home(){expert=expedition=false;document.body.dataset.deep='no';queuedBuild=false;gearCD=0;practice=false;mode='title';clearInput();z=0;reset();choose(id);updateReadout()}
 function planRoute(i){
  if(mode!=='upgrade'||!moduleChoices().includes(i))return;
@@ -591,7 +668,7 @@ function upgrade(i,mission=-1){
  if(!moduleChoices().includes(i)||!['upgrade','route'].includes(mode))return;
  modules.add(i);if(i===0)power+=.12;if(i===1)speed+=.12;if(i===2)armor+=2;
  routeBonus=i;hp=Math.min(100,hp+(i===2?32:expedition?25:18));z++;reset();if(mission>=0)contract={type:mission,state:'waiting',t:0,x:0,y:0,progress:0};resume();
- if(modules.has(0))drones=4;if(modules.has(2))shield=18;say(['','港口有回音。是誰在模仿我們？','接通了。那是昨天的你，叫我們別回頭。','霧裡有兩盞燈。去接通青色的那盞。','最後一段天線。聽見了，就飛過去。'][z])}
+ if(modules.has(0))drones=4;if(modules.has(2))shield=18;say(['','港口有回音。是誰在模仿我們？','接通了。那是昨天的你，叫我們別回頭。','霧裡有兩盞燈。去接通青色的那盞。','最後一段天線。聽見了，就飛過去。'][z]);saveCheckpoint();}
 function burst(a,b,c,n){for(let i=0;i<n;i++){let r=R()*tau,v=40+R()*240;fx.push({x:a,y:b,u:v*cos(r),v:v*sin(r),c,l:.18+R()*.42})}}
 function dash(){
  if(mode!=='run'||afterDash>0)return false;
@@ -1226,11 +1303,14 @@ if(boss&&boss.h<=0){
  if(salvage){missed++;salvage=null}
  if(contract?.state==='live')finishContract(false);
  cue('clear');if(z===zoneTotal()-1||practice)return finish(true);
- mode='upgrade';
+ showSectorClear();saveCheckpoint('reward');
+}else if(queuedBuild){showLoadout();}
+}
+
+function showSectorClear(){ mode='upgrade';
  const picks=moduleChoices().map(i=>btn(moduleNames[i],'planRoute('+i+')')).join('');
  panel('SECTOR CLEAR  /  '+score,'航線接通',(salvagedHere?'訊號已回收':'訊號未回收')+' ｜ 受擊 '+stageHits+' 次<br>模組會保留到本局結束，可疊加。',picks);
  $('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">'+moduleChoices().map(i=>moduleInfo[i]).join(' / ')+'</span>');
-}else if(queuedBuild){showLoadout();}
 }
 
 function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
