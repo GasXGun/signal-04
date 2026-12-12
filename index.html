@@ -314,7 +314,7 @@ body[data-edge=yes][data-layout][data-state=run] #dashBtn{grid-area:1/2}
 body[data-edge=yes][data-layout][data-state=run] #skill{grid-area:2/2}
 body[data-edge=yes][data-layout][data-state=run] #gearBtn{grid-area:2/1}
 
-#boardDialog{width:min(92%,620px);max-height:85dvh;overflow:auto;padding:16px} #boardDialog [hidden]{display:none!important} #boardDialog label{display:inline-grid;gap:4px;margin:4px 10px 8px 0} #boardDialog input,#boardDialog select{font:inherit;color:#ecf8ff;background:#161a35;border:1px solid #7375ad;border-radius:8px;min-height:42px;padding:2px 6px} #boardDialog table{width:100%;border-collapse:collapse;margin:10px 0} #boardDialog th,#boardDialog td{padding:6px 3px;text-align:left;border-bottom:1px solid #394769;overflow-wrap:anywhere} #boardDialog tr>td:nth-child(2){max-width:32vw} #boardDialog button{min-height:44px} #boardRemove{margin:6px 0} #boardForm{margin:9px 0;padding:8px;border:1px solid #7174aa;border-radius:10px} #boardDialog .boardNote{font-size:.9em;color:#bfd1ed}
+#boardDialog{width:min(92%,620px);max-height:85dvh;overflow:auto;padding:16px} #boardDialog [hidden]{display:none!important} #boardDialog label{display:inline-grid;gap:4px;margin:4px 10px 8px 0} #boardDialog input,#boardDialog select{font:inherit;color:#ecf8ff;background:#161a35;border:1px solid #7375ad;border-radius:8px;min-height:42px;padding:2px 6px} #boardDialog caption{text-align:left;font-weight:800;color:#ffe3a6;padding-bottom:6px} #boardDialog .rankGroup{margin:9px 0 14px} #boardDialog table{width:100%;border-collapse:collapse;margin:10px 0} #boardDialog th,#boardDialog td{padding:6px 3px;text-align:left;border-bottom:1px solid #394769;overflow-wrap:anywhere} #boardDialog tr>td:nth-child(2){max-width:32vw} #boardDialog button{min-height:44px} #boardRemove{margin:6px 0} #boardForm{margin:9px 0;padding:8px;border:1px solid #7174aa;border-radius:10px} #boardDialog .boardNote{font-size:.9em;color:#bfd1ed}
 #controlsDialog,#audioDialog{width:min(90%,520px);padding:16px}
 #audioDialog label{display:grid;grid-template-columns:86px 1fr 42px;gap:8px;align-items:center;margin:10px 0} #audioDialog button{min-height:44px} #audioDialog input{width:100%;min-width:0}
 #controlsDialog h3{margin:0 0 9px}
@@ -322,10 +322,13 @@ body[data-edge=yes][data-layout][data-state=run] #gearBtn{grid-area:2/1}
 #controlsDialog select,#controlsDialog input{max-width:100%}
 #controlsDialog output{display:block;margin:6px 0 12px;color:#a8eafa;font-size:13px}
 #controlsDialog button{min-height:46px}
-body[data-edge=yes][data-layout][data-state=run] #flightActions{grid-template-columns:repeat(2,var(--dock-size,52px));grid-template-rows:repeat(2,var(--dock-size,52px));opacity:var(--dock-alpha,.82);right:calc(var(--right) + var(--dock-inset,0px));bottom:calc(var(--bottom) + var(--dock-lift,0px))}
+body[data-edge=yes][data-layout][data-state=run] #flightActions{--touch-button:min(var(--dock-size,62px),max(48px,21dvh));grid-template-columns:repeat(2,var(--touch-button));grid-template-rows:repeat(2,var(--touch-button));gap:6px;opacity:var(--dock-alpha,.92);right:calc(var(--right) + var(--dock-inset,0px));bottom:calc(var(--bottom) + var(--dock-lift,0px))}
 body[data-edge=yes][data-layout=portrait][data-state=run] #flightActions{bottom:calc(var(--bottom) + 48px + var(--dock-lift,0px))}
-body[data-edge=yes][data-layout][data-state=run] #flightActions button{width:var(--dock-size,52px);height:var(--dock-size,52px);min-height:48px}
-body[data-edge=yes][data-layout][data-state=run] #flightActions button[data-cooling=true]{opacity:.92}
+body[data-edge=yes][data-layout][data-state=run] #flightActions button{width:var(--touch-button);height:var(--touch-button);min-height:48px;border:1.5px solid #a7badd;gap:3px}
+body[data-edge=yes][data-layout][data-state=run] #flightActions button::before{font-size:21px}
+body[data-edge=yes][data-layout][data-state=run] #flightActions button::after{font-size:12px}
+body[data-edge=yes][data-layout][data-state=run] #flightActions #skill:not([data-cooling=true]){border:2px solid #ffdd95;background:#253d60;color:#fff4de}
+body[data-edge=yes][data-layout][data-state=run] #flightActions button[data-cooling=true]{opacity:.96}
 body[data-edge=yes][data-layout][data-state=run][data-hand=left] #flightActions{right:auto;left:calc(var(--left) + var(--dock-inset,0px));transform:none}
 body[data-edge=yes][data-layout][data-state=run][data-hand=left] #dashBtn{grid-area:1/1}
 body[data-edge=yes][data-layout][data-state=run][data-hand=left] #skill{grid-area:2/1}
@@ -344,10 +347,10 @@ body[data-deep=yes][data-state=run] #chipCompact{display:none!important}
 #dashBtn[data-counter=yes]{border-color:#ffdc91!important;box-shadow:inset 0 0 0 1px #ffc967,0 0 8px #efbd5d62;color:#ffe8b7}
 #overlay>div .longLaunch{border-color:#bd84e1!important;color:#f2d8ff!important} #overlay>div .deepLaunch{border-color:#b78e52!important;color:#ffe5b4!important}
 </style>
-<header><h1>零時電台 II <b> SIGNAL / 04</b> <small id="buildVersion">v25</small></h1><div><a id="releaseHint" hidden>開啟最新版</a><button id="mainMenuBtn" class="menuSetup" type="button" onclick="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" onclick="help()">說明</button> <button id="pauseBtn" onclick="pause()">暫停</button></div></header>
+<header><h1>零時電台 II <b> SIGNAL / 04</b> <small id="buildVersion">v27</small></h1><div><a id="releaseHint" hidden>開啟最新版</a><button id="mainMenuBtn" class="menuSetup" type="button" onclick="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" onclick="help()">說明</button> <button id="pauseBtn" onclick="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
-<label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">標準 52</option><option value="60">放大 60</option></select></label>
+<label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
 <label>往內移動<input type="range" id="insetChoice" min="0" max="36" step="4"></label>
 <label>往上移動<input type="range" id="liftChoice" min="0" max="40" step="4"></label>
 <label>按鈕清晰度<input type="range" id="alphaChoice" min="58" max="100" step="2"></label>
@@ -357,19 +360,19 @@ body[data-deep=yes][data-state=run] #chipCompact{display:none!important}
 <div id="mobileNotes"><strong id="flightNoteTitle">三區航線</strong><span id="flightNote">躲開預警、打倒三區首領。青色訊號箱可選擇回收。</span></div>
 <dialog id="buffDialog" aria-label="本局增益"><h3>本局增益</h3><p>永久改造、護盾和武裝等級不會因換人消失。限時效果只在戰鬥中倒數。</p><ul id="buffList"></ul><button type="button" onclick="document.getElementById('buffDialog').close()">返回</button></dialog>
 <dialog id="boardDialog" aria-label="遠征公開榜"><h3>遠征公開榜</h3>
-<p class="boardNote">成績由玩家的遊戲送出，未做重播驗證。v25 重新平衡，與 v23 分榜；舊紀錄不會自動上傳。</p>
+<p class="boardNote">成績由玩家的遊戲送出，未做重播驗證。舊榜會保留在原版本；原版沿用 v25 計分；Astra 重構版獨立存檔、不登舊榜。</p>
 <form id="boardForm" hidden><p id="boardSubmitInfo"></p><label>公開暱稱<input id="boardNickname" maxlength="24" autocomplete="off" required placeholder="不要填真名、電話或信箱"></label><button id="boardSubmit" type="submit">公開我的成績</button>
 <p class="boardNote">送出後，其他人會看到暱稱、成績、通關時駕駛、版本和接關次數。不會上傳遊戲存檔。</p></form>
 <p id="boardFeedback" role="status"></p>
-<label>版本<select id="boardFilterVersion"><option value="all">所有已收錄版本</option><option value="25">v25</option><option value="23">v23</option></select></label>
-<label>分類<select id="boardFilterMode"><option value="clean">全程通關</option><option value="continue">接關通關</option></select></label>
-<p id="boardStatus" role="status"></p><p class="boardNote">¹ v25 記錄擊破最後首領時的駕駛。v23 保留當時的紀錄。</p><table id="boardList" hidden><thead><tr><th scope="col">名次</th><th scope="col">暱稱</th><th scope="col">分數</th><th scope="col">角色¹</th><th scope="col">版本</th></tr></thead><tbody id="boardRows"></tbody></table>
+<label>版本<select id="boardFilterVersion"><option value="all">所有版本（含舊榜）</option><option value="25">v25</option><option value="23">v23</option></select></label>
+<label>分類<select id="boardFilterMode"><option value="all">全部通關</option><option value="clean">全程通關</option><option value="continue">接關通關</option></select></label>
+<p id="boardStatus" role="status"></p><p class="boardNote">¹ v25 記錄擊破最後首領時的駕駛。v23 保留當時的紀錄。</p><div id="boardList" hidden></div><button type="button" id="boardRetry" hidden onclick="refreshBoard()">重新讀取榜單</button>
 <button type="button" id="boardRemove" hidden>撤下我最近登榜的一筆</button> <button type="button" onclick="document.getElementById('boardDialog').close()">返回</button></dialog>
 <dialog id="audioDialog" aria-label="音量設定"><h3>音量設定</h3><p>音效與配樂可分開調。預覽會依序播放命中、重擊、破甲和擊破。</p>
 <label>戰鬥音效<input type="range" id="sfxVolume" min="0" max="100" step="5"><output id="sfxPercent"></output></label>
 <label>背景配樂<input type="range" id="musicVolume" min="0" max="100" step="5"><output id="musicPercent"></output></label>
 <button type="button" onclick="previewHits()">試聽打擊</button> <button type="button" onclick="document.getElementById('audioDialog').close()">完成</button>
-<p id="audioMessage" role="status"></p></dialog><dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3><p>公開試玩版 v25｜失真遠征・裂頻再調校。</p><p><button type="button" onclick="document.getElementById('manual').close();openAudio()">音量設定</button> <a href="?classic=1">經典三關模式</a></p><p>失真遠征：前三區後接霧橋、失真天頂。每關開場自動儲存。失敗可重打本關；同裝置、同瀏覽器可關掉再回來，不需帳號。全程與接關紀錄分開。每次換區只選一項改造；第 4、5 關的青色信標可停留接通，會改變首領戰，不佔按鈕。</p><div class="fieldGuide"><div style="--guide:#ffb07d"><strong>切線獵手</strong>：長橘線鎖定後直衝，看到線就往側面閃。</div><div style="--guide:#8cecff"><strong>稜鏡堡壘</strong>：正面護甲會擋彈，繞背、用 Claude 貫穿，或用 Gemini 標記打開缺口。</div><div style="--guide:#e6a6ff"><strong>水母播雷</strong>：撤退時留下倒數雷區，圈變亮前撤開。</div></div>手機在畫面左側任意按住，搖桿會出現在手指落點，往想飛的方向拖動。右側按鈕施放技能或衝刺，點角色換人。武器會朝最近的敵人轉向；看小地圖與四向預警，戰場開放後可往外飛。青色訊號箱非必拿，回收後有護盾、技能冷卻縮短並加分。突襲有更多敵機、更密的首領攻勢。雨港 Boss 的紅帶會先預警；離開紅帶，或在發射瞬間衝刺穿過以暴露核心。Gemini 掃描後可換 Grok 爆發；超載結束前換 Claude 則可獲得護盾。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，Q 副武裝，P 暫停。<p><strong>局內武裝：</strong>敵機固定掉藍色晶片，接近會吸收；經驗滿可選並升級副武裝，換人也會保留。綠色修復、金色補盾。尖矛要橫躲，鏡牆找缺口，迴旋刃會轉彎。</p><p><strong>突襲遭遇：</strong>雨港雙向夾擊需斜移；鏡海先打青線另一頭的護航機；核心離開干擾區，技能才會恢復正常充能。音效、滿版和說明在戰鬥時移到暫停畫面。打完前兩關可選下一區合約：停在救援圈換補給，或限時擊落信使換晶片；也可以跳過。</p><p><strong>深域試煉：</strong>每個首領有兩次封鎖，相應血量亮起時先過陣型，再回頭輸出。沒開無敵時擦過敵彈會存反相；充滿後，下次衝刺會清開沿線的子彈，但無法消掉光束和地雷。</p><p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><p><strong>鏡海第二關：</strong>兩座投影器替首領擋彈。可分別擊破；也可用 Claude 沿連線一發貫穿兩座，或用 Gemini 開技能後在倒數內切 Grok，直接打開短爆發窗口。演練不寫入最佳分數。</p><button onclick="$('manual').close()">關閉</button> <button onclick="$('manual').close();openControls()">觸控設定</button> <button onclick="$('manual').close();startMirrorPractice()">鏡海演練</button> <a href="classic.html">回合制原版</a><p>iPhone 要隱藏瀏覽器工具列：在 Safari 點分享 → 加入主畫面 → 開啟為網頁 App，再從主畫面開啟。旋轉後會自動調整，不重開本局。</p></dialog>
+<p id="audioMessage" role="status"></p></dialog><dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3><p>公開試玩版 v27｜Astra 重構版、歷史榜單與大型觸控鍵。</p><p><button type="button" onclick="document.getElementById('manual').close();openAudio()">音量設定</button> <a href="?classic=1">經典三關模式</a></p><p>失真遠征：前三區後接霧橋、失真天頂。每關開場自動儲存。失敗可重打本關；同裝置、同瀏覽器可關掉再回來，不需帳號。全程與接關紀錄分開。每次換區只選一項改造；第 4、5 關的青色信標可停留接通，會改變首領戰，不佔按鈕。</p><div class="fieldGuide"><div style="--guide:#ffb07d"><strong>切線獵手</strong>：長橘線鎖定後直衝，看到線就往側面閃。</div><div style="--guide:#8cecff"><strong>稜鏡堡壘</strong>：正面護甲會擋彈，繞背、用 Claude 貫穿，或用 Gemini 標記打開缺口。</div><div style="--guide:#e6a6ff"><strong>水母播雷</strong>：撤退時留下倒數雷區，圈變亮前撤開。</div></div>手機在畫面左側任意按住，搖桿會出現在手指落點，往想飛的方向拖動。右側按鈕施放技能或衝刺，點角色換人。武器會朝最近的敵人轉向；看小地圖與四向預警，戰場開放後可往外飛。青色訊號箱非必拿，回收後有護盾、技能冷卻縮短並加分。突襲有更多敵機、更密的首領攻勢。雨港 Boss 的紅帶會先預警；離開紅帶，或在發射瞬間衝刺穿過以暴露核心。Gemini 掃描後可換 Grok 爆發；超載結束前換 Claude 則可獲得護盾。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，Q 副武裝，P 暫停。<p><strong>局內武裝：</strong>敵機固定掉藍色晶片，接近會吸收；經驗滿可選並升級副武裝，換人也會保留。綠色修復、金色補盾。尖矛要橫躲，鏡牆找缺口，迴旋刃會轉彎。</p><p><strong>突襲遭遇：</strong>雨港雙向夾擊需斜移；鏡海先打青線另一頭的護航機；核心離開干擾區，技能才會恢復正常充能。音效、滿版和說明在戰鬥時移到暫停畫面。打完前兩關可選下一區合約：停在救援圈換補給，或限時擊落信使換晶片；也可以跳過。</p><p><strong>深域試煉：</strong>每個首領有兩次封鎖，相應血量亮起時先過陣型，再回頭輸出。沒開無敵時擦過敵彈會存反相；充滿後，下次衝刺會清開沿線的子彈，但無法消掉光束和地雷。</p><p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><p><strong>鏡海第二關：</strong>兩座投影器替首領擋彈。可分別擊破；也可用 Claude 沿連線一發貫穿兩座，或用 Gemini 開技能後在倒數內切 Grok，直接打開短爆發窗口。演練不寫入最佳分數。</p><button onclick="$('manual').close()">關閉</button> <button onclick="$('manual').close();openControls()">觸控設定</button> <button onclick="$('manual').close();startMirrorPractice()">鏡海演練</button> <a href="classic.html">回合制原版</a><p>iPhone 要隱藏瀏覽器工具列：在 Safari 點分享 → 加入主畫面 → 開啟為網頁 App，再從主畫面開啟。旋轉後會自動調整，不重開本局。</p></dialog>
 <script>
 const $=id=>document.getElementById(id), cast=[
 ['ChatGPT','#ded4ff','#337477','編排','把混亂排成清單的製作人，連休假都排了三個備案。','先救人，再救收聽率。第三項，記得吃飯。','https://openai.com/chatgpt/overview/'],
@@ -404,14 +407,19 @@ let expeditionStage=/(?:^|[?&])exp=1(?:&|$)/.test(routeQuery)?+(routeQuery.match
 const scoreKey=(hard=false,deep=false,long=false)=>long?'signalBestExpedition21':deep?'signalBestDeep19':hard?'signalBestRaid':'signalBest';
 const zoneTotal=()=>expedition?5:3;
 const gameMode=()=>expedition?'遠征':expert?'深域':raid?'突襲':'標準';
-const dockDefault={hand:'right',size:52,inset:0,lift:0,alpha:82};
+const dockDefault={hand:'right',size:62,inset:0,lift:0,alpha:92};
 let dock={...dockDefault};
 function cleanDock(v={}){
  const pick=(n,lo,hi,fall)=>Number.isFinite(+n)?Math.max(lo,Math.min(hi,+n)):fall;
- return {hand:v.hand==='left'?'left':'right',size:[48,52,60].includes(+v.size)?+v.size:52,
- inset:pick(v.inset,0,36,0),lift:pick(v.lift,0,40,0),alpha:pick(v.alpha,58,100,82)};
+ return {hand:v.hand==='left'?'left':'right',size:[48,52,60,62,72].includes(+v.size)?+v.size:62,
+ inset:pick(v.inset,0,36,0),lift:pick(v.lift,0,40,0),alpha:pick(v.alpha,58,100,92)};
 }
-try{dock=cleanDock(JSON.parse(localStorage.getItem('signal04-touch-v18'))||{});}catch{}
+const dockKey='signal04-touch-v26';
+try{
+ const saved=JSON.parse(localStorage.getItem(dockKey));
+ const prior=saved?null:JSON.parse(localStorage.getItem('signal04-touch-v18'));
+ dock=cleanDock(saved||(prior?{...prior,size:+prior.size===52?62:prior.size,alpha:+prior.alpha===82?92:prior.alpha}:{}));
+}catch{}
 const dockInputs={hand:'handChoice',size:'sizeChoice',inset:'insetChoice',lift:'liftChoice',alpha:'alphaChoice'};
 function applyDock(save=false){
  const b=document.body;b.dataset.hand=dock.hand;
@@ -419,7 +427,7 @@ function applyDock(save=false){
  b.style.setProperty('--dock-lift',dock.lift+'px');b.style.setProperty('--dock-alpha',dock.alpha/100);
  $('stickHint').textContent=dock.hand==='left'?'右側任意按住滑動':'左側任意按住滑動';
  put($('dockSummary'),(dock.hand==='left'?'左手':'右手')+'動作鍵 · '+dock.size+' 像素 · 清晰度 '+dock.alpha+'%');
- if(save){try{localStorage.setItem('signal04-touch-v18',JSON.stringify(dock));}catch{}}
+ if(save){try{localStorage.setItem(dockKey,JSON.stringify(dock));}catch{}}
 }
 function readDockForm(){
  dock=cleanDock(Object.fromEntries(Object.entries(dockInputs).map(([k,id])=>[k,$(id).value])));applyDock(true);
@@ -627,15 +635,16 @@ function restoreExpedition(){
  attemptRestarts++;queuedBuild=ranks.some(v=>v<3)&&xp>=xpNeed();resume();saveCheckpoint();
  signal('接關｜第 '+(z+1)+' 關從頭、保留配裝',2.2);updateReadout();return true;
 }
+function openAstraEdition(){window.location.assign('./astra.html?v=27');}
 function titleControls(i){
  const practiceButton=expeditionStage?btn('開始遠征演練','startExpeditionPractice('+expeditionStage+')'):expertStage?btn('開始深域演練','startDeepPractice('+expertStage+')'):mirrorLink?btn('開始鏡海演練','startMirrorPractice()'):'';
  if(oldModes)return practiceButton+btn('開始飛行','start(false)')+btn('突襲・高難','start(true)')+btn('深域試煉','start(true,true)')+btn('全身立繪','gallery('+i+')');
  const cp=readCheckpoint();
  const label=cp?(cp.phase==='reward'?'繼續遠征・選第 '+(cp.z+2)+' 關改造':'繼續遠征・第 '+(cp.z+1)+' 關（關卡開頭）'):'';
- return practiceButton+(cp?btn(label,'restoreExpedition()'):'')+btn(cp?'開新遠征':'開始五關遠征','newExpedition()')+btn('公開榜','openBoard()')+btn('全身立繪','gallery('+i+')');
+ return practiceButton+(cp?btn(label,'restoreExpedition()'):'')+btn('Astra 重構版','openAstraEdition()')+btn(cp?'開新遠征':'開始五關遠征','newExpedition()')+btn('公開榜','openBoard()')+btn('全身立繪','gallery('+i+')');
 }
 
-const gameBuild=25;
+const gameBuild=27;
 function goMain(){
  expeditionStage=expertStage=0;mirrorLink=oldModes=false;
  try{window.history.replaceState(null,'','?v='+gameBuild);}catch{}
@@ -675,26 +684,76 @@ function openBoard(register=false){
   $('boardSubmitInfo').textContent=(postable.mode==='clean'?'全程通關':'接關通關')+'・'+postable.score.toLocaleString('zh-TW')+' 分・'+postable.pilot;
   try{$('boardNickname').value=localStorage.getItem(scoreFiles.nickname)||'';}catch{}
  }
+ if(!register){$('boardFilterVersion').value='all';$('boardFilterMode').value='all';}
  if(!diag.open)diag.showModal();
  refreshBoard();
 }
-async function refreshBoard(){
- const my=++boardRefresh, version=$('boardFilterVersion').value||'all', mode=$('boardFilterMode').value;
- const status=$('boardStatus'), rows=$('boardRows'), list=$('boardList');
- rows.replaceChildren();list.hidden=true;status.textContent='讀取中…';
- try{
-  const data=await boardRequest({version,mode});if(my!==boardRefresh)return;
-  const sel=$('boardFilterVersion');
-  for(const v of data.versions||[])if(/^\d{1,4}$/.test(v)&&![...sel.options].some(x=>x.value===v))sel.append(new Option('v'+v,v));
-  if(!data.scores?.length){status.textContent='這一榜還沒有成績。完成遠征後，可以在結算畫面登榜。';return;}
-  for(const [i,row] of data.scores.entries()){
-   const tr=document.createElement('tr');
-   for(const [tag,value] of [['th',i+1],['td',row.nickname],['td',Number(row.score).toLocaleString('zh-TW')],['td',row.pilot],['td','v'+row.version]])tr.append(boardNode(tag,value));
-   rows.append(tr);
+const boardKinds={clean:'全程通關',continue:'接關通關'};
+const validBoardVersion=v=>typeof v==='string'&&/^\d{1,4}$/.test(v);
+async function loadBoardSections(version,mode,request=boardRequest){
+ const modes=mode==='all'?Object.keys(boardKinds):[mode];
+ const runs=await Promise.allSettled(modes.map(m=>request({version,mode:m})));
+ const versions=new Set(),sections=[];
+ let missing=0,pages=[];
+ for(const [i,res] of runs.entries()){
+  if(res.status!=='fulfilled'||!Array.isArray(res.value?.scores)){missing++;continue;}
+  const data=res.value, category=modes[i];
+  for(const v of [...(data.versions||[]),...data.scores.map(row=>row.version)])if(validBoardVersion(v))versions.add(v);
+  if(version==='all'&&data.scores.length>=30){
+   const ids=[...new Set([...(data.versions||[]),...data.scores.map(row=>row.version)])].filter(validBoardVersion);
+   for(const v of ids)pages.push({v,category,request:request({version:v,mode:category})});
+  }else{
+   const by=new Map();
+   for(const row of data.scores)if(validBoardVersion(row.version)){if(!by.has(row.version))by.set(row.version,[]);by.get(row.version).push(row);}
+   for(const [v,rows] of by.entries())sections.push({v,category,rows});
   }
-  list.hidden=false;status.textContent='前 '+data.scores.length+' 筆';
- }catch(e){if(my===boardRefresh)status.textContent=e.name==='AbortError'?'讀取逾時，遊戲仍可正常遊玩。':'暫時讀不到排行，遊戲存檔不受影響。';}
+ }
+ const detailed=await Promise.allSettled(pages.map(p=>p.request));
+ for(const [i,result] of detailed.entries()){
+  if(result.status!=='fulfilled'||!Array.isArray(result.value?.scores)){missing++;continue;}
+  if(result.value.scores.length)sections.push({v:pages[i].v,category:pages[i].category,rows:result.value.scores});
+ }
+ sections.sort((a,b)=>Number(b.v)-Number(a.v)||a.category.localeCompare(b.category));
+ return {versions:[...versions].sort((a,b)=>Number(b)-Number(a)),sections,missing,unavailable:!sections.length&&missing>0};
 }
+function renderBoardGroup({v,category,rows},summary){
+ const group=boardNode('div','','rankGroup'), table=document.createElement('table');
+ table.append(boardNode('caption','v'+v+'｜'+boardKinds[category]));
+ const head=document.createElement('thead'), top=document.createElement('tr');
+ for(const title of ['名次','暱稱','分數','角色']){const h=boardNode('th',title);h.scope='col';top.append(h);}
+ head.append(top);table.append(head);
+ const body=document.createElement('tbody');
+ for(const [i,row] of (summary?rows.slice(0,3):rows).entries()){
+  const tr=document.createElement('tr'), rank=boardNode('th',i+1);rank.scope='row';tr.append(rank);
+  for(const value of [row.nickname,Number(row.score).toLocaleString('zh-TW'),row.pilot])tr.append(boardNode('td',value));
+  body.append(tr);
+ }
+ table.append(body);group.append(table);
+ if(summary&&rows.length>3){
+  const more=boardNode('button','查看 v'+v+' '+boardKinds[category]+'完整榜');more.type='button';
+  more.onclick=()=>{$('boardFilterVersion').value=v;$('boardFilterMode').value=category;refreshBoard();};
+  group.append(more);
+ }
+ return group;
+}
+async function refreshBoard(){
+ const my=++boardRefresh, version=$('boardFilterVersion').value||'all', mode=$('boardFilterMode').value||'all';
+ const status=$('boardStatus'), list=$('boardList'), retry=$('boardRetry');
+ list.hidden=true;list.replaceChildren();retry.hidden=true;status.textContent='讀取中…';
+ try{
+  const data=await loadBoardSections(version,mode);
+  if(my!==boardRefresh)return;
+  const sel=$('boardFilterVersion');
+  for(const v of data.versions)if(![...sel.options].some(x=>x.value===v))sel.append(new Option('v'+v,v));
+  if(data.unavailable){status.textContent='暫時讀不到榜單，並非紀錄消失。';retry.hidden=false;return;}
+  if(!data.sections.length){status.textContent='這組篩選沒有成績；切回「所有版本／全部通關」可看其他榜。';return;}
+  const summary=version==='all'&&mode==='all';
+  for(const section of data.sections)list.append(renderBoardGroup(section,summary));
+  list.hidden=false;retry.hidden=!data.missing;
+  status.textContent=data.missing?'有部分榜單暫時讀不到。'+(summary?'每版每類各顯示前三。':''):summary?'每版每類各顯示前三；不同版本不混排。':'各分榜最多顯示前 30 名。';
+ }catch{if(my===boardRefresh){status.textContent='暫時讀不到榜單，並非紀錄消失。';retry.hidden=false;}}
+}
+
 $('boardFilterVersion').onchange=refreshBoard;$('boardFilterMode').onchange=refreshBoard;
 $('boardForm').onsubmit=async(e)=>{
  e.preventDefault();if(boardBusy||!postable||postable.posted)return;

@@ -1,5 +1,5 @@
-const cacheName='signal04-public-v25';
-const files=['./','./index.html','./classic.html','./pilot0.webp','./pilot1.webp','./pilot2.webp','./pilot3.webp','./game.webmanifest','./game-192.png','./game-512.png'];
+const cacheName='signal04-public-v27';
+const files=['./','./index.html','./classic.html','./astra.html','./pilot0.webp','./pilot1.webp','./pilot2.webp','./pilot3.webp','./game.webmanifest','./game-192.png','./game-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
  await cache.addAll(files.map(s=>new Request(new URL(s,self.registration.scope),{cache:'reload'})));
