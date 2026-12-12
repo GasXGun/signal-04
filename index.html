@@ -221,7 +221,7 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
  #overlay h2 .seaSeal{animation:seaRing .66s cubic-bezier(.2,.82,.2,1) both}
  @keyframes seaRing{0%{transform:scaleX(.19) scaleY(1.4);color:transparent;background:#ffebb0}35%{transform:scaleX(1.15) scaleY(.95)}100%{transform:none}}
 }
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v33 · 逐浪</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v34 · 日冕</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -261,7 +261,7 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
 <dialog id="drillDialog" aria-labelledby="drillTitle" class="fieldSheet">
  <div class="sheetHeader"><div><small>模擬頻道 · TACTICAL SIM</small><h3 id="drillTitle">首領演練</h3></div><button type="button" data-cmd="closeDrills()">關閉</button></div>
  <p class="drillIntro">直接練你想練的首領。不覆蓋遠征，不登榜。使用機庫目前選的駕駛。統計只算有結算的演練。</p>
- <div id="drillBody"></div><button type="button" data-cmd="openHexDrill()">基礎教學：金六角破鎖</button>
+ <div id="drillBody"></div><button type="button" data-cmd="railBrief()">角色演練：Claude 日冕雙鎖</button> <button type="button" data-cmd="openHexDrill()">基礎教學：金六角破鎖</button>
 </dialog>
 
 <script>(function flight(){
@@ -1800,7 +1800,7 @@ function aimAssist(){
 ;
 
 // engine/stages
-function reset(){resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
+function reset(){railTrial=null;resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
   contract=null;pattern=null;phaseGate=null;beacons=[];phaseShellSpent=false;beaconBreak=0;bossRotor=null;aftershockAt=0;counterLife=0;bladeCycle=0;gearPulse=null;jammers=[];jammed=false;escort=null;
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactDebris=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
@@ -2012,6 +2012,7 @@ if(s.refract?.h>0&&mirrorShielded()){
 }
 if(s.kind===0){const target=s.seek&&canTarget(s.seek)?Math.atan2(s.seek.y-s.y,s.seek.x-s.x):targetHeading(s.x,s.y);if(target!=null){const old=Math.atan2(s.v,s.u),diff=Math.atan2(sin(target-old),cos(target-old)),r=old+clamp(diff,-d*12,d*12);s.u=620*cos(r);s.v=620*sin(r)}}s.x+=s.u*d;s.y+=s.v*d
 for(let a of en)if(a.h>0&&!a.escaped&&!s.hit.has(a)&&hypot(s.x-a.x,s.y-a.y)<a.r+8){
+ if(a.railPlate){s.hit.add(a);hitRailPlate(a,s);continue;}
  if((a===boss||a.partner)&&s.hit.has(boss))continue;
  const core=a===boss||a.partner,exposed=core&&(mirror?mirror.open>0:(mark>0||openCore>0)),strike=core&&phaseGate?{kind:'guard',hurt:0,dir:Math.atan2(s.v,s.u)}:mirrorStrike(a,s)??resolveContact(a,s,core,exposed);
  const relayBonus=core&&mirror?.open>0&&mirror.source==='relay'&&s.kind===3?1.26:1;
@@ -3833,7 +3834,7 @@ if(z===0){
   g.stroke();g.restore();
 }
 g.restore();g.restore();rect(0,0,fieldW,fieldH,'#050e2142');g.save();if(!reduceMotion())g.translate(shake*sin(T*81)*.5,shake*cos(T*67)*.5);g.translate(-camX,-camY);
-drawFront();drawPhrases();drawDuet();
+drawFront();drawPhrases();drawDuet();if(railTrial)drawRail();
 if(beam){for(const y0 of beam.lanes){
   const live=beam.l<beam.live;
   rect(camX,y0-beam.half,fieldW,beam.half*2,live?'#ff3c83b8':'#f7496940');
@@ -3867,7 +3868,7 @@ if(hasEscort()){
 for(const j of jammers){dot(j.x,j.y,j.r,j.tell>0?'#ae7aff20':'#b077ff40');g.save();g.strokeStyle='#daa4ff';g.lineWidth=3;g.setLineDash(j.tell>0?[8,8]:[18,5]);g.beginPath();g.arc(j.x,j.y,j.r,0,tau);g.stroke();g.restore();label(j.tell>0?'充能干擾 '+Math.max(.1,j.tell).toFixed(1)+'s':'充能干擾',j.x-49,j.y+5,'#f8d8ff',21);}
 drawContract(contract);drawBeacons();
 for(const m of mines)drawMine(m);
-for(let a of en){if(duet.partner&&(a===boss||a.partner)){drawSingleTower(a);continue}if(a.role>=5){drawPerformer(a);continue}if(a.courier){drawCourier(a);continue}if(a.projector){drawProjector(a);continue}if(a===boss&&mirror){drawMirror();continue}if(a.role!==undefined){drawMob(a);continue}if(a===boss){drawAtlasBoss(a);continue}seaBearer(a)}
+for(let a of en){if(a.railPlate)continue;if(duet.partner&&(a===boss||a.partner)){drawSingleTower(a);continue}if(a.role>=5){drawPerformer(a);continue}if(a.courier){drawCourier(a);continue}if(a.projector){drawProjector(a);continue}if(a===boss&&mirror){drawMirror();continue}if(a.role!==undefined){drawMob(a);continue}if(a===boss){drawAtlasBoss(a);continue}seaBearer(a)}
 if(mirror&&mirror.boss===boss)mirrorRead();
 for(const a of items)drawSupply(a);
 if(pattern)drawPattern(pattern);drawRotor();
@@ -4128,6 +4129,7 @@ function actionReadout(el,title,time,extra=null){
 }
 function put(el,s){if(el.textContent!==s)el.textContent=s}
 function combatStatus(){
+ if(railTrial)return railStatus();
  if(phaseGate){const p=phaseGate;if(p.silenced)return {kind:'skill',tag:'已阻斷',line:'下一枚六角出現時再衝刺'};return {kind:'warn',tag:deepLabels[z]+' '+Math.min(p.step+1,p.max)+'/'+p.max,line:p.done?'等最後一波通過，才能攻擊本體':p.axis==='x'?'橫掃｜上下找青色缺口':p.axis==='y'?'縱掃｜左右找青色缺口':'旋向交替｜往旋臂間穿'};}
  const encounter=typeof duelStatus==='function'?duelStatus():null;if(encounter)return encounter;
  if(beam){
@@ -4156,7 +4158,7 @@ function updateReadout(){
  if(mode!=='run'&&!$('beatCard').hidden)$('beatCard').hidden=true;const phase='0'+(z+1)+' / 0'+zoneTotal();
   drawBuffDock();
  if(mode==='run'){
-  put($('zoneHud'),practice?(training?(training.drift?'逐浪 · ':'演練 · ')+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
+  put($('zoneHud'),railTrial?'演練 · 日冕雙鎖':practice?(training?(training.drift?'逐浪 · ':'演練 · ')+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
   put($('hpHud'),val+' / 100 HP');
   const meter=$('hpMeter');
   if(meter.getAttribute('aria-valuenow')!==val){meter.setAttribute('aria-valuenow',val);meter.dataset.level=health<=30?'low':health<=60?'mid':'high';$('hpFill').style.width=val+'%'}
@@ -4195,6 +4197,7 @@ function updateReadout(){
     put(label,ready?kit[i].split(' · ')[1]:cd[i].toFixed(1)+' 秒');
     const card=label.parentElement;
     if(card){
+      const disabled=!!railTrial&&mode==='run';if(card.disabled!==disabled)card.disabled=disabled;
       const sec=ready?'':Math.ceil(cd[i])+'s';
       if(card.dataset.wait!==sec)card.dataset.wait=sec;
     }
@@ -4222,13 +4225,13 @@ function goMain(){
 
  home();
 }
-function choose(i){if(!['run','title'].includes(mode))return;const previous=id;id=i;document.body.style.setProperty('--pilot',colors[id]);if(mode==='run'&&id!==previous){relays++;if(previous===relay){if(modules.has(0)){drones=Math.max(drones,2.5);mark=Math.max(mark,1.15);}if(previous===0&&id===2){mark=Math.max(mark,3.8);signal('接力・Dot 鎖定掃描')}
+function choose(i){if(!['run','title'].includes(mode)||(railTrial&&mode==='run'))return;const previous=id;id=i;document.body.style.setProperty('--pilot',colors[id]);if(mode==='run'&&id!==previous){relays++;if(previous===relay){if(modules.has(0)){drones=Math.max(drones,2.5);mark=Math.max(mark,1.15);}if(previous===0&&id===2){mark=Math.max(mark,3.8);signal('接力・Dot 鎖定掃描')}
 if(previous===2&&id===3){if(!mirror){openCore=Math.max(openCore,3.4);signal('接力・破綻超載')}else if(mirror.scan>0&&mirror.open<=0){openMirror('relay');}}
 if(previous===3&&id===1){recharge(expedition?9:19,true);signal('接力・緊急校對')}
 if(previous===1&&id===0){drones=Math.max(drones,2.6);signal('接力・偵察自律')}}relay=-1;}$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" aria-pressed="'+(i===j)+'" data-cmd="choose('+j+')">'+art(j)+'<span>'+n+'</span><small id="c'+j+'">'+kit[j].split(' · ')[1]+'</small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' ｜ '+tactics[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600) }else{return hangar(i);}}
 function hero(i){$('overlay').innerHTML+='<img class="hero" src="'+source(i)+'" alt="'+titles[i]+'">'}
 function say(s){line=s;until=T+2.5}
-function restart(){if(training)return startDrill(training.stage,training.round);if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
+function restart(){if(railTrial)return startRail();if(training)return startDrill(training.stage,training.round);if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
 function openBuffs(){
  const list=$('buffList');list.replaceChildren();
  for(const i of modules){const li=document.createElement('li');li.append(guideNode('span',guideSymbols[i]||'◆','sigil'),document.createTextNode(moduleNames[i]+'：'+moduleInfo[i]));list.append(li);}
@@ -4390,6 +4393,85 @@ function drillEnd(win){
 }
 
 ;
+// Pilot technique: reuse Claude's actual charged volley and the normal flight controls.
+// Runs without enemy spawns, score writes, or expedition saving.
+const railKey='pilot-claude-rail-v34';
+let railTrial=null;
+function railRecord(){
+ const r=storageObject(railKey)||{};
+ return {tries:clamp(Math.floor(Number(r.tries)||0),0,9999),wins:clamp(Math.floor(Number(r.wins)||0),0,9999),best:Number.isFinite(r.best)&&r.best>0?r.best:0};
+}
+function railBrief(){
+ if(mode==='run')pause();
+ const r=railRecord();
+ const summary=r.tries?'本機通過 '+r.wins+'／'+r.tries+' 次'+(r.best?' · 最快 '+r.best.toFixed(1)+' 秒':''):'還沒有演練紀錄。';
+ $('drillBody').innerHTML='<p class="drillBrief"><strong>Claude｜日冕雙鎖</strong><br>先沿左側移到金色對準線，放開方向約半秒，讓同一發金色滿蓄力砲穿過兩座鎖。擊穿後，紅線會固定在砲擊位置，立刻向上或下離開，等掃描通過。</p><p class="drillStats">'+summary+'</p><button class="drillStart" type="button" data-cmd="startRail()">開始 Claude 演練</button>'+btn('回首領列表','openDrills()');
+ if(!$('drillDialog').open)$('drillDialog').showModal();
+}
+function startRail(){
+ $('drillDialog').close();
+ start(false,false,false,true);
+ practice=true;z=1;reset();choose(1);
+ worldW=maps[1].w;worldH=maps[1].h;
+ x=worldW*.38;y=worldH*.50-112;
+ camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
+ const plates=[156,252].map((offset,i)=>({x:x+offset,y:worldH*.50,railPlate:i+1,h:1,r:21,lit:0,age:0,life:Infinity}));
+ en.push(...plates);
+ railTrial={plates,since:T,mode:'charge',lane:y,until:0,done:false};
+}
+function hitRailPlate(a,s){
+ if(!railTrial||railTrial.mode!=='charge'||!s.rail||!s.primary||s.owner!==1)return;
+ a.lit=T+.33;
+ if(!railTrial.plates.every(p=>s.hit.has(p)))return;
+ const q=railTrial;
+ q.mode='warn';q.lane=y;q.until=T+1.2;
+ for(const p of q.plates){p.h=0;burst(p.x,p.y,'#fff0be',18);}
+ mirrorSounds('break');tone(355,.22,{type:'triangle',end:188,vol:.054});shake=4;
+}
+function tickRail(){
+ const q=railTrial;
+ if(q.mode==='charge'){if(T-q.since>=22)finishRail(false,'先對準金線，再放開移動，讓自動開火變成金色蓄力砲。');return}
+ if(q.mode==='warn'&&T>=q.until){q.mode='scan';q.until=T+.34;tone(139,.29,{type:'triangle',end:69,vol:.074});}
+ if(q.mode!=='scan')return;
+ if(Math.abs(y-q.lane)<=60){finishRail(false,'已用同一發貫穿兩鎖。看到紅線就上下離開，直到掃描結束。');return}
+ if(T>=q.until)finishRail(true,'同一發貫穿兩鎖，也躲過了掃描。實戰遇到排成一線的投影，可以用同一招。');
+}
+function finishRail(won,note){
+ const q=railTrial;if(!q||q.done)return;q.done=true;
+ const r=railRecord(), seconds=Math.max(.1,Math.round((T-q.since)*10)/10);
+ keepObject(railKey,{tries:Math.min(9999,r.tries+1),wins:Math.min(9999,r.wins+(won?1:0)),best:won?Math.min(r.best||seconds,seconds):r.best});
+ if(won)cue('clear');else cue('hit');
+ transition('end');
+ panel('角色演練 · CLAUDE',won?'日冕雙鎖 · 通過':'結束演練',note+'<span class="tactic">本次 '+seconds.toFixed(1)+' 秒 · 只記本機，不影響遠征或排名。</span>',btn('再試一次','startRail()')+btn('返回演練選單','openDrills()')+(readCheckpoint()?btn('回到遠征存點','restoreExpedition()'):'')+btn('返回主選單','goMain()'));
+}
+function railStatus(){
+ const q=railTrial;
+ if(q.mode!=='charge')return {kind:'warn',tag:q.mode==='warn'?'掃描前兆 '+Math.max(0,q.until-T).toFixed(1)+'s':'掃描中',line:'往上或下離開紅帶，等白線掃過'};
+ const aligned=Math.abs(y-q.plates[0].y)<32;
+ return aligned?{kind:'notice',tag:'① 日冕長軌 · '+Math.floor(rig.steady*100)+'%',line:'放開方向，同一發金色砲穿過雙鎖'}:
+  {kind:'notice',tag:'① 對準雙鎖',line:'先沿左側移到金線高度，再放開方向'};
+}
+function drawRail(){
+ const q=railTrial;if(q.mode==='charge'){
+  const [p,n]=q.plates;
+  chordLine(camX+20,p.y,n.x+19,n.y,'#efdda6ac',2,true);
+  if(Math.abs(y-p.y)>32){seaArrow(x,p.y,y<p.y?tau/4:-tau/4,'#ffe3a5');}
+  for(const a of q.plates){
+   const c=a.lit>T?'#fff5d5':'#ecc272',r=a.r;
+   dot(a.x,a.y,r+5,c+'28');
+   poly('#141d36',a.x,a.y-r,a.x+r,a.y,a.x,a.y+r,a.x-r,a.y);
+   const line=(u,v,i,j)=>chordLine(a.x+u,a.y+v,a.x+i,a.y+j,c,3);
+   line(0,-r,r,0);line(r,0,0,r);line(0,r,-r,0);line(-r,0,0,-r);
+   dot(a.x,a.y,6,c);label(String(a.railPlate),a.x-5,a.y-30,'#fff0be',18);
+  }
+ }else{
+  const c=q.mode==='scan';
+  rect(camX,q.lane-60,fieldW,120,c?'#fb3659a3':'#f33e724d');
+  for(const dy of [-60,60])chordLine(camX,q.lane+dy,camX+fieldW,q.lane+dy,c?'#fff1d8':'#ff87ad',3,!c);
+  if(c)rect(camX,q.lane-3,fieldW,6,'#ffcfdb');
+ }
+}
+
 // ui/router
 // The sole boundary for menu-driven state changes. No string evaluation or executable attributes.
 function transition(next){
@@ -4402,7 +4484,7 @@ function transition(next){
  }
 }
 const actions=Object.freeze({
- openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
+ railBrief,startRail,openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
  pilotRetry,retryWith,start,startRehearsal,startMirrorPractice,startExpeditionPractice,startDeepPractice,
  dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,refreshRankBoard,submitRank,removeRank,
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
@@ -4436,6 +4518,10 @@ document.addEventListener('click',event=>{
 function update(d){
  const enemyTime=tickTimers(d);
  const movement=fly(d);
+ if(railTrial){
+  moveCamera(d);automaticFire(movement,d);tickAllies(d);
+  endTick(d,enemyTime);tickRail();return;
+ }
  moveCamera(d);
  directWave(d,enemyTime);
  automaticFire(movement,d);
