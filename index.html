@@ -205,7 +205,18 @@ body[data-state=title] #overlay:before{background:repeating-linear-gradient(168d
 body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):not([data-cooling="true"])::after{content:attr(data-chip) " · " attr(data-refill);font-size:10px}
 
 .archive30{display:inline-flex;font-size:.8rem;align-items:center;min-height:40px;color:#dbc49e;pointer-events:auto;}
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v30 · 潮汐</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+#drillDialog{width:min(640px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:clamp(12px,3vw,21px);background:linear-gradient(160deg,#202846,#101728);border:1px solid #8293b3}
+.drillChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.drillChoices button{min-width:0;min-height:56px}
+.drillChoices small{display:block;color:inherit;opacity:.8}
+.drillPhases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.drillPhases button{min-width:0}
+.drillBrief{background:#121b32;border-left:3px solid #ead4a8;padding:8px 11px;min-height:3em;color:#f9ead3}
+.drillIntro,.drillStats{font-size:.9rem;color:#d3daed}
+.fieldSheet button.drillStart{width:100%;color:#11192c;background:#e3c597;border:1px solid #fbe4b1;font-weight:900;margin-top:4px}
+@media(max-width:420px){.drillChoices{grid-template-columns:repeat(2,minmax(0,1fr))}.drillIntro{margin:.4rem 0}.drillPhases button{font-size:.88rem}}
+
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v31 · 潮汐</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -240,6 +251,12 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
  <div id="rankResults" aria-live="polite"></div>
  <section id="submitRecord" hidden><h4>用暱稱登榜</h4><p id="submitSummary"></p><label>暱稱 <input id="rankNickname" maxlength="32" autocomplete="off" placeholder="1–16 字"></label><button data-cmd="submitRank()">公開這筆紀錄</button><small>只公開暱稱、成績、通關角色、接關次數。不要填真名、電話或信箱。</small></section>
  <button id="removeRecord" data-cmd="removeRank()" hidden>撤下本機最後登榜紀錄</button><p id="rankMessage" role="status"></p>
+</dialog>
+
+<dialog id="drillDialog" aria-labelledby="drillTitle" class="fieldSheet">
+ <div class="sheetHeader"><div><small>模擬頻道 · TACTICAL SIM</small><h3 id="drillTitle">首領演練</h3></div><button type="button" data-cmd="closeDrills()">關閉</button></div>
+ <p class="drillIntro">直接練你想練的首領。不覆蓋遠征，不登榜。使用機庫目前選的駕駛。統計只算有結算的演練。</p>
+ <div id="drillBody"></div><button type="button" data-cmd="openHexDrill()">基礎教學：金六角破鎖</button>
 </dialog>
 
 <script>(function flight(){
@@ -1169,6 +1186,7 @@ function tickDuet(e){
   if((inLane||inDisk)&&inv<=0){q.fired=true;hurt(14,'duel')}
  }
  if(q.time<=0){
+  if(drillCueDone(q))return true;
   boss.wait=Math.max(.62,boss.wait);duet.phrase=null;duet.next=boss.age+7.5;
  }
  return true;
@@ -1716,7 +1734,7 @@ function reset(){resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig()
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactDebris=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
   skillUntil=scanHits=0;hitNote=null;lastHit=null;mines=[];mirror=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
-function start(hard=raid,deep=false,long=false,skipSave=false){rankedRun=!!long&&!skipSave;freshDraft();rehearsal=false;beatsWon=locksCut=0;attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'拖曳自動開火 · 靠近目標優先瞄準':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(!skipSave)saveCheckpoint();}
+function start(hard=raid,deep=false,long=false,skipSave=false){training=null;rankedRun=!!long&&!skipSave;freshDraft();rehearsal=false;beatsWon=locksCut=0;attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'拖曳自動開火 · 靠近目標優先瞄準':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(!skipSave)saveCheckpoint();}
 function startMirrorPractice(){
  start(false);practice=true;z=1;reset();worldW=maps[1].w;worldH=maps[1].h;
  x=520;y=worldH*.5;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
@@ -1728,7 +1746,7 @@ function startDeepPractice(n=1){
  t=25;wave=4;salvageIssued=true;inv=1.6;gear=0;ranks[0]=1;spawn(3);if(portraitBattle)camX=centerCamera(cameraFocus(x,boss.x,fieldW),fieldW,worldW);
 }
 function startExpeditionPractice(n=4){
- start(true,true,true,true);practice=true;z=clamp(n-1,3,4);reset();worldW=maps[z].w;worldH=maps[z].h;
+ start(true,true,true,true);practice=true;z=clamp(n-1,0,4);reset();worldW=maps[z].w;worldH=maps[z].h;
  x=worldW*.42;y=worldH*.52;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
  t=25;wave=4;salvageIssued=true;inv=1.6;gear=0;ranks[0]=2;spawn(3);if(portraitBattle)camX=centerCamera(cameraFocus(x,boss.x,fieldW),fieldW,worldW);
 }
@@ -1849,7 +1867,7 @@ for(const a of en){
   const core=a===boss,ax=x-a.x,ay=y-a.y,distance=hypot(ax,ay),r=Math.atan2(ay,ax);
   if(core){
     if(phaseGate)continue;
-    if(expert&&!practice&&z===0&&!a.opener){a.opener=true;beginTide(a)}
+    if(expert&&(!practice||training?.round===0)&&z===0&&!a.opener){a.opener=true;beginTide(a)}
     if(tide)continue;
     if(tickDuet(e))continue;
     const phase=expert?(a.deepPass||0):a.h<a.max*.38?2:a.h<a.max*.69?1:0;
@@ -3888,7 +3906,7 @@ function updateReadout(){
  if(mode!=='run'&&!$('beatCard').hidden)$('beatCard').hidden=true;const phase='0'+(z+1)+' / 0'+zoneTotal();
   drawBuffDock();
  if(mode==='run'){
-  put($('zoneHud'),practice?(rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
+  put($('zoneHud'),practice?(training?'演練 · '+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
   put($('hpHud'),val+' / 100 HP');
   const meter=$('hpMeter');
   if(meter.getAttribute('aria-valuenow')!==val){meter.setAttribute('aria-valuenow',val);meter.dataset.level=health<=30?'low':health<=60?'mid':'high';$('hpFill').style.width=val+'%'}
@@ -3945,7 +3963,7 @@ function titleControls(i){
  if(oldModes)return practiceButton+btn('開始飛行','start(false)')+btn('突襲・高難','start(true)')+btn('深域試煉','start(true,true)')+btn('全身立繪','gallery('+i+')');
  const cp=readCheckpoint();
  const label=cp?(cp.phase==='reward'?'繼續遠征・選第 '+(cp.z+2)+' 關改造':'繼續遠征・第 '+(cp.z+1)+' 關（關卡開頭）'):'';
- return practiceButton+(cp?btn(label,'restoreExpedition()'):'')+btn(cp?'開新遠征':'開始五關遠征','newExpedition()')+btn('破拍演練','startRehearsal()')+btn('全身立繪','gallery('+i+')');
+ return practiceButton+(cp?btn(label,'restoreExpedition()'):'')+btn(cp?'開新遠征':'開始五關遠征','newExpedition()')+btn('首領演練','openDrills()')+btn('全身立繪','gallery('+i+')');
 }
 
 
@@ -3960,7 +3978,7 @@ if(previous===3&&id===1){recharge(expedition?9:19,true);signal('接力・緊急�
 if(previous===1&&id===0){drones=Math.max(drones,2.6);signal('接力・偵察自律')}}relay=-1;}$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" aria-pressed="'+(i===j)+'" data-cmd="choose('+j+')">'+art(j)+'<span>'+n+'</span><small id="c'+j+'">'+kit[j].split(' · ')[1]+'</small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' ｜ '+tactics[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600) }else{return hangar(i);}}
 function hero(i){$('overlay').innerHTML+='<img class="hero" src="'+source(i)+'" alt="'+titles[i]+'">'}
 function say(s){line=s;until=T+2.5}
-function restart(){if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
+function restart(){if(training)return startDrill(training.stage,training.round);if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
 function openBuffs(){
  const list=$('buffList');list.replaceChildren();
  for(const i of modules){const li=document.createElement('li');li.append(guideNode('span',guideSymbols[i]||'◆','sigil'),document.createTextNode(moduleNames[i]+'：'+moduleInfo[i]));list.append(li);}
@@ -3971,7 +3989,7 @@ function openBuffs(){
 function resume(){transition('run');$('overlay').innerHTML='';clearInput();}
 function pause(){if(mode=='run'){transition('pause');panel(zone[z]+'　／　'+score+' 分','暫停播送',cast[id][0]+'　·　'+kit[id]+'<br>'+arsenal[gear][0]+' Lv.'+ranks[gear]+'　晶片 '+xp+'/'+xpNeed()+(expedition?'<br>核心'+(coreLevel()===3?'滿級，每 8 晶片加速武裝 2.5 秒':'自動升級')+' · 盾上限 '+reserveLimit()+'，破盾冷卻 4 秒':'')+(expert?'<br>'+pilotStyles[id].passive+'　'+tempo.charges[id]+'/'+pilotStyles[id].hits+'<br>'+pilotStyles[id].echo:''),btn('繼續','resume()')+btn('手冊與數值','showFieldGuide()')+btn('觸控設定','openControls()')+btn('音量設定','openAudio()')+(expedition?btn('本局增益','openBuffs()'):'')+btn(expedition&&!practice?'重打本關':'重新開始','restart()')+btn(expedition&&!practice?'返回主選單・保留紀錄':'返回主選單','goMain()'))}else if(mode=='pause')resume()}
 function help(){showFieldGuide()}
-function finish(win){transition('end');markRunForBoard(win);
+function finish(win){if(training){if(training.round){training.outcome=duet.wins>0?'counter':'hit';drillEnd(duet.wins>0)}else drillEnd(win);return}transition('end');markRunForBoard(win);
  if(practice){
    panel((expert?'深域演練':'鏡海演練')+' ・ 不計最佳分數',win?(expert?'試煉通過':'拆盾成功'):'演練中斷',expert?(win?'成功擊破首領。':'讀清陣型預警，封鎖解除再輸出。')+'<br>破拍 '+beatsWon+' · 提早解封 '+locksCut+' 次<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ｜ 反相 '+counterUse+' 次':(win?'鏡面已解除。':'再試一次：先讓投影器失效，再攻擊本體。')+'<br>拆投影 '+mirrorFlanks+' 次 ｜ 掃描接力 '+mirrorRelays+' 次',btn('再練這一關','restart()')+btn('返回主選單','goMain()'));hero(id);return;
  }
@@ -3989,8 +4007,8 @@ function finish(win){transition('end');markRunForBoard(win);
  const tag=gameMode()+' ・ 本局 '+score+'／'+(expedition?(attemptRestarts?'接關最佳 ':'全程最佳 '):'最佳 ')+high;
  const recovery=expedition&&!win?'<br>接關會從第 '+(z+1)+' 關開頭重打，帶回進關時的耐久、配裝和分數。'+(!checkpointDisk?'目前瀏覽器未允許永久儲存，請勿關閉這頁。':''):'';
  const replay=expedition?(win?btn('開始新遠征','newExpedition()'):btn('繼續第 '+(z+1)+' 關　↻','restoreExpedition()')):btn('再飛一次','restart()');
- panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition?'<br>通關時駕駛：'+cast[id][0]+(attemptRestarts?' ｜ 接關 '+attemptRestarts+' 次':''):''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+(win&&expedition&&rankedRun?btn('排行榜與登榜','openRankBoard()'):'')+(!win&&expedition?btn('換人接關','pilotRetry()'):'')+btn('返回主選單','goMain()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>破拍 '+beatsWon+' 枚 · 提早解封 '+locksCut+' 次<br>本關最高 '+phrase.best+' 連擊 · 斷網 '+phrase.cuts+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span>');hero(win?j:id)}
-function home(){expert=expedition=false;document.body.dataset.deep='no';queuedBuild=false;gearCD=0;practice=false;transition('title');z=0;reset();choose(id);updateReadout()}
+ panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition?'<br>通關時駕駛：'+cast[id][0]+(attemptRestarts?' ｜ 接關 '+attemptRestarts+' 次':''):''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+(win&&expedition&&rankedRun?btn('排行榜與登榜','openRankBoard()'):'')+(!win&&expedition?btn('換人接關','pilotRetry()')+btn('演練本關首領','practiceFromFail()'):'')+btn('返回主選單','goMain()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>破拍 '+beatsWon+' 枚 · 提早解封 '+locksCut+' 次<br>本關最高 '+phrase.best+' 連擊 · 斷網 '+phrase.cuts+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span>');hero(win?j:id)}
+function home(){training=null;expert=expedition=false;document.body.dataset.deep='no';queuedBuild=false;gearCD=0;practice=false;transition('title');z=0;reset();choose(id);updateReadout()}
 function pilotRetry(){
  if(mode!=='end'||!readCheckpoint())return;
  const picks=flightKits.map((a,i)=>btn(cast[i][0]+' · '+a.name+'<small>'+a.desc+'</small>','retryWith('+i+')')).join('');
@@ -4049,6 +4067,73 @@ function updateBeatCard(){
 }
 ;
 
+// ui/training: practice has its own records and never calls the leaderboard.
+const drillKey='training-v31-local';
+const drillModes=['完整首領','二階反制','三階反制'];
+const drillFocus=[
+ ['離開紅帶，或衝過金色鐘擺。','兩條紅帶同時蓄力，認金色鐘擺再衝。'],
+ ['到側邊的青圈停留 0.32 秒。','閃開縱向掃描，再到另一側的青圈停留。'],
+ ['進青圈停留 0.32 秒，或退到熱環外。','多一道外環；先看空隙，再進青圈。'],
+ ['衝刺穿過兩塔之間的金線；沿線平行衝不算。','十字合擊只需截斷兩塔原本的金線。'],
+ ['先離開起點 112 單位，再衝回起點星痕。','會再記下一個足跡，仍只需要衝回第一顆星。']
+];
+let drillZone=0,drillRound=1,training=null;
+function drillRecords(){const r=storageObject(drillKey);return r&&typeof r==='object'&&!Array.isArray(r)?r:{}}
+function drillSlot(stage,round){return String(stage+':'+round)}
+function drillStats(stage,round){const x=drillRecords()[drillSlot(stage,round)]||{};return {tries:Math.max(0,Math.min(9999,Number(x.tries)||0)),wins:Math.max(0,Math.min(9999,Number(x.wins)||0)),best:Math.max(0,Number(x.best)||0)}}
+function drillBrief(stage,round){
+ if(!round)return '保留實戰攻擊和三階段機制。建議先各練一次反制，再試完整戰。';
+ return drillFocus[stage][round-1];
+}
+function drillChooser(){
+ const d=$('drillDialog'),body=$('drillBody'),stats=drillStats(drillZone,drillRound);
+ const set=drillRound?'反制':'擊破';
+ const summary=stats.tries?('本機 '+set+' '+stats.wins+'／'+stats.tries+' 次'+(stats.best?'・最快 '+stats.best.toFixed(1)+' 秒':'')):'這個項目還沒有演練紀錄。';
+ body.innerHTML='<div class="drillChoices" aria-label="選擇首領">'+bossNames.map((b,i)=>
+  '<button type="button" data-cmd="chooseDrillBoss('+i+')" aria-pressed="'+(i===drillZone)+'"><small>0'+(i+1)+' · '+zone[i]+'</small>'+b+'</button>').join('')+'</div>'+
+  '<div class="drillPhases" aria-label="選擇演練項目">'+drillModes.map((n,i)=>'<button type="button" data-cmd="chooseDrillPhase('+i+')" aria-pressed="'+(i===drillRound)+'">'+n+'</button>').join('')+'</div>'+
+  '<p class="drillBrief">'+drillBrief(drillZone,drillRound)+'</p>'+
+  '<p class="drillStats">'+summary+'</p>'+
+  '<button class="drillStart" type="button" data-cmd="startDrill('+drillZone+','+drillRound+')">開始演練</button>';
+ if(!d.open)d.showModal();
+}
+function openDrills(){if(mode==='run')pause();drillChooser()}
+function chooseDrillBoss(stage){if(Number.isInteger(stage)&&stage>=0&&stage<bossNames.length){drillZone=stage;drillChooser()}}
+function chooseDrillPhase(round){if([0,1,2].includes(round)){drillRound=round;drillChooser()}}
+function startDrill(stage,round){
+ if(!Number.isInteger(stage)||stage<0||stage>=bossNames.length||![0,1,2].includes(round))return;
+ $('drillDialog').close();
+ startExpeditionPractice(stage+1);
+ drillZone=stage;drillRound=round;training={stage,round,since:T,concluded:false,finished:false,outcome:null};
+ if(round){
+  boss.deepPass=round;
+  boss.h=boss.max*(round===1?.67:.34);
+  if(mirror)openMirror('parts');
+  inv=0;
+  inviteDuel(boss);
+  if(!duet.phrase){training=null;finish(false);return}
+ }
+ signal(drillBrief(stage,round),2.0);
+}
+function drillCueDone(q){
+ if(!training?.round||training.concluded)return false;
+ training.outcome=q.mode==='won'?'counter':q.fired?'hit':'dodge';
+ drillEnd(training.outcome==='counter');return true;
+}
+function drillEnd(win){
+ if(!training||training.concluded)return;
+ const a=training;a.concluded=true;
+ const elapsed=Math.round(Math.max(0.1,T-a.since)*10)/10;
+ const key=drillSlot(a.stage,a.round), all=drillRecords(), last=drillStats(a.stage,a.round);
+ all[key]={tries:Math.min(9999,last.tries+1),wins:Math.min(9999,last.wins+(win?1:0)),best:win?Math.min(last.best||elapsed,elapsed):last.best};
+ keepObject(drillKey,all);
+ const title=a.round?(win?'反制成功':a.outcome==='dodge'?'安全閃過':'反制未完成'):(win?'首領擊破':'演練中斷');
+ const note=a.round?(win?'成功解除攻勢。遠征中，反制會露核並補盾。':a.outcome==='dodge'?'保守路線也成立。若要拿反制獎勵，再試下面的動作。':'盯住前兆，別等警示區變紅才移動。'):(win?'已走完完整首領戰。要針對單一階段加練，可返回選單。':'可改練二階或三階反制，不用重走前面的波次。');
+ transition('end');panel(zone[a.stage]+' · '+drillModes[a.round],title,note+'<br>'+drillBrief(a.stage,a.round)+'<span class="tactic">本次 '+elapsed.toFixed(1)+' 秒 · 剩餘耐久 '+Math.ceil(hp)+' · 反制 '+duet.wins+' 次<br>只記本機演練，不影響遠征存點或排名。</span>',
+ btn('再練一次','startDrill('+a.stage+','+a.round+')')+btn('返回演練選單','openDrills()')+(readCheckpoint()?btn('回到遠征存點','restoreExpedition()'):'')+btn('返回主選單','goMain()'));
+}
+
+;
 // ui/router
 // The sole boundary for menu-driven state changes. No string evaluation or executable attributes.
 function transition(next){
@@ -4061,6 +4146,7 @@ function transition(next){
  }
 }
 const actions=Object.freeze({
+ openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
  pilotRetry,retryWith,start,startRehearsal,startMirrorPractice,startExpeditionPractice,startDeepPractice,
  dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,refreshRankBoard,submitRank,removeRank,
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
