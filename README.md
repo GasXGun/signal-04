@@ -1,7 +1,9 @@
 # 零時電台 II ｜ 逆光航線
 
-## 公開試玩 v17
+## 公開試玩 v18
 
+- 手機可調左右手、動作區位置、48–60px 按鍵與透明度；區域之間有救援、截擊兩種可選合約。
+- 手機戰鬥 HUD 與副武裝按鈕重新排版；突襲新增雙向夾擊、護航聯防與充能干擾，資源及技能重新平衡。
 - 三區各有特殊彈幕；擊落敵機掉晶片，局內可選升級脈衝、磁軌或蜂群。新增副武裝鍵，擴大戰區及可視範圍。
 - 鏡海首領有兩座投影器，拆雙投影或 Gemini→Grok 接力都能開啟攻擊窗口。可直接演練第二關，不影響最佳分數。
 - 新增直衝獵手、正面帶護甲的堡壘與倒數布雷敵；重擊後退、破甲與擊落各有不同回饋。
@@ -9,7 +11,7 @@
 - 手機橫向與直向都填滿可用畫面；直立鏡頭採廣角，首領出畫面會顯示方向提示。
 - 左側按住即出現浮動搖桿，右側可同時衝刺或放技能；轉向畫面不會重開本局。
 - 選角和結算不留血條、戰鬥按鈕或冷卻；三區由首領帶動進度。
-- 遊戲內「說明」會顯示公開試玩版 v17。舊回合制入口仍保留。
+- 遊戲內「說明」會顯示公開試玩版 v18。舊回合制入口仍保留。
 
 [開始飛行](https://gasxgun.github.io/signal-04/) · [回合制原版](https://gasxgun.github.io/signal-04/classic.html)
 
@@ -42,3 +44,4 @@ GitHub Pages 提供靜態網頁，作者電腦關機仍可遊玩。首次連網�
 動作版採用專案提供者授權公開的四張立繪，分別為白龍 ChatGPT、橙髮持書的 Claude、星飾貓耳 Gemini 與金髮藍眼的 Grok。選角時按「全身立繪」可切換檢視。圖片沿用原始 893 × 1600 解析度，僅轉換成 WebP。角色參考索引為[藍色大肥魚](https://xn--pssy23gqgbz2d718b.com/zh-hant/characters)。圖片權利歸原作者所有。回合制原版保留初版 SVG 造型。
 
 離線請將四個 pilot*.webp 檔與 index.html 放在同一目錄。
+\n## 設計參考\n\n- [Apple Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls)／[Android Touch targets](https://developer.android.com/guide/topics/ui/accessibility/views/apps-views)：保留可點範圍，讓 UI 不擋戰場。\n- [Playdigious：Dead Cells 手機版](https://playdigious.com/games/dead-cells)：把按鈕位置與尺寸交給玩家。\n- [Valve：Left 4 Dead 的戰鬥節奏](https://cdn.cloudflare.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf#page=78)：區分壓力峰值與空檔，而非恆定增加敵量。\n
