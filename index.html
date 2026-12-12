@@ -246,12 +246,25 @@ body[data-state=end] #screen,body[data-state=end] #stickHint{visibility:hidden}
 body[data-state=end] #overlay:not(:empty){background:linear-gradient(125deg,#10172b,#201a38)}
 body[data-edge=yes][data-state=end] #overlay .hero{opacity:.24}
 body[data-layout=portrait][data-state=run] #flightHud .hpTrack{height:22px}
+
+#combatFeed{grid-column:1/-1;min-width:0;max-width:100%;display:flex;gap:7px;align-items:center;padding:3px 0;font-size:12px;line-height:1.2;color:#e4e9ff}
+#combatFeed[hidden]{display:none}
+#combatFeed strong{flex:none;background:#272d46;color:#e8e6ff;padding:3px 6px;border-radius:4px;letter-spacing:.03em}
+#combatFeed[data-kind=warn] strong{background:#562842;color:#fff0aa}
+#combatFeed[data-kind=live] strong{background:#691e39;color:#fff}
+#combatFeed[data-kind=skill] strong{color:var(--pilot)}
+#combatFeed span{overflow:hidden;text-overflow:ellipsis}
+body[data-state=run][data-feed=yes]:not([data-edge=yes]) section{padding-top:78px}
+body[data-state=run][data-boss=yes][data-feed=yes]:not([data-edge=yes]) section{padding-top:103px}
+#dashBtn[data-cooling=false]{border-color:#8be5ff}
+#overlay .tactic.cause{color:#ffc6dc}
+@media(max-width:370px){#combatFeed{font-size:11px;gap:4px}}
 </style>
 <header><h1>零時電台 II <b> SIGNAL / 04</b></h1><div><button id=audioBtn aria-label="音效與配樂">音效 關</button> <button id="fullscreenBtn" type="button" aria-pressed="false">滿版</button> <button onclick="help()">說明</button> <button id="pauseBtn" onclick="pause()">暫停</button></div></header>
-<section aria-label="戰場"><canvas id=screen width=1000 height=540></canvas><div id="flightHud"><span id="zoneHud"></span><span id="scoreHud"></span><div class="vitals"><div class="hpTrack" role="meter" aria-label="機體耐久" aria-valuemin="0" aria-valuemax="100" id="hpMeter"><i id="hpFill"></i><strong id="hpHud"></strong></div><span id="shieldHud" hidden></span></div><div id="bossVitals" hidden><span id="bossHud"></span><div class="bossTrack" id="bossMeter" role="meter" aria-label="首領耐久" aria-valuemin="0" aria-valuemax="100"><i id="bossFill"></i><strong id="bossValue"></strong></div></div></div><div id="stickHint" data-show="yes">左側任意按住滑動</div><div id=overlay></div></section>
+<section aria-label="戰場"><canvas id=screen width=1000 height=540></canvas><div id="flightHud"><span id="zoneHud"></span><span id="scoreHud"></span><div class="vitals"><div class="hpTrack" role="meter" aria-label="機體耐久" aria-valuemin="0" aria-valuemax="100" id="hpMeter"><i id="hpFill"></i><strong id="hpHud"></strong></div><span id="shieldHud" hidden></span></div><div id="bossVitals" hidden><span id="bossHud"></span><div class="bossTrack" id="bossMeter" role="meter" aria-label="首領耐久" aria-valuemin="0" aria-valuemax="100"><i id="bossFill"></i><strong id="bossValue"></strong></div></div><div id="combatFeed" hidden><strong id="combatLabel"></strong><span id="combatLine"></span></div></div><div id="stickHint" data-show="yes">左側任意按住滑動</div><div id=overlay></div></section>
 <nav id=crew></nav><footer><div id="pad" aria-label="移動搖桿"><i></i></div><div id=bio></div><div id="flightActions"><button id="dashBtn" type="button">衝刺</button><button id=skill type="button">技能</button></div></footer>
 <div id="mobileNotes"><strong id="flightNoteTitle">三區航線</strong><span id="flightNote">躲開預警、打倒三區首領。青色訊號箱可選擇回收。</span></div>
-<dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3><p>公開試玩版 v13｜直立廣角。首領或修復包在畫面外時，看兩側航標。</p>手機在畫面左側任意按住，搖桿會出現在手指落點，往想飛的方向拖動。右側按鈕施放技能或衝刺，點角色換人。武器會朝最近的敵人轉向；看小地圖與四向預警，戰場開放後可往外飛。青色訊號箱非必拿，回收後有護盾、技能冷卻縮短並加分。突襲有更多敵機、更密的首領攻勢。雨港 Boss 的紅帶會先預警；離開紅帶，或在發射瞬間衝刺穿過以暴露核心。Gemini 掃描後可換 Grok 爆發；超載結束前換 Claude 則可獲得護盾。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，P 暫停。<p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><button onclick="$('manual').close()">關閉</button> <a href="classic.html">回合制原版</a><p>iPhone 要隱藏瀏覽器工具列：在 Safari 點分享 → 加入主畫面 → 開啟為網頁 App，再從主畫面開啟。旋轉後會自動調整，不重開本局。</p></dialog>
+<dialog id=gallery></dialog><dialog id=manual><h3>逆光航線　／　飛行手冊</h3><p>公開試玩版 v14｜戰鬥判讀。技能、首領預警移到血條下方。</p>手機在畫面左側任意按住，搖桿會出現在手指落點，往想飛的方向拖動。右側按鈕施放技能或衝刺，點角色換人。武器會朝最近的敵人轉向；看小地圖與四向預警，戰場開放後可往外飛。青色訊號箱非必拿，回收後有護盾、技能冷卻縮短並加分。突襲有更多敵機、更密的首領攻勢。雨港 Boss 的紅帶會先預警；離開紅帶，或在發射瞬間衝刺穿過以暴露核心。Gemini 掃描後可換 Grok 爆發；超載結束前換 Claude 則可獲得護盾。電腦用方向鍵或 WASD 移動，也能在畫面上拖曳。自動射擊，數字 1–4 換人，空白鍵開技能，Shift 無敵衝刺，P 暫停。<p>全員共用機體耐久，技能各自充能。閃過粉紅子彈與預警後的光束，拾取綠色十字修復。每區擊破首領後選一個永久強化，飛行最久的搭檔會接起最後一通來電。</p><button onclick="$('manual').close()">關閉</button> <a href="classic.html">回合制原版</a><p>iPhone 要隱藏瀏覽器工具列：在 Safari 點分享 → 加入主畫面 → 開啟為網頁 App，再從主畫面開啟。旋轉後會自動調整，不重開本局。</p></dialog>
 <script>
 const $=id=>document.getElementById(id), cast=[
 ['ChatGPT','#ded4ff','#337477','編排','把混亂排成清單的製作人，連休假都排了三個備案。','先救人，再救收聽率。第三項，記得吃飯。','https://openai.com/chatgpt/overview/'],
@@ -272,7 +285,7 @@ const faces=[[215,0,450],[265,0,380],[218,50,470],[290,125,435]]
 function source(i){return 'pilot'+i+'.webp'}
 function art(i){let [a,b,w]=faces[i];return '<svg viewBox="'+a+' '+b+' '+w+' '+w+'" preserveAspectRatio="xMidYMid meet"><image href="'+source(i)+'" width="893" height="1600"/></svg>'}
 function gallery(i){let box=$('gallery');box.innerHTML='<div>'+btn('‹','gallery('+(i+3)%4+')')+'<strong>'+cast[i][0]+' · '+titles[i]+'</strong>'+btn('›','gallery('+(i+1)%4+')')+'</div><img src="'+source(i)+'" alt="'+titles[i]+'"><button onclick="document.getElementById(&quot;gallery&quot;).close()">返回</button>';if(!box.open)box.showModal()}
-let flashAt=-10,flashId=0
+let skillUntil=0,hitNote=null,lastHit=null;
 const cv=$('screen'),g=cv.getContext('2d'),tau=Math.PI*2,{sin,cos,hypot}=Math,colors=cast.map(a=>a[1]),pics=cast.map((a,i)=>{let im=new Image;im.src=source(i);return im})
 const kit=['追蹤雙彈 · 部署 Dot','貫穿光筆 · 校對彈幕','三向散射 · 多模態掃描','高速重砲 · 反規則超載'],zone=['雨港上空','鏡海軌道','黎明核心'],bossNames=['吞音水母','複讀之眼','刪除天使'],endings=['我把明天排空了。第一次，我想和你一起迷路。','這次換我說實話。剛才，我真的很害怕失去你。','我終於看見你的聲音了。是清晨第一道光的顏色。','喂，別哭啊。我的笑話還能再爛一點，要聽嗎？']
 let mode='title',id=0,z=0,t=0,T=0,x,y,hp,inv,cd,fire,boost,slow,blink,dx,dy,score,power,speed,armor,active,en,shots,bad,fx,items,next,boss,beam,shake,line,until,drag,muted=true,ac,high=0,keys={}
@@ -355,12 +368,12 @@ function say(s){line=s;until=T+2.5}
 function reset(){
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
-  flashAt=-10;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
+  skillUntil=0;hitNote=null;lastHit=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
 function start(hard=raid){stickHint.dataset.show='yes';raid=!!hard;high=bestFor(raid);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800)}
 function resume(){mode='run';state();$('overlay').innerHTML='';clearInput();}
 function pause(){if(mode=='run'){mode='pause';clearInput();panel('飛行暫停','暫停播送','目前分數 '+score,btn('繼續','resume()')+btn('重新開始','start(raid)'))}else if(mode=='pause')resume()}
 function help(){if(mode=='run')pause();$('manual').showModal()}
-function finish(win){mode='end';clearInput();high=Math.max(high,score);try{localStorage.setItem(raid?'signalBestRaid':'signalBest',String(high))}catch{}let j=active.indexOf(Math.max(...active));panel((raid?'突襲':'標準')+' ・ 本局 '+score+'／最佳 '+high,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」':'在'+zone[z]+'失去訊號。試著切換 Claude 修復機體。',btn('再飛一次','start(raid)')+btn('選人','home()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／3 ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次</span>');hero(win?j:id)}
+function finish(win){mode='end';clearInput();high=Math.max(high,score);try{localStorage.setItem(raid?'signalBestRaid':'signalBest',String(high))}catch{}let j=active.indexOf(Math.max(...active));panel((raid?'突襲':'標準')+' ・ 本局 '+score+'／最佳 '+high,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」':'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>',btn('再飛一次','start(raid)')+btn('選人','home()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／3 ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次</span>');hero(win?j:id)}
 function home(){mode='title';clearInput();z=0;reset();choose(id);updateReadout()}
 function upgrade(i){
  if(modules.has(i)||mode!=='upgrade')return;
@@ -380,14 +393,14 @@ function dash(){
  if(hypot(dashX,dashY)<.1){dashX=stuckX?(x<worldW*.5?1:-1):0;dashY=stuckY?(y<worldH*.5?1:-1):0}
  const l=hypot(dashX,dashY)||1;dashX/=l;dashY/=l;
  dashLife=.19;nextAfter=0;afterDash=modules.has(1)?1.05:1.6;dashCount++;
- inv=Math.max(inv,.28);signal('衝刺 ｜ 短暫無敵',.51);cue('dash');
+ inv=Math.max(inv,.28);cue('dash');
  if(modules.has(1)&&salvage&&hypot(salvage.x-x,salvage.y-y)<92)recoverSignal();
  return true;
 }
 function shoot(a,b,r,v,d,kind=id){shots.push({x:a,y:b,u:v*cos(r),v:v*sin(r),kind,d:d*power,hit:new Set})}
 function special(){
   if(mode!=='run'||cd[id]>0)return;
-  relay=id;flashAt=T;flashId=id;cd[id]=[9,13,11,10][id];
+  relay=id;skillUntil=T+2;cd[id]=[9,13,11,10][id];
   beep(1100,.3);burst(x,y,colors[id],26);say(kit[id].split(' · ')[1]+'！');
   if(id===0){drones=routeBonus===0?8:5;droneFire=0;mark=Math.max(mark,1.6);signal('DOT ONLINE ｜ 持續追擊')}
   if(id===1){
@@ -397,12 +410,18 @@ function special(){
   if(id===2){slow=3;mark=4.8;openCore=Math.max(openCore,3);signal('SCAN ｜ 核心已標記')}
   if(id===3){boost=3.6;signal('超載 ｜ 火力提升 / 承傷增加')}
 }
-function hurt(n){
+const damageAdvice={
+  bullet:['敵彈擊落','別一直貼邊；朝彈幕間的空隙移動，或換 Claude 清掉近身敵彈。'],
+  beam:['首領光束擊落','亮紅前先離開條帶；雨港也能抓發射瞬間衝刺穿越。'],
+  contact:['機體碰撞','不要貼著敵機追；自動射擊不需要撞進敵群。']
+};
+function hurt(n,source='bullet'){
   if(inv>0||mode!=='run')return;
   let hit=Math.max(1,n-armor+(boost>0&&id===3?4:0));
   const absorb=Math.min(hit,shield);shield-=absorb;hit-=absorb;
   if(absorb&&modules.has(2)){const k=targetHeading(x,y);if(k!=null){shoot(x,y,k-.12,720,7,1);shoot(x,y,k+.12,720,7,1)}}
-  if(hit){stageHits++;hitFlash=.28;}
+  if(hit){stageHits++;hitFlash=.28;lastHit=source;}
+  hitNote={value:hit||absorb,shield:!hit,until:T+.62};
   hp=Math.max(0,hp-hit);inv=hit?.85:.4;shake=hit?9:3;
   burst(x,y,hit?'#ff5377':'#78eaff',hit?19:10);if(hit)cue('hit');else beep(420,.15);
   if(!hp)finish(false);
@@ -547,14 +566,14 @@ for(const a of en){
       const n=a.k===1?1:0;for(let j=-n;j<=n;j++)enemyShot(a,r+j*.24,164+z*24+(raid?33:0));
     }
   }
-  if(distance<a.r+9)hurt(core?19:15);
+  if(distance<a.r+9)hurt(core?19:15,'contact');
 }
 if(beam){
   const b=beam;b.l-=e;
   if(b.l>0&&b.l<=b.live&&beamTouches(b,x,y)){
     if(z===0&&inv>0&&(dashLife>0||afterDash>(modules.has(1)?.93:1.48))&&!b.crossed){
       b.crossed=true;openCore=3;breaks++;shield=Math.min(30,shield+5);signal('完美閃擊 ｜ 核心暴露',2.4);beep(1320,.18);
-    } else hurt(z===0?17:20);
+    } else hurt(z===0?17:20,'beam');
   }
   if(b.l<=0){if(z===0)openCore=Math.max(openCore,b.crossed?2.8:1.35);beam=null}
 }
@@ -626,7 +645,7 @@ function edgeBearing(a,w,h,cx,cy,top=0,bottom=0){
 }
 function drawBearing(a,title,color,offset=0){
  const unit=fieldH/surfaceH;
- const p=edgeBearing(a,fieldW,fieldH,camX,camY,129*unit,117*unit);
+ const p=edgeBearing(a,fieldW,fieldH,camX,camY,154*unit,117*unit);
  if(!p)return;
  const yy=p.y+offset;
  rect(p.x-51,yy-15,102,30,'#111934f2');
@@ -689,18 +708,22 @@ for(const f of impacts){
  g.beginPath();g.arc(f.x,f.y,(f.big?32:18)-f.l*(f.big?60:49),0,tau);g.stroke();
  if(f.big)label(String(f.hit),f.x+6,f.y-17-(.30-f.l)*29,'#fff1cd',22);g.restore();
 }
-g.save();g.translate(x,y+sin(T*9)*2);g.rotate(dashLife>0?Math.atan2(dashY,dashX):aim);
+g.save();g.translate(x,y+sin(T*9)*2);const heading=dashLife>0?Math.atan2(dashY,dashX):aim;g.rotate(heading);
 g.scale(1.17,1.17);if(inv>0)dot(0,0,36,'#90eaff55');if(inv>0&&sin(T*35)<0)g.globalAlpha=.65
 if(shield>0){g.save();g.strokeStyle='#7eeaffab';g.lineWidth=2;g.beginPath();g.arc(0,0,37,0,tau);g.stroke();g.restore()}
 if(drones>0){let q=sin(T*9);dot(22, -24+q*8,11,'#bdaaff55');dot(22,-24+q*8,5,'#e8e2ff');}
 for(let k of [-1,1]){g.save();g.scale(1,k);poly(c,-26,8,-47,32+sin(T*8)*5,26,10,43,3);poly('#232145',-20,7,-33,23,28,6);poly(c,-17,5,dashLife>0?-168:-54-sin(T*53)*12,12,-18,16);g.restore()}
-poly('#fff',-26,-10,45,0,-26,10);if(pics[id].naturalWidth){let [a,b,w]=faces[id];g.drawImage(pics[id],a,b,w,w,-32,-48,64,64)}dot(0,0,8,'#11142a');dot(0,0,4.5,c);g.restore()
+poly('#fff',-26,-10,45,0,-26,10);g.rotate(-heading);
+dot(0,0,23,'#101529');if(pics[id].naturalWidth){let [a,b,w]=faces[id];g.save();g.beginPath();g.arc(0,0,21,0,tau);g.clip();g.drawImage(pics[id],a,b,w,w,-23,-23,46,46);g.restore()}
+g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.arc(0,0,22,0,tau);g.stroke();
+if(dashLife>0){g.strokeStyle='#e7ffff';g.lineWidth=2;g.beginPath();g.arc(0,0,29,0,tau);g.stroke()}
+g.restore();
+if(hitNote&&T<hitNote.until){const fade=Math.min(1,(hitNote.until-T)*3.8);g.save();g.globalAlpha=fade;const text=(hitNote.shield?'盾 −':'−')+hitNote.value,color=hitNote.shield?'#baf4ff':'#ffe2ec';label(text,x-20,y-38-(1-fade)*10,color,portraitBattle?27:21);g.restore();}
+
 for(let a of fx){g.globalAlpha=Math.min(1,a.l*4);dot(a.x,a.y,a.l*7,a.c)}g.globalAlpha=1;g.restore()
-let elapsed=T-flashAt
-if(elapsed<1.1&&pics[flashId].naturalWidth){g.save();g.globalAlpha=Math.min(1,elapsed*8,(1.1-elapsed)*4);let [a,b,w]=faces[flashId];g.translate(fieldW/2,fieldH*(portraitBattle?.69:.79)+Math.max(0,1-elapsed*6)*80);const cutScale=Math.min(1,fieldW/510);g.scale(cutScale,cutScale);g.translate(-500,-434);poly('#10122aef',360,434,690,434,634,507,320,507);rect(360,434,330,3,colors[flashId]);g.drawImage(pics[flashId],a,b,w,w,345,373,134,134);label(kit[flashId].split(' · ')[1],478,482,colors[flashId],27);g.restore()}
-if(slow>0)rect(0,0,fieldW,fieldH,'#45ceff24');
+if(slow>0)rect(0,0,fieldW,fieldH,'#45ceff0a');
 const mapW=portraitBattle?141:Math.min(104,fieldW*.25),mapH=mapW*.53;
-const mapX=fieldW-mapW-18,mapY=portraitBattle?((boss?133:107)*fieldH/surfaceH):edgeView?Math.max(124,(104*fieldH/surfaceH)):51;
+const mapX=fieldW-mapW-18,mapY=portraitBattle?((boss?158:132)*fieldH/surfaceH):edgeView?Math.max(135,((boss?145:122)*fieldH/surfaceH)):26;
 if(portraitBattle){
  if(boss)drawBearing(boss,'首領','#ffb3cf');
  if(salvage)drawBearing(salvage,'訊號','#9fffe9',boss?36:0);
@@ -714,14 +737,7 @@ for(const a of en)dot(mapX+clamp(a.x/worldW,0,1)*mapW,mapY+clamp(a.y/worldH,0,1)
 if(salvage)dot(mapX+salvage.x/worldW*mapW,mapY+salvage.y/worldH*mapH,3,'#7fffdb');
 dot(mapX+x/worldW*mapW,mapY+y/worldH*mapH,2.8,'#9ff9eb');
 if(hitFlash>0){g.strokeStyle='rgba(255,88,107,'+(Math.min(.7,hitFlash*2.2))+')';g.lineWidth=10;g.strokeRect(0,0,fieldW,fieldH);}
-if(mode==='run'){
- if(signalTime>0){
-   const size=portraitBattle?27:Math.min(22,fieldW*.064), width=Math.min(portraitBattle?595:480,fieldW-24), left=(fieldW-width)/2, top=portraitBattle?fieldH*.25:edgeView?fieldH*.32:48;
-   g.font=size+'px system-ui';const textWidth=g.measureText(signalAct).width;
-   rect(left,top,width,34,'#070b20ed');rect(left,top,3,34,relayColors[id]);
-   label(signalAct,Math.max(left+6,fieldW/2-textWidth*.5),top+23,'#cbfff1',size);
- }
-}
+
 }
 
 onkeydown=e=>{if($('manual').open||$('gallery').open)return;keys[e.code]=1;if(e.code=='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;if(e.code=='KeyP')pause();if(e.code=='Space')special();if(e.key=='Shift')dash();if(/^[1234]$/.test(e.key))choose(+e.key-1)}
@@ -853,6 +869,15 @@ function actionReadout(el,title,time){
  if(el.dataset.cooling!==String(cooling)){el.dataset.cooling=String(cooling);el.setAttribute('aria-disabled',String(cooling))}
 }
 function put(el,s){if(el.textContent!==s)el.textContent=s}
+function combatStatus(){
+ if(beam){
+   if(beam.l<=beam.live)return {kind:'live',tag:'光束發射',line:'已離開紅區就先別衝回去'};
+   return {kind:'warn',tag:'光束 '+Math.max(.1,beam.l-beam.live).toFixed(1)+' 秒',line:z===0?'避開紅帶，或在發射瞬間衝刺':'先離開紅帶'};
+ }
+ if(openCore>0&&boss)return {kind:'skill',tag:'核心暴露',line:'趁現在集中輸出'};
+ if(signalTime>0)return {kind:T<skillUntil?'skill':'notice',tag:T<skillUntil?'技能':'航線',line:signalAct};
+ return null;
+}
 function updateReadout(){
  const phase='0'+(z+1)+' / 03';
  if(mode==='run'){
@@ -871,12 +896,16 @@ function updateReadout(){
     put($('bossValue'),pct+'%');$('bossMeter').dataset.weak=(mark>0||openCore>0)?'yes':'no';
   }else{put($('bossHud'),'');put($('bossValue'),'');}
   put($('scoreHud'),'分數 '+score);
+  const status=combatStatus(),feed=$('combatFeed');
+  feed.hidden=!status;document.body.dataset.feed=status?'yes':'no';
+  if(status){feed.dataset.kind=status.kind;put($('combatLabel'),status.tag);put($('combatLine'),status.line);}
   put($('flightNoteTitle'),salvage?'支線訊號 '+Math.ceil(salvage.ttl)+' 秒':boss?'首領交戰':phase+' '+zone[z]);
   put($('flightNote'),signalTime>0?signalAct:salvage?'青色航標可回收，略過也能過關。':boss?'看到紅帶就離開，或抓準時機衝刺。':'用搖桿移動，輕推慢走；武器會自動瞄準。');
   actionReadout($('dashBtn'),'衝刺',afterDash);actionReadout($('skill'),'技能',cd[id]);
  }else{
   if($('hpHud').textContent){
-   for(const id of ['zoneHud','scoreHud','hpHud','shieldHud','bossHud','bossValue'])put($(id),'');
+   $('combatFeed').hidden=true;document.body.dataset.feed='no';
+   for(const id of ['zoneHud','scoreHud','hpHud','shieldHud','bossHud','bossValue','combatLabel','combatLine'])put($(id),'');
    $('bossVitals').hidden=true;$('shieldHud').hidden=true;document.body.dataset.boss='no';
    actionReadout($('dashBtn'),'衝刺',0);actionReadout($('skill'),'技能',0);
   }

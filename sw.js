@@ -1,4 +1,4 @@
-const cacheName='signal04-public-v13'
+const cacheName='signal04-public-v14'
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','./index.html','./classic.html','./pilot0.webp','./pilot1.webp','./pilot2.webp','./pilot3.webp','./game.webmanifest','./game-192.png','./game-512.png'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
