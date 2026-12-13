@@ -221,7 +221,7 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
  #overlay h2 .seaSeal{animation:seaRing .66s cubic-bezier(.2,.82,.2,1) both}
  @keyframes seaRing{0%{transform:scaleX(.19) scaleY(1.4);color:transparent;background:#ffebb0}35%{transform:scaleX(1.15) scaleY(.95)}100%{transform:none}}
 }
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v34 · 日冕</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v35 · 風暴</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -1187,7 +1187,7 @@ function inviteDuel(a){
    q.lines.push({a:{x,y:0},b:{x,y:worldH},r:42});
    q.target=point(x+(x>worldW*.5?-142:142),y,56)
   }else{horizontal(y,44);q.target=point(x,y+hDir*129,56)}
-  if(training?.drift)planRefraction(q,a);
+  if(training?.drift||stormActive())planRefraction(q,a);
  }else if(z===2){
   // Hot annuli move neither the camera nor the player. Enter the cold vent to divert them.
   const spot=point(x+65*side,y,48);
@@ -1265,10 +1265,109 @@ function tickDuet(e){
 damageAdvice.duel=['合擊命中','紅色前兆鎖定位置後先退開；反制不是必做，不必硬追。'];
 ;
 
+// storm campaign
+// Five-stage storm campaign. Old ranked campaign is run under its original rules.
+const stormMaps=[[2210,1190],[2500,1360],[2680,1490],[2650,1430],[2820,1560]];
+const stormPaint=['#ffc480','#d9a7ff','#f1a0fc','#a6a9ff','#ffca8a'];
+const stormNames=['斜雨切港','折鏡雙潮','日蝕螺旋','雙塔交網','星裂種陣'];
+const stormHints=['沿青色缺口穿過斜雨','先過第一道，再找反側缺口','從旋臂之間斜穿，不要直退','先過橫網，再轉身穿直網','先辨認停住的種子，別在近處繞圈'];
+const stormPhases=[
+ [[4.1,7.8],[12.1,16.4],[21.2,25.9]],
+ [[4.2,8.5],[12.0,16.4],[21.0,26.3]],
+ [[4.1,8.7],[13.0,17.9],[22.4,28.6]],
+ [[4.0,8.2],[12.0,16.8],[21.6,27.5]],
+ [[4.1,8.6],[12.4,17.7],[22.6,29.1]]
+];
+let stormRun=false, stormCue=null, stormSchedule=0;
+function stormActive(){return stormRun&&expedition&&!practice}
+function stormPlan(){
+ const index=stormSchedule++, flip=(index+z)%2?1:-1, d=1.17-(z*.055);
+ const p={i:index,phase:0,time:d,total:d,flip,camX,camY,w:fieldW,h:Math.min(fieldH,worldH),origin:{x,y}};
+ const sy=clamp(y+flip*(z===3?120:110),95,worldH-95),sx=clamp(x-flip*135,100,worldW-100);
+ const ox=flip>0?Math.max(30,camX+85):Math.min(worldW-30,camX+fieldW-85);
+ const oy=clamp(y-flip*205,70,worldH-70);
+ p.sx=sx;p.sy=sy;p.ox=ox;p.oy=oy;
+ stormCue=p;cue('beam');
+}
+function stormVolley(p){
+ const initial=bad.length;
+ const d=p.flip, v=197+17*z+p.i*6, ar=Math.atan2(p.origin.y-p.oy,p.origin.x-p.ox);
+ const x0=d>0?Math.max(-35,p.camX-35):Math.min(worldW+35,p.camX+p.w+35);
+ const y0=d>0?Math.max(-35,p.camY-35):Math.min(worldH+35,p.camY+fieldH+35);
+ function gateY(gap,form,second=false){
+  const edge=second?clamp(p.origin.x+(d>0?1:-1)*440,32,worldW-32):x0;
+  const dir=second?(d>0?Math.PI:0):(d>0?0:Math.PI);
+  const sep=z===3?53:55,cut=z===1?93:z===3?110:106;
+  const base=Math.floor(Math.max(42,p.origin.y-400)/sep)*sep;
+  for(let yy=base;yy<=Math.min(worldH-30,p.origin.y+400);yy+=sep)if(Math.abs(yy-gap)>cut)
+   enemyShot({x:edge+(form==='spear'?d*(yy-p.origin.y)*.23:0),y:yy},dir,v*(form==='spear'?1.32:1),form);
+ }
+ if(z===0)gateY(p.sy,'spear');
+ if(z===1)gateY(p.phase?clamp(p.sy-2*d*110,90,worldH-90):p.sy,'wall',!!p.phase);
+ if(z===2){
+  for(let arm=0;arm<4;arm++)for(let i=0;i<4+p.i;i++)enemyShot({x:p.ox,y:p.oy},ar+arm*tau/4+i*.18+d*p.phase*.27,v*(.70+i*.22),'curve',d*.51);
+ }
+ if(z===3){
+  if(!p.phase)gateY(p.sy,'wall');
+  else for(let xx=Math.max(25,p.origin.x-520);xx<=Math.min(worldW-25,p.origin.x+520);xx+=55)if(Math.abs(xx-p.sx)>129)enemyShot({x:xx,y:y0},d>0?tau/4:-tau/4,v*1.13,'wallH');
+ }
+ if(z===4){
+  for(let i=-3;i<=3;i++){
+   if(i===d)continue;
+   enemyShot({x:p.ox,y:p.oy},ar+i*.24+p.phase*.095,v*(.82+Math.abs(i)*.09),'split');
+   bad.at(-1).brakeAt=.76+Math.abs(i)*.055;
+  }
+ }
+ for(let i=initial;i<bad.length;i++)bad[i].storm=stormPaint[z];
+ tone(147,.21,{type:'triangle',end:55,vol:.065});
+}
+function stepStorm(e){
+ if(!stormActive())return;
+ if(boss){stormCue=null;return}
+ const times=stormPhases[z][stormSchedule];
+ if(!stormCue&&times&&t>=times[0])stormPlan();
+ if(!stormCue)return;
+ const p=stormCue;p.time-=e;
+ if(p.time>0)return;
+ stormVolley(p);
+ if(!p.phase&&z!==0){p.phase=1;p.time=p.total=([0,1.22,.58,1.12,.92][z]);}
+ else stormCue=null;
+}
+function drawStorm(){
+ const p=stormCue;if(!p)return;
+ const u=clamp(1-p.time/p.total,0,1), red='#ffb095a0', safe='#84f4d8be';
+ if(z===0||z===1||z===3){
+  const y=p.phase&&z===1?clamp(p.sy-2*p.flip*110,90,worldH-90):p.sy, py=clamp(y,35,worldH-35);
+  if(z===3&&p.phase){
+   rect(p.sx-129,camY,258,fieldH,'#84f4d812');
+   chordLine(p.sx,camY,p.sx,camY+fieldH,safe,3,true);
+   for(const d of [-1,1])chordLine(p.sx+129*d,camY,p.sx+129*d,camY+fieldH,red,3,true);
+  }else{
+   const pad=z===3?110:z===1?93:106;
+   rect(camX,py-pad,fieldW,pad*2,'#84f4d812');
+   chordLine(camX,py,camX+fieldW,py,safe,3,true);
+   for(const d of [-1,1])chordLine(camX,py+pad*d,camX+fieldW,py+pad*d,red,2,true);
+  }
+ }else{
+  const ar=Math.atan2(p.origin.y-p.oy,p.origin.x-p.ox);
+  const rings=z===2?4:5;
+  for(let i=0;i<rings;i++){
+   const a=z===2?ar+i*tau/4:ar+(i-2)*.26;
+   chordLine(p.ox,p.oy,p.ox+cos(a)*450,p.oy+sin(a)*450,red,2,true);
+  }
+  dot(p.ox,p.oy,15+27*u,'#ffa88262');dot(p.ox,p.oy,7,'#ffefd3');
+ }
+}
+function startStorm(){
+ start(true,true,true,true);stormRun=true;rankedRun=false;reset();syncViewport();
+ signal('風暴遠征｜留意來向預告，青線是缺口',3.1);saveCheckpoint();
+}
+
 // platform/progress
+const stormCheckpointKey='signal04-storm-v35-checkpoint';
 const checkpointKey='signal04-expedition-checkpoint-v22', assistBestKey='signal04-expedition-continue-best-v22';
 const statNames=['score','xp','collection','kills','contractsWon','secured','missed','flawless','relays','breaks','near','shotCount','counterUse','cleanGates','gateTotal','damageSerial','beaconsTaken','mirrorFlanks','mirrorRelays','stageHits','beatsWon','locksCut'];
-let storedCheckpoint,checkpointDisk=true,attemptRestarts=0;
+const checkpointCache=new Map();let checkpointDisk=true,attemptRestarts=0;
 function assistBest(){try{return Number(vault.getItem(assistBestKey))||0;}catch{return 0;}}
 function unpackCheckpoint(c){
  if(!c||c.v!==1||!['flight','reward'].includes(c.phase)||!Number.isInteger(c.z)||c.z<0||c.z>4||(c.phase==='reward'&&c.z===4)
@@ -1278,37 +1377,47 @@ function unpackCheckpoint(c){
  const int=(value,min,max)=>Math.floor(n(value,min,max));
  const rank=c.ranks.map(x=>int(x,0,3));
  const mods=[...new Set(c.mods.filter(x=>Number.isInteger(x)&&x>=0&&x<moduleNames.length))].slice(0,c.z);
- return {v:1,rankRules:c.rankRules===scoreRules30?scoreRules30:null,draft:readDraft(c.draft),phase:c.phase,z:c.z,pilot:c.pilot,hp:n(c.hp,1,100),sh:n(c.sh,0,mods.includes(2)?18:14),power:n(c.power,1,1.4),speed:n(c.speed,1,1.3),armor:n(c.armor,0,2),
+ return {v:1,storm:!!c.storm,rankRules:c.rankRules===scoreRules30?scoreRules30:null,draft:readDraft(c.draft),phase:c.phase,z:c.z,pilot:c.pilot,hp:n(c.hp,1,100),sh:n(c.sh,0,mods.includes(2)?18:14),power:n(c.power,1,1.4),speed:n(c.speed,1,1.3),armor:n(c.armor,0,2),
   ranks:rank,boost:n(c.boost,0,8),slow:n(c.slow,0,8),mark:n(c.mark,0,8),cd:Array.isArray(c.cd)&&c.cd.length===4?c.cd.map(v=>n(v,0,30)):[0,0,0,0],shellSpent:!!c.shellSpent,gear:int(c.gear,0,3),gearCD:n(c.gearCD,0,20),routeBonus:int(c.routeBonus,-1,moduleNames.length-1),mission:int(c.mission,-1,1),
   drones:n(c.drones,0,10),flux:n(c.flux,0,100),seed:int(c.seed,0,4294967295),retries:int(c.retries,0,9999),
   lineup:c.lineup,mods,active:c.active.map(x=>n(x,0,10000)),salvagedHere:!!c.salvagedHere,stats:Object.fromEntries(statNames.map(k=>[k,int(c.stats[k],0,1000000)]))};
 }
+function checkpointAt(isStorm){
+ const key=isStorm?stormCheckpointKey:checkpointKey;
+ if(checkpointCache.has(key))return checkpointCache.get(key);
+ let c=null;try{c=unpackCheckpoint(JSON.parse(vault.getItem(key)));}catch{checkpointDisk=false;}
+ if(c&&c.storm!==isStorm)c=null;
+ checkpointCache.set(key,c);return c;
+}
 function readCheckpoint(){
- if(storedCheckpoint!==undefined)return storedCheckpoint;
- try{storedCheckpoint=unpackCheckpoint(JSON.parse(vault.getItem(checkpointKey)));}
- catch{storedCheckpoint=null;checkpointDisk=false;}
- return storedCheckpoint;
+ if(expedition&&!practice)return checkpointAt(stormRun);
+ return checkpointAt(true)||checkpointAt(false);
 }
 function writeCheckpoint(c){
- storedCheckpoint=c;
- try{if(c)vault.setItem(checkpointKey,JSON.stringify(c));else vault.removeItem(checkpointKey);checkpointDisk=true;}
+ const key=stormRun?stormCheckpointKey:checkpointKey;
+ checkpointCache.set(key,c);
+ try{if(c)vault.setItem(key,JSON.stringify(c));else vault.removeItem(key);checkpointDisk=true;}
  catch{checkpointDisk=false;}
 }
 function saveCheckpoint(phase='flight'){
  if(!expedition||practice||hp<=0)return;
  const stats={score,xp,collection,kills,contractsWon,secured,missed,flawless,relays,breaks,near,shotCount,counterUse,cleanGates,gateTotal,damageSerial,beaconsTaken,mirrorFlanks,mirrorRelays,stageHits,beatsWon,locksCut};
- writeCheckpoint({v:1,rankRules:rankedRun?scoreRules30:null,draft:readDraft(draft),lineup:pilotMemory(),phase,z,pilot:id,hp,sh:shield,power,speed,armor,ranks:[...ranks],gear,gearCD,routeBonus,mission:contract?.type??-1,drones,boost,slow,mark,cd:[...cd],shellSpent:phaseShellSpent,flux,seed,retries:attemptRestarts,mods:[...modules],active:[...active],salvagedHere,stats});
+ writeCheckpoint({v:1,storm:stormRun,rankRules:rankedRun?scoreRules30:null,draft:readDraft(draft),lineup:pilotMemory(),phase,z,pilot:id,hp,sh:shield,power,speed,armor,ranks:[...ranks],gear,gearCD,routeBonus,mission:contract?.type??-1,drones,boost,slow,mark,cd:[...cd],shellSpent:phaseShellSpent,flux,seed,retries:attemptRestarts,mods:[...modules],active:[...active],salvagedHere,stats});
 }
 function newExpedition(){
- const cp=readCheckpoint();
- if(!cp){start(true,true,true);return;}
- panel('本機進度｜第 '+(cp.z+1)+' 關','要開新遠征嗎？','重新出發會覆蓋這次的存檔，不會刪除你的最佳紀錄。',btn('覆蓋進度，從第一關開始','start(true,true,true)')+btn('返回','home()'));
+ const cp=checkpointAt(true);
+ if(!cp){startStorm();return;}
+ panel('本機進度｜第 '+(cp.z+1)+' 關','要開新風暴遠征嗎？','會覆蓋風暴遠征的進度，不會動舊遠征或榜單。',btn('覆蓋風暴進度，從第一關開始','startStorm()')+btn('返回','home()'));
 }
-function restoreExpedition(){
- const cp=readCheckpoint();if(!cp)return false;
+function oldExpedition(){
+ if(checkpointAt(false))return restoreExpedition(true);
+ start(true,true,true);
+}
+function restoreExpedition(old=false){
+ const cp=old?checkpointAt(false):readCheckpoint();if(!cp)return false;
  transition('title');choose(cp.pilot);
- start(true,true,true,true);rankedRun=cp.rankRules===scoreRules30;
- z=cp.z;reset();draft=readDraft(cp.draft);
+ start(true,true,true,true);stormRun=cp.storm;rankedRun=!stormRun&&cp.rankRules===scoreRules30;
+ z=cp.z;reset();syncViewport();draft=readDraft(cp.draft);
  hp=cp.hp;shield=cp.sh;power=cp.power;speed=cp.speed;armor=cp.armor;ranks=[...cp.ranks];gear=cp.gear;gearCD=cp.gearCD;routeBonus=cp.routeBonus;
  drones=cp.drones;boost=cp.boost||0;slow=cp.slow||0;mark=cp.mark||0;cd=[...(cp.cd||[0,0,0,0])];phaseShellSpent=cp.shellSpent;flux=cp.flux;seed=cp.seed;modules=new Set(cp.mods);active=[...cp.active];salvagedHere=cp.salvagedHere;
  ({score,xp,collection,kills,contractsWon,secured,missed,flawless,relays,breaks,near,shotCount,counterUse,cleanGates,gateTotal,damageSerial,beaconsTaken,mirrorFlanks,mirrorRelays,stageHits,beatsWon,locksCut}=cp.stats);
@@ -1500,8 +1609,8 @@ for(const id of Object.values(dockInputs))$(id).oninput=readDockForm;
 
 // platform/viewport
 function fieldFor(w,h,edge,portrait=false){
- const height=742;
- if(portrait){const width=Math.max(1040,Math.round(height*w/h));return {w:width,h:width*h/w};}
+ const height=stormActive()?808:742;
+ if(portrait){const width=Math.max(stormActive()?1150:1040,Math.round(height*w/h));return {w:width,h:width*h/w};}
  return {w:edge?Math.round(height*w/h):Math.round(VIEW_W*height/VIEW_H),h:height};
 }
 const fullscreenButton=$('fullscreenBtn');
@@ -1800,12 +1909,12 @@ function aimAssist(){
 ;
 
 // engine/stages
-function reset(){railTrial=null;resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
+function reset(){stormCue=null;stormSchedule=0;railTrial=null;resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
   contract=null;pattern=null;phaseGate=null;beacons=[];phaseShellSpent=false;beaconBreak=0;bossRotor=null;aftershockAt=0;counterLife=0;bladeCycle=0;gearPulse=null;jammers=[];jammed=false;escort=null;
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactDebris=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
-  skillUntil=scanHits=0;hitNote=null;lastHit=null;mines=[];mirror=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0]}
-function start(hard=raid,deep=false,long=false,skipSave=false){training=null;rankedRun=!!long&&!skipSave;freshDraft();rehearsal=false;beatsWon=locksCut=0;attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'拖曳自動開火 · 靠近目標優先瞄準':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(!skipSave)saveCheckpoint();}
+  skillUntil=scanHits=0;hitNote=null;lastHit=null;mines=[];mirror=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0];if(stormActive()){[worldW,worldH]=stormMaps[z];x=380;y=worldH*.48;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH)}}
+function start(hard=raid,deep=false,long=false,skipSave=false){const leavingStorm=stormRun;stormRun=false;training=null;rankedRun=!!long&&!skipSave;freshDraft();rehearsal=false;beatsWon=locksCut=0;attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'拖曳自動開火 · 靠近目標優先瞄準':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(leavingStorm)syncViewport();if(!skipSave)saveCheckpoint();}
 function startMirrorPractice(){
  start(false);practice=true;z=1;reset();worldW=maps[1].w;worldH=maps[1].h;
  x=520;y=worldH*.5;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
@@ -1880,9 +1989,10 @@ camX+=(targetX-camX)*follow;camY+=(targetY-camY)*follow;
 
 }
 function directWave(d,e) {
-const due=chapterPlan[z].waves;
+const s=stormActive(),due=s?[.5,6,11.6,18.2,24.3]:chapterPlan[z].waves;
 if(wave<4&&!boss&&t>=due[wave+1])waveAt(++wave);
-if(!boss&&t>=chapterPlan[z].boss)spawn(3);
+if(!boss&&t>=(s?stormPhases[z][2][1]+3.4:chapterPlan[z].boss))spawn(3);
+stepStorm(e);
 for(const entry of squad){entry.eta-=e;if(entry.eta<=0)launchSquad(entry)}
 squad=squad.filter(q=>q.eta>0);
 if(expedition&&!practice&&!boss){
@@ -1948,6 +2058,7 @@ for(const a of en){
     a.x=clamp(a.x+cos(theta)*e*v0,65,worldW-65);a.y=clamp(a.y+sin(theta)*e*v0,68,worldH-68);
     if(a.wait<=0){
       a.wait=(1.20-.22*phase)*(raid?.76:1)*(expedition&&z>=2&&phase>0?.93:1);
+      if(stormActive())a.wait*=.91;
       const v1=(190+25*z+phase*19)*(raid?1.16:1);
 if(expert){
        if(duet.partner&&(duet.swap=!duet.swap)){
@@ -2065,13 +2176,13 @@ function launchSquad(entry){
 }
 function spawn(k){
   if(k!==3){approach(k,0);return}
-  const h=Math.round(([420,465,740,655,760][z])*(raid?1.35:1)*(expedition?[1,1,1.08,1.12,1.15][z]:1));
+  const h=Math.round((stormActive()?[1.09,1.10,1.12,1.10,1.14][z]:1)*([420,465,740,655,760][z])*(raid?1.35:1)*(expedition?[1,1,1.08,1.12,1.15][z]:1));
   const px=clamp(x+(x<worldW*.52?420:-420),68,worldW-68),py=clamp(y+90,80,worldH-80);
   const a={x:px,y:py,k,h,max:h,r:52,age:0,wait:1.5,flash:0,phase:0};
   en.push(a);boss=a;if(z>=3)placeBeacons(a);if(z===1){mirror={boss:a,nodes:[],scan:0,open:0,spins:0,source:'',glint:0};buildMirror();}signal('首領接近 ｜ '+bossNames[z],2.3);cue('boss');
 }
 function waveAt(n){
- if(expedition){arrange(n);return}
+ if(expedition){arrange(n);if(stormActive()&&n>=2){approach(z===1?1:z===4?4:3,(n+z+1)%4);squad.at(-1).eta+=.48;}return}
  if(expert&&(n===0||n===2||n===4))makeNode((z+n)*1.66,2.5,false);
   const shifts=z===3?[[2],[0,1],[3,2],[2,0,1],[1,3,0]]:z===4?[[1,3],[2,0],[0,1,2],[3,2,0],[2,0,3,1]]:[[0],[1,2],[3,0],[2,1,3],[0,2,3,1]], order=shifts[Math.min(n,4)].map(g0=>(g0+z)%4);
   const count=order.length+(raid?2:0)+(z>0&&n>1?1:0);
@@ -3595,6 +3706,10 @@ function drawRotor(){
  g.restore();
 }
 function drawThreat(a){
+ if(a.storm&&!reduceMotion()&&a.x>camX-60&&a.x<camX+fieldW+60&&a.y>camY-60&&a.y<camY+fieldH+60){
+  const drift=a.form==='spear'?.13:.083;
+  chordLine(a.x-a.u*drift,a.y-a.v*drift,a.x,a.y,a.storm+'65',a.form==='wall'||a.form==='wallH'?5:3);
+ }
  if(!a.form||a.form==='dot'){dot(a.x,a.y,12,'#ff25545b');dot(a.x,a.y,7,'#ff5478');dot(a.x,a.y,3.7,'#fffbdc');return;}
  g.save();g.translate(a.x,a.y);
  if(a.form==='return'){g.rotate(Math.atan2(a.v,a.u));poly(a.turn?'#eaffe0':'#70ffe8',18,0,0,-11,-15,-6,-3,0,-15,6,0,11);dot(2,0,4,'#182648');}
@@ -3834,7 +3949,7 @@ if(z===0){
   g.stroke();g.restore();
 }
 g.restore();g.restore();rect(0,0,fieldW,fieldH,'#050e2142');g.save();if(!reduceMotion())g.translate(shake*sin(T*81)*.5,shake*cos(T*67)*.5);g.translate(-camX,-camY);
-drawFront();drawPhrases();drawDuet();if(railTrial)drawRail();
+drawFront();drawPhrases();drawDuet();drawStorm();if(railTrial)drawRail();
 if(beam){for(const y0 of beam.lanes){
   const live=beam.l<beam.live;
   rect(camX,y0-beam.half,fieldW,beam.half*2,live?'#ff3c83b8':'#f7496940');
@@ -4029,7 +4144,7 @@ function openRankBoard(){
  $('submitRecord').hidden=!rankBoardEnabled||!candidate||candidate.run===last?.run;
  $('removeRecord').hidden=!rankBoardEnabled||!last;
  $('submitSummary').textContent=candidate?candidate.pilot+' · '+candidate.score.toLocaleString()+' 分 · '+(candidate.retries?'接關 '+candidate.retries+' 次':'一命通關'):'';
- $('rankPersonal').textContent='v30 本機：一命 '+(Number(storageObject(personalKey('clean')))||0).toLocaleString()+'　接關 '+(Number(storageObject(personalKey('continue')))||0).toLocaleString();
+ $('rankPersonal').textContent='風暴本機：一命 '+(Number(storageObject('signal04-storm-best-clean'))||0).toLocaleString()+'　接關 '+(Number(storageObject('signal04-storm-best-continue'))||0).toLocaleString()+'　／　v30 本機：一命 '+(Number(storageObject(personalKey('clean')))||0).toLocaleString()+'　接關 '+(Number(storageObject(personalKey('continue')))||0).toLocaleString();
  if(!dialog.open)dialog.showModal();
  refreshRankBoard();
 }
@@ -4130,6 +4245,7 @@ function actionReadout(el,title,time,extra=null){
 function put(el,s){if(el.textContent!==s)el.textContent=s}
 function combatStatus(){
  if(railTrial)return railStatus();
+ if(stormCue)return {kind:'warn',tag:stormNames[z]+' '+Math.max(0,stormCue.time).toFixed(1)+'s',line:stormHints[z]};
  if(phaseGate){const p=phaseGate;if(p.silenced)return {kind:'skill',tag:'已阻斷',line:'下一枚六角出現時再衝刺'};return {kind:'warn',tag:deepLabels[z]+' '+Math.min(p.step+1,p.max)+'/'+p.max,line:p.done?'等最後一波通過，才能攻擊本體':p.axis==='x'?'橫掃｜上下找青色缺口':p.axis==='y'?'縱掃｜左右找青色缺口':'旋向交替｜往旋臂間穿'};}
  const encounter=typeof duelStatus==='function'?duelStatus():null;if(encounter)return encounter;
  if(beam){
@@ -4214,9 +4330,9 @@ function btn(s,f){return '<button data-cmd="'+f+'">'+s+'</button>'}
 function titleControls(i){
  const practiceButton=expeditionStage?btn('開始遠征演練','startExpeditionPractice('+expeditionStage+')'):expertStage?btn('開始深域演練','startDeepPractice('+expertStage+')'):mirrorLink?btn('開始鏡海演練','startMirrorPractice()'):'';
  if(oldModes)return practiceButton+btn('開始飛行','start(false)')+btn('突襲・高難','start(true)')+btn('深域試煉','start(true,true)')+btn('全身立繪','gallery('+i+')');
- const cp=readCheckpoint();
+ const cp=readCheckpoint(),classic=checkpointAt(false);
  const label=cp?(cp.phase==='reward'?'繼續遠征・選第 '+(cp.z+2)+' 關改造':'繼續遠征・第 '+(cp.z+1)+' 關（關卡開頭）'):'';
- return practiceButton+(cp?btn(label,'restoreExpedition()'):'')+btn(cp?'開新遠征':'開始五關遠征','newExpedition()')+btn('首領演練','openDrills()')+btn('全身立繪','gallery('+i+')');
+ return practiceButton+(cp?.storm?btn(label.replace('繼續遠征','繼續風暴遠征'),'restoreExpedition()'):'')+btn(cp?.storm?'重新開始風暴':'開始五關風暴遠征','newExpedition()')+btn(classic?'繼續舊遠征・v30 榜':'原版遠征・v30 榜','oldExpedition()')+btn('首領演練','openDrills()')+btn('全身立繪','gallery('+i+')');
 }
 
 
@@ -4247,21 +4363,22 @@ function finish(win){if(training){if(training.round){training.outcome=duet.wins>
    panel((expert?'深域演練':'鏡海演練')+' ・ 不計最佳分數',win?(expert?'試煉通過':'拆盾成功'):'演練中斷',expert?(win?'成功擊破首領。':'讀清陣型預警，封鎖解除再輸出。')+'<br>破拍 '+beatsWon+' · 提早解封 '+locksCut+' 次<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ｜ 反相 '+counterUse+' 次':(win?'鏡面已解除。':'再試一次：先讓投影器失效，再攻擊本體。')+'<br>拆投影 '+mirrorFlanks+' 次 ｜ 掃描接力 '+mirrorRelays+' 次',btn('再練這一關','restart()')+btn('返回主選單','goMain()'));hero(id);return;
  }
  if(expedition){
-   high=attemptRestarts?assistBest():bestFor(true,true,true);
+   const bestKey=stormRun?'signal04-storm-best-'+(attemptRestarts?'continue':'clean'):(attemptRestarts?assistBestKey:scoreKey(true,true,true));
+   high=stormRun?(Number(storageObject(bestKey))||0):(attemptRestarts?assistBest():bestFor(true,true,true));
    if(win){
     high=Math.max(high,score);
-    try{vault.setItem(attemptRestarts?assistBestKey:scoreKey(true,true,true),String(high));}catch{}
+    try{vault.setItem(bestKey,String(high));}catch{}
     writeCheckpoint(null);
    }
  }else{
    high=Math.max(high,score);try{vault.setItem(scoreKey(raid,expert),String(high))}catch{}
  }
  let j=active.indexOf(Math.max(...active));
- const tag=gameMode()+' ・ 本局 '+score+'／'+(expedition?(attemptRestarts?'接關最佳 ':'全程最佳 '):'最佳 ')+high;
+ const tag=(stormRun?'風暴遠征 · 本機紀錄':gameMode())+' ・ 本局 '+score+'／'+(expedition?(attemptRestarts?'接關最佳 ':'全程最佳 '):'最佳 ')+high;
  const recovery=expedition&&!win?'<br>接關會從第 '+(z+1)+' 關開頭重打，帶回進關時的耐久、配裝和分數。'+(!checkpointDisk?'目前瀏覽器未允許永久儲存，請勿關閉這頁。':''):'';
  const replay=expedition?(win?btn('開始新遠征','newExpedition()'):btn('繼續第 '+(z+1)+' 關　↻','restoreExpedition()')):btn('再飛一次','restart()');
  panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition?'<br>通關時駕駛：'+cast[id][0]+(attemptRestarts?' ｜ 接關 '+attemptRestarts+' 次':''):''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+(win&&expedition&&rankedRun?btn('排行榜與登榜','openRankBoard()'):'')+(!win&&expedition?btn('換人接關','pilotRetry()')+btn('演練本關首領','practiceFromFail()'):'')+btn('返回主選單','goMain()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>破拍 '+beatsWon+' 枚 · 提早解封 '+locksCut+' 次<br>本關最高 '+phrase.best+' 連擊 · 斷網 '+phrase.cuts+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span>');hero(win?j:id)}
-function home(){training=null;expert=expedition=false;document.body.dataset.deep='no';queuedBuild=false;gearCD=0;practice=false;transition('title');z=0;reset();choose(id);updateReadout()}
+function home(){const leavingStorm=stormRun;stormRun=false;training=null;expert=expedition=false;document.body.dataset.deep='no';queuedBuild=false;gearCD=0;practice=false;transition('title');z=0;reset();if(leavingStorm)syncViewport();choose(id);updateReadout()}
 function pilotRetry(){
  if(mode!=='end'||!readCheckpoint())return;
  const picks=flightKits.map((a,i)=>btn(cast[i][0]+' · '+a.name+'<small>'+a.desc+'</small>','retryWith('+i+')')).join('');
@@ -4286,7 +4403,7 @@ function hangar(i){
  <div class="identity"><b>${cast[i][0]}</b><span>${titles[i]}</span><em>${p.job}</em></div>
  <p>${oldModes?tactics[i]:flightKits[i].name+' · '+flightKits[i].desc+'<br>'+p.echo}</p>
  <div class="map">${oldModes?'標準 '+bestFor()+'　突襲 '+bestFor(true)+'　深域 '+bestFor(true,true):track}</div>
- <div class="buttons">${titleControls(i).replace(/<button data-cmd="(newExpedition\(\)|restoreExpedition\(\))"/g, (m,c)=>c==='newExpedition()'&&cp?m:m.replace('<button','<button data-mainaction'))}</div>
+ <div class="buttons">${titleControls(i).replace(/<button data-cmd="(newExpedition\(\)|restoreExpedition\(\))"/g, (m,c)=>c==='newExpedition()'&&cp?.storm?m:m.replace('<button','<button data-mainaction'))}</div>
  <div class="quickSheet">${btn('排行榜與紀錄','openRankBoard()')}${btn('手冊・數值','showFieldGuide()')}${btn('設定','openControls()')}</div><div class="record">${tagline}　·　本機歷史</div><a class="archive30" href="./legacy.html?v=27">歷代玩法</a></article>`;
 }
 let rehearsal=false;
@@ -4491,7 +4608,7 @@ const actions=Object.freeze({
  closeFieldGuide:()=>$('fieldGuide').close(),closeRankBoard:()=>$('fieldScores').close(),
  rerollModules:()=>{if(typeof rerollModules==='function')rerollModules()},
  choose,goMain,help,defaultDock,previewHits,previewRebound,openAudio,openControls,pause,openBuffs,
- dockWeapons,switchWeapon,returnToModules,restoreExpedition,newExpedition,home,restart,resume,gallery,upgrade,fieldSupply,planRoute,pickGear,
+ dockWeapons,switchWeapon,returnToModules,restoreExpedition,newExpedition,startStorm,oldExpedition,home,restart,resume,gallery,upgrade,fieldSupply,planRoute,pickGear,
  closeControls:()=>$('controlsDialog').close(),closeBuff:()=>$('buffDialog').close(),
  closeAudio:()=>$('audioDialog').close(),closeGallery:()=>$('gallery').close(),
  closeManual:()=>$('manual').close(),
