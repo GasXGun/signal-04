@@ -300,13 +300,167 @@ body[data-state=end] #overlay .debriefDetails{width:min(100%,600px);margin-top:1
 .atlasTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:10px}
 .atlasTabs button{padding:3px;min-width:0;line-height:1.15}
 .atlasTabs small{display:block;font-size:11px;margin-top:2px}
+/* Hangar: reserve actual rows for both fixed rails; only the centre scrolls. */
+body[data-state=title]{--lineup:78px;--seam:8px}
+body[data-state=title] #overlay{
+  inset:calc(var(--top) + 44px + var(--seam)) 0 calc(var(--bottom) + var(--lineup) + var(--seam));
+  height:auto;padding-block:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  background:transparent;justify-content:flex-start;scrollbar-width:thin}
+body[data-state=title] #overlay::before{position:fixed;z-index:-2;background:
+ linear-gradient(to top,#050b1ef5,transparent 29%),linear-gradient(97deg,#070c22f7,#0b1126cd 39%,transparent 78%)}
+body[data-state=title] #overlay>.hero{position:fixed;z-index:-1;top:calc(var(--top) + 34px);bottom:auto;height:calc(var(--visible-h,100dvh) - var(--top) - 34px);width:min(48%,81vh);right:var(--right);object-position:60% top;mask-image:linear-gradient(black 63%,transparent 97%)}
+body[data-state=title] header button{min-width:44px;min-height:44px;background:#0911289e;border-color:#c4d9fc40}
+body[data-state=title] #crew{height:var(--lineup)}
+body[data-state=title] #crew button{min-height:44px;background:#0c162fce;border-color:#c1d3ff42}
+body[data-state=title] #crew button.on{border-color:var(--c);background:linear-gradient(100deg,#293351,#121932);box-shadow:inset 0 -2px var(--c)}
+body[data-state=title] .hangar{margin:auto 0;box-shadow:none;background:none;border:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.hangar>:not(.record,.archive30){grid-column:1/-1}
+.hangar .record{margin:0}
+.hangar .archive30{text-decoration:none;justify-self:end}
+.hangar .buttons button:not([data-mainaction]){background:#142140b3}
+.hangar .quickSheet button{min-height:44px;background:#0c142ca1;border-color:transparent;border-radius:0;border-bottom:1px solid var(--rule);color:#ccd4e6}
+.hangar .quickSheet button:first-child{color:#ffe0a4;border-color:#d9b280}
+@media(max-width:870px),(max-height:550px){
+ body[data-state=title]{--lineup:50px;--seam:4px}
+}
+@media(orientation:landscape) and (max-height:590px){
+ body[data-state=title]{--lineup:50px;--seam:4px}
+ body[data-state=title] #overlay:not(:empty){padding-inline:max(5vw,var(--left)) var(--right)}
+ body[data-state=title] #overlay>.hero{width:36%;right:var(--right);height:calc(var(--visible-h,100dvh) - var(--top) - 24px)}
+ body[data-state=title] .hangar{width:min(61vw,580px);grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}
+ body[data-state=title] .hangar .station{display:none}
+ body[data-state=title] .hangar>h2{grid-column:1;font-size:clamp(25px,7.9dvh,40px);margin:0;white-space:nowrap}
+ .hangar>.identity{grid-column:2/-1;justify-self:end}
+ .hangar .identity b{font-size:16px}.hangar .identity span{font-size:14px}
+ .hangar p{font-size:13px;line-height:1.32;margin:5px 0 8px}
+ .hangar .buttons:has([data-mainaction]:first-child){grid-template-columns:1.75fr 1fr .9fr}
+ .hangar .buttons:has([data-mainaction]:first-child) button[data-mainaction]{grid-column:1;min-height:44px;font-size:14px;padding:4px 9px}
+ .hangar .buttons button{padding:4px 6px;font-size:13px;min-width:0}
+ .hangar .quickSheet{margin-top:4px}
+ .hangar .record{grid-column:1/3;font-size:12px}
+ .hangar .archive30{font-size:12px}
+ body[data-state=title] #crew{inset:auto var(--right) var(--bottom) var(--left);width:auto}
+ body[data-state=title] #crew button{grid-template-columns:36px 1fr;column-gap:6px;padding:5px}
+ body[data-state=title] #crew svg{width:36px;height:36px}
+ body[data-state=title] #crew button span{font-size:13px}
+ body[data-state=title] #crew button small{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:410px){
+ .hangar .map{display:none}
+ .hangar p{margin:4px 0 6px}
+ .hangar .identity em{display:none}
+}
+@media(orientation:landscape) and (max-width:680px){
+ body[data-state=title] .hangar{width:68vw}
+ .hangar .identity em{display:none}
+ body[data-state=title] #crew button.on::after{display:none}
+}
+@media(orientation:portrait) and (max-width:870px){
+ body[data-state=title]{--lineup:101px}
+ body[data-state=title] #overlay>.hero{right:-5vw;width:84%;height:59dvh;mask-image:linear-gradient(black 12%,#0009 38%,transparent 75%)}
+ body[data-state=title] #overlay::before{background:linear-gradient(to top,#070e21 25%,#0b102aee 60%,#100e2711)}
+ body[data-state=title] .hangar{width:100%;margin:auto 0 0;text-shadow:0 1px 6px #020618}
+ body[data-state=title] .hangar .station{display:none}
+ body[data-state=title] #crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr}
+ body[data-state=title] header h1{font-size:0}
+ body[data-state=title] header h1 small{font-size:12px;border:none;padding:0}
+ .hangar .map span{font-size:11px}
+ .hangar .record{font-size:12px}
+ .hangar .archive30{font-size:12px}
+}
+@media(orientation:portrait) and (max-height:720px){
+ .hangar .map{display:none}
+ .hangar h2{font-size:32px;margin:0}
+ .hangar .identity em{display:none}
+ .hangar p{font-size:13px;margin:4px 0;line-height:1.4}
+ .hangar .buttons button[data-mainaction]{min-height:44px}
+}
+
+/* Compact combat instruments. Keep life, shield, boss phase and cast independent. */
+body[data-state=run]{--switch:46px;--crew-w:calc(4 * var(--switch) + 12px)}
+body[data-state=run] header #pauseBtn{width:44px;min-height:44px;padding:0;background:#0b122ec7;border:1px solid #d7ddf456;border-radius:50%;font-size:13px}
+body[data-state=run] #crew{inset:var(--top) calc(var(--right) + 53px) auto auto;transform:none;gap:4px;width:var(--crew-w);display:flex}
+body[data-state=run] #crew button{display:grid!important;place-items:center;grid-template:1fr/1fr;width:var(--switch);height:var(--switch);min-height:44px;flex:none;overflow:hidden;padding:0;border-radius:50%;border:1px solid #bfd2e278;background:#0b142dcf}
+body[data-state=run] #crew button.on{border:2px solid var(--c);box-shadow:0 0 0 1px #11142a,0 0 8px #b3d2ff5e}
+body[data-state=run] #crew button.on::after{display:none}
+body[data-state=run] #crew button svg{display:block;grid-area:1/1;width:100%;height:100%;pointer-events:none;border-radius:50%}
+body[data-state=run] #crew button :is(span,small){display:block;position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+body[data-state=run] #crew button[data-wait]:not([data-wait=""])::before{position:absolute;z-index:1;inset:auto 0 0;content:attr(data-wait);font:800 12px/17px system-ui;text-align:center;background:#071029ee;color:white}
+body[data-state=run] #flightHud{
+  --buff:0px;inset:var(--top) auto auto var(--left);
+  width:min(675px,calc(100% - var(--left) - var(--right) - var(--crew-w) - 64px));
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto auto auto;
+  padding:0 var(--buff) 0 0;gap:3px 12px;overflow:visible;font-size:13px;
+  background:none;border:none;text-shadow:0 1px 3px #010718,0 0 5px #010718}
+body[data-state=run] #flightHud::before{content:"";pointer-events:none;position:fixed;inset:0 0 auto;height:calc(var(--top) + 72px);background:linear-gradient(#02081aee,#02081a9e 54%,transparent);z-index:-1}
+body[data-state=run] #flightHud{isolation:isolate}
+body[data-state=run] #flightHud:has(#buffReadout:not([hidden])){--buff:50px}
+body[data-state=run] #zoneHud{grid-area:1/1;color:#eaeefe}
+body[data-state=run] #scoreGroup{grid-area:1/2;gap:0 4px;font-size:12px;white-space:nowrap}
+body[data-state=run] #buffReadout:not([hidden]){position:absolute;inset:0 0 auto auto;display:grid;place-content:center;width:44px;height:44px;min-height:44px;padding:0;background:#091329bd;border-color:#f7ce8d6e;border-radius:12px;color:#ffdfab;font-size:0;gap:0}
+body[data-state=run] #buffReadout::before{content:"增益";font-size:11px}
+body[data-state=run] #buffReadout::after{content:attr(data-count);font-size:15px;line-height:1.2}
+body[data-state=run] .vitals,body[data-state=run] #bossVitals{grid-area:2/1;gap:4px;position:relative;align-self:end;align-items:flex-end;border-bottom:4px solid transparent}
+body[data-state=run] #bossVitals{grid-column:2;justify-content:space-between;color:#ffb4be}
+body[data-state=run] #bossHud{max-width:none;font-size:12px;line-height:16px}
+body[data-state=run] :is(.hpTrack,.bossTrack){height:18px;overflow:visible;position:static;display:flex;align-items:center;background:none;border:none;box-shadow:none;flex:none}
+body[data-state=run] :is(.hpTrack,.bossTrack)::before,body[data-state=run] :is(.hpTrack,.bossTrack) i{content:"";position:absolute;inset:auto 0 -4px;height:4px;border-radius:2px;background:#67708d9e}
+body[data-state=run] .hpTrack i{background:#66ffe4}
+body[data-state=run] .hpTrack[data-level=mid] i{background:#ffc461}
+body[data-state=run] .hpTrack[data-level=low] i{background:#ff7971}
+body[data-state=run] .bossTrack i{background:#ff698a}
+body[data-state=run] .bossTrack[data-weak=yes] i{background:#ffe39d}
+body[data-state=run] :is(.hpTrack,.bossTrack) strong{font-size:14px;line-height:18px;color:#fff}
+body[data-state=run] #shieldHud{margin-left:auto;font-size:12px;line-height:18px}
+body[data-state=run] #combatFeed{grid-area:3/1/4/-1;justify-self:start;align-items:baseline;line-height:1.35;padding:2px 7px;color:#eaeffe;gap:6px;background:#080e23ac;border:0;border-left:2px solid var(--pilot);border-radius:0 4px 4px 0}
+body[data-state=run] #combatFeed[data-kind=warn]{border-color:#ffd58a}
+body[data-state=run] #combatFeed[data-kind=live]{border-color:#ff7e91}
+body[data-state=run] #combatFeed :is(#combatLine,#combatLabel){font-size:13px;min-width:0}
+body[data-state=run] #pathTrack{top:-5px;bottom:auto;height:2px;opacity:.68}
+body[data-state=run] #beatCard{inset:calc(var(--top) + var(--switch) + 6px) var(--right) auto auto;transform:none;width:max-content;max-width:calc(var(--crew-w) + 53px);font-size:13px;line-height:1.3;padding:3px 7px;background:#171626be;text-shadow:0 1px 3px #12132e}
+body[data-state=run] #flightActions button{background:#091630bf;border:1px solid #d4e3ff9c;border-radius:50%;box-shadow:0 2px 6px #04081466;text-shadow:0 1px 3px #070b1a}
+body[data-state=run] #flightActions #skill:not([data-cooling=true]){background:var(--pilot);border-color:var(--pilot);text-shadow:none}
+body[data-state=run] #flightActions button[data-cooling=true]{background:#0b142ac9!important;border-color:#8591ac}
+body[data-state=run] #flightActions button::before{font-size:12px}
+body[data-state=run] #flightActions button::after{font-size:13px}
+body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""])::after{white-space:pre-line;line-height:1.06;font-size:11px;content:attr(data-refill)}
+@media(orientation:landscape) and (max-width:760px){
+ body[data-state=run]{--switch:44px}
+ body[data-state=run] #flightHud{column-gap:7px;font-size:12px}
+ body[data-state=run] #flightHud:has(#buffReadout:not([hidden])){--buff:47px}
+ body[data-state=run] #combatFeed :is(#combatLine,#combatLabel){font-size:12px}
+}
+@media(orientation:portrait),(max-width:630px){
+ body[data-state=run] #flightHud{width:calc(100% - var(--left) - var(--right) - 49px);column-gap:7px}
+ body[data-state=run] #crew{inset:auto auto var(--bottom) 50%;transform:translateX(-50%)}
+ body[data-state=run] #flightActions{bottom:calc(var(--bottom) + 55px + var(--dock-lift,0px))}
+ body[data-state=run] #beatCard{inset:auto auto calc(var(--bottom) + 60px) var(--left);max-width:calc(100% - var(--left) - var(--right) - 2 * var(--dock-size,62px) - var(--dock-inset,0px) - 14px)}
+ body[data-state=run][data-hand=left] #beatCard{left:auto;right:var(--right)}
+ body[data-state=run] #flightHud:has(#buffReadout:not([hidden])){--buff:0px}
+ body[data-state=run] #buffReadout:not([hidden]){inset:48px -49px auto auto}
+}
+@media(max-width:390px){
+ body[data-state=run] #flightHud{font-size:12px;column-gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+ body[data-state=run] #combatFeed :is(#combatLine,#combatLabel){font-size:12px}
+ body[data-state=run] #shieldHud{font-size:11px}
+ body[data-state=run] #scoreGroup{font-size:11px}
+}
+body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""])[data-cooling]::after{
+  content:attr(data-stock) "\A" attr(data-refill);font-size:11px;line-height:1.04;white-space:pre-line}
+body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""])[data-cooling]::before{font-size:11px}
+body[data-state=run] .vitals{flex-wrap:wrap;gap:0 4px}
+@media(max-width:365px){
+ body[data-state=run] .hpTrack strong{font-size:12px}
+ body[data-state=run] #shieldHud{margin-left:0}
+}
+
 #atlasBody .routeCard{margin-bottom:8px}
 #atlasBody .atlasBonus{color:#97e4d6}
 .atlasPhases{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
 .atlasPhases li{margin:0;padding:4px 5px;border-bottom:2px solid #b89770;background:#182846;font-size:13px}
 .atlasPhases b{display:block;color:#ffe2ac}
 .dossierCard .pilotPair{margin-top:6px;border-left:2px solid #a2aac8;padding-left:6px;color:#afe5de}
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v37 · 航務手冊</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v38 · 風暴進階</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -339,10 +493,10 @@ body[data-state=end] #overlay .debriefDetails{width:min(100%,600px);margin-top:1
 <dialog id="fieldScores" aria-labelledby="fieldScoresTitle" class="fieldSheet">
  <div class="sheetHeader"><div><small>遠征訊號紀錄</small><h3 id="fieldScoresTitle">排行榜與紀錄</h3></div><button type="button" data-cmd="closeRankBoard()">關閉</button></div>
  <p id="rankPersonal"></p><button type="button" data-cmd="openBlackbox()">風暴航行統計</button>
- <div class="boardControls"><label>版本 <select id="rankVersion"><option value="all">所有版本</option><option value="30">v30</option><option value="25">v25</option><option value="23">v23</option></select></label>
+ <div class="boardControls"><label>版本 <select id="rankVersion"><option value="all">所有版本</option><option value="38">風暴 v38</option><option value="30">v30</option><option value="25">v25</option><option value="23">v23</option></select></label>
  <label>方式 <select id="rankMode"><option value="all">所有方式</option><option value="clean">一命通關</option><option value="continue">接關通關</option></select></label><button data-cmd="refreshRankBoard()">重新整理</button></div>
- <p class="boardSmall">總覽每榜顯示前三，選版本可展開前 30。v30 是原版公開榜，風暴只記本機。公開成績未驗證重播。</p>
- <div id="rankResults" aria-live="polite"></div>
+ <p class="boardSmall">總覽每榜顯示前三，選版本可展開前 30。v30 是原版公開榜，風暴 v38 有獨立分榜。公開成績未驗證重播。</p>
+ <p id="rankAvailability" class="boardSmall"></p><div id="rankResults" aria-live="polite"></div>
  <section id="submitRecord" hidden><h4>用暱稱登榜</h4><p id="submitSummary"></p><label>暱稱 <input id="rankNickname" maxlength="32" autocomplete="off" placeholder="1–16 字"></label><button data-cmd="submitRank()">公開這筆紀錄</button><small>只公開暱稱、成績、通關角色、接關次數。不要填真名、電話或信箱。</small></section>
  <button id="removeRecord" data-cmd="removeRank()" hidden>撤下本機最後登榜紀錄</button><p id="rankMessage" role="status"></p>
 </dialog>
@@ -1471,7 +1625,7 @@ const stormPhases=[
  [[4.0,8.2],[12.0,16.8],[21.6,27.5]],
  [[4.1,8.6],[12.4,17.7],[22.6,29.1]]
 ];
-let stormRun=false, stormCue=null, stormSchedule=0;
+let stormRun=false, stormRules=null, stormCue=null, stormSchedule=0;
 function stormActive(){return stormRun&&expedition&&!practice}
 // Local terrain, not projectiles. Anchors are fixed in world space; slow time also
 // slows the warnings. resetPhrase discards the terrain on retry / sector change.
@@ -1652,12 +1806,105 @@ function stormVolley(p){
  for(let i=initial;i<bad.length;i++)bad[i].storm=stormPaint[z];
  readAttackTone('strike');
 }
+// Storm coda: the music locks one gap in world space per beat. Position is
+// sampled once, never readjusted mid-warning; all clocks use enemy time.
+const stormCodas=[
+ null,
+ {at:25.1,name:'折鏡',steps:['y','x'],lead:1.30,half:88},
+ null,
+ {at:25.5,name:'切風',steps:['rise','fall'],lead:1.18,half:75},
+ {at:26.2,name:'終曲',steps:['x','y','rise','ring'],lead:1.10,half:66}
+];
+damageAdvice.coda=['錯過節拍','紅線合攏前，讓機心留在青帶。最後一拍站在青環上，不是圓心。'];
+function lockCoda(c){
+ const plan=stormCodas[z],kind=plan.steps[c.beat],distance=150;
+ // Keep both endpoints feasible at corners by folding diagonals inwards.
+ let nx=kind==='y'?0:kind==='x'?1:Math.SQRT1_2,ny=kind==='x'?0:kind==='y'?1:kind==='rise'?-Math.SQRT1_2:Math.SQRT1_2;
+ if(nx*(worldW*.5-x)+ny*(worldH*.5-y)<0){nx=-nx;ny=-ny}
+ if(x+nx*distance<28||x+nx*distance>worldW-28)nx=-nx;
+ if(y+ny*distance<55||y+ny*distance>worldH-47)ny=-ny;
+ Object.assign(c,{nx,ny,ring:kind==='ring',ox:x,oy:y,r:distance,half:plan.half,left:plan.lead,hit:false});
+ tone([330,440,494,660][c.beat],.16,{end:780,type:'triangle',vol:.047});
+}
+function codaOffset(c){
+ return (c.ring?hypot(x-c.ox,y-c.oy):(x-c.ox)*c.nx+(y-c.oy)*c.ny)-c.r;
+}
+function tickCoda(e){
+ const plan=stormCodas[z];
+ if(!plan||t<plan.at||phrase.terrain||stormCue||phrase.codaOver)return;
+ let c=phrase.coda;
+ if(!c){c=phrase.coda={beat:0};lockCoda(c)}
+ c.left-=e;
+ if(c.left<=0&&!c.hit){
+   c.hit=true;
+   const err=Math.abs(codaOffset(c));
+   c.clean=err<=24;
+   if(c.clean){
+     for(const b of bad)if(hypot(x-b.x,y-b.y)<205)b.spent=true;
+     tone(650,.18,{end:1050,type:'sine',vol:.056});
+   }else{
+     readAttackTone('strike');
+     if(err>c.half&&dashLife<=0)hurt(10+z,'coda');
+   }
+ }
+ if(c.left<=-.19){
+   if(++c.beat===plan.steps.length){phrase.coda=null;phrase.codaOver=true}
+   else lockCoda(c);
+ }
+}
+function codaStatus(c){
+ const plan=stormCodas[z];
+ return {kind:c.hit&&c.clean?'skill':'warn',tag:plan.name+' '+(c.beat+1)+'/'+plan.steps.length,
+   line:c.hit&&c.clean?'合拍 · 清彈':c.ring?'站上青環，不要留在圓心':'進青帶｜踩中線清彈'};
+}
+function drawCoda(c){
+ const span=fieldW+fieldH+600,dist=c.r,half=c.half;
+ const left=clamp(c.left/stormCodas[z].lead,0,1);
+ const red=c.hit?'#fff2cf':'#ff775c',teal=c.clean?'#fff4bd':'#77ffdf';
+ const tint=c.hit?'#ff593341':'#ff493018';
+ g.save();g.translate(c.ox,c.oy);
+ if(!c.ring)g.rotate(Math.atan2(c.ny,c.nx));
+ function stroke(r,w,color){
+   if(c.ring){g.beginPath();g.arc(0,0,r,0,tau);g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+   else{rect(r-w/2,-span,w,2*span,color)}
+ }
+ if(c.ring){
+   dot(0,0,dist-half,tint);
+   stroke(dist+half+span*.5,span,tint);
+ }else{
+   rect(-span,-span,span+dist-half,2*span,tint);
+   rect(dist+half,-span,span,2*span,tint);
+ }
+ stroke(dist,2*half,'#58edc117');
+ for(const side of [-1,1]){
+   const edge=dist+side*half;
+   stroke(edge,7,'#37132dad');stroke(edge,3,red);
+   if(!c.hit)stroke(edge+side*left*46,3,'#ffb78ccb');
+ }
+ stroke(dist,7,'#052f42cb');stroke(dist,3,teal);
+ g.restore();
+ // Direction cue stays local if the pilot has flown past the entire band.
+ const off=codaOffset(c);
+ if(!c.hit&&Math.abs(off)>half){
+   let a=Math.atan2(c.ny,c.nx);
+   if(c.ring&&hypot(x-c.ox,y-c.oy)>2){
+     const radial=Math.atan2(y-c.oy,x-c.ox);
+     const tx=c.ox+dist*cos(radial),ty=c.oy+dist*sin(radial);
+     if(off>0||(tx>=28&&ty>=55&&tx<=worldW-28&&ty<=worldH-47))a=radial;
+   }
+   if(off>0)a+=Math.PI;
+   g.save();g.translate(x,y);g.rotate(a);
+   for(const [w,col] of [[11,'#102142'],[6,teal]])for(const k of [-1,1])chordLine(61,k*14,77,0,col,w);
+   g.restore();
+ }
+}
 function stepStorm(e){
  if(!stormActive())return;
- if(boss){stormCue=null;phrase.terrain=null;return}
+ if(boss){stormCue=null;phrase.terrain=phrase.coda=null;return}
  const times=stormPhases[z][stormSchedule];
  if(!stormCue&&times&&t>=times[0])stormPlan();
  tickTerrain(e);if(mode!=='run')return;
+ tickCoda(e);
  if(!stormCue)return;
  const p=stormCue;p.time-=e;
  if(p.time>0)return;
@@ -1666,6 +1913,7 @@ function stepStorm(e){
  else stormCue=null;
 }
 function drawStorm(){
+ if(stormActive()&&!boss&&phrase.coda)drawCoda(phrase.coda);
  if(stormActive()&&!boss&&phrase.terrain)drawTerrain(phrase.terrain);
  const p=stormCue;if(!p)return;
  const u=clamp(1-p.time/p.total,0,1), red='#ffb095a0', safe='#84f4d8be';
@@ -1692,7 +1940,7 @@ function drawStorm(){
  }
 }
 function startStorm(){
- start(true,true,true,true);stormRun=true;rankedRun=false;reset();syncViewport();
+ start(true,true,true,true);stormRun=true;stormRules=stormScoreVersion;rankedRun=false;reset();syncViewport();
  signal('風暴遠征｜留意來向預告，青線是缺口',3.1);saveCheckpoint();
 }
 
@@ -1710,7 +1958,7 @@ function unpackCheckpoint(c){
  const int=(value,min,max)=>Math.floor(n(value,min,max));
  const rank=c.ranks.map(x=>int(x,0,3));
  const mods=[...new Set(c.mods.filter(x=>Number.isInteger(x)&&x>=0&&x<moduleNames.length))].slice(0,c.z);
- return {v:1,storm:!!c.storm,rankRules:c.rankRules===scoreRules30?scoreRules30:null,draft:readDraft(c.draft),phase:c.phase,z:c.z,pilot:c.pilot,hp:n(c.hp,1,100),sh:n(c.sh,0,mods.includes(2)?18:14),power:n(c.power,1,1.4),speed:n(c.speed,1,1.3),armor:n(c.armor,0,2),
+ return {v:1,storm:!!c.storm,stormRules:c.storm&&c.stormRules===stormScoreVersion?stormScoreVersion:null,rankRules:c.rankRules===scoreRules30?scoreRules30:null,draft:readDraft(c.draft),phase:c.phase,z:c.z,pilot:c.pilot,hp:n(c.hp,1,100),sh:n(c.sh,0,mods.includes(2)?18:14),power:n(c.power,1,1.4),speed:n(c.speed,1,1.3),armor:n(c.armor,0,2),
   ranks:rank,boost:n(c.boost,0,8),slow:n(c.slow,0,8),mark:n(c.mark,0,8),cd:Array.isArray(c.cd)&&c.cd.length===4?c.cd.map(v=>n(v,0,30)):[0,0,0,0],shellSpent:!!c.shellSpent,gear:int(c.gear,0,3),gearCD:n(c.gearCD,0,20),routeBonus:int(c.routeBonus,-1,moduleNames.length-1),mission:int(c.mission,-1,1),
   drones:n(c.drones,0,10),flux:n(c.flux,0,100),seed:int(c.seed,0,4294967295),retries:int(c.retries,0,9999),
   lineup:c.lineup,mods,active:c.active.map(x=>n(x,0,10000)),salvagedHere:!!c.salvagedHere,stats:Object.fromEntries(statNames.map(k=>[k,int(c.stats[k],0,1000000)]))};
@@ -1735,7 +1983,7 @@ function writeCheckpoint(c){
 function saveCheckpoint(phase='flight'){
  if(!expedition||practice||hp<=0)return;
  const stats={score,xp,collection,kills,contractsWon,secured,missed,flawless,relays,breaks,near,shotCount,counterUse,cleanGates,gateTotal,damageSerial,beaconsTaken,mirrorFlanks,mirrorRelays,stageHits,beatsWon,locksCut};
- writeCheckpoint({v:1,storm:stormRun,rankRules:rankedRun?scoreRules30:null,draft:readDraft(draft),lineup:pilotMemory(),phase,z,pilot:id,hp,sh:shield,power,speed,armor,ranks:[...ranks],gear,gearCD,routeBonus,mission:contract?.type??-1,drones,boost,slow,mark,cd:[...cd],shellSpent:phaseShellSpent,flux,seed,retries:attemptRestarts,mods:[...modules],active:[...active],salvagedHere,stats});
+ writeCheckpoint({v:1,storm:stormRun,stormRules,rankRules:rankedRun?scoreRules30:null,draft:readDraft(draft),lineup:pilotMemory(),phase,z,pilot:id,hp,sh:shield,power,speed,armor,ranks:[...ranks],gear,gearCD,routeBonus,mission:contract?.type??-1,drones,boost,slow,mark,cd:[...cd],shellSpent:phaseShellSpent,flux,seed,retries:attemptRestarts,mods:[...modules],active:[...active],salvagedHere,stats});
 }
 function newExpedition(){
  const cp=checkpointAt(true);
@@ -1749,7 +1997,7 @@ function oldExpedition(){
 function restoreExpedition(old=false){
  const cp=old?checkpointAt(false):readCheckpoint();if(!cp)return false;
  transition('title');choose(cp.pilot);
- start(true,true,true,true);stormRun=cp.storm;rankedRun=!stormRun&&cp.rankRules===scoreRules30;
+ start(true,true,true,true);stormRun=cp.storm;stormRules=cp.stormRules;rankedRun=!stormRun&&cp.rankRules===scoreRules30;
  z=cp.z;reset();syncViewport();draft=readDraft(cp.draft);
  hp=cp.hp;shield=cp.sh;power=cp.power;speed=cp.speed;armor=cp.armor;ranks=[...cp.ranks];gear=cp.gear;gearCD=cp.gearCD;routeBonus=cp.routeBonus;
  drones=cp.drones;boost=cp.boost||0;slow=cp.slow||0;mark=cp.mark||0;cd=[...(cp.cd||[0,0,0,0])];phaseShellSpent=cp.shellSpent;flux=cp.flux;seed=cp.seed;modules=new Set(cp.mods);active=[...cp.active];salvagedHere=cp.salvagedHere;
@@ -2306,7 +2554,7 @@ function reset(){radioMode='';sectorStarted=T;sectorLogged=false;stormCue=null;s
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactDebris=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
   skillUntil=scanHits=0;hitNote=null;lastHit=null;mines=[];mirror=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0];if(stormActive()){[worldW,worldH]=stormMaps[z];x=worldW*.25;y=worldH*.47;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH)}}
-function start(hard=raid,deep=false,long=false,skipSave=false){const leavingStorm=stormRun;stormRun=false;training=null;rankedRun=!!long&&!skipSave;freshDraft();rehearsal=false;beatsWon=locksCut=0;attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'拖曳自動開火 · 靠近目標優先瞄準':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(leavingStorm)syncViewport();if(!skipSave)saveCheckpoint();}
+function start(hard=raid,deep=false,long=false,skipSave=false){const leavingStorm=stormRun;stormRun=false;stormRules=null;training=null;rankedRun=!!long&&!skipSave;freshDraft();rehearsal=false;beatsWon=locksCut=0;attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'拖曳自動開火 · 靠近目標優先瞄準':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(leavingStorm)syncViewport();if(!skipSave)saveCheckpoint();}
 function startMirrorPractice(){
  start(false);practice=true;z=1;reset();worldW=maps[1].w;worldH=maps[1].h;
  x=520;y=worldH*.5;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
@@ -2428,6 +2676,41 @@ function resolveContact(a,s,core,exposed){
  }
  return {kind:core&&exposed||s.d>=10||s.kind===3?'heavy':'light',hurt:s.d*(exposed?1.52:1),dir};
 }
+// Each lock is a moving transformation, not a stationary damage sponge.
+// Keep the threatened geometry separate. Once a spin is shown it never follows
+// either the player or the boss. Shots leave the marked origin, not a moved sprite.
+function stormTraverse(a,e){
+ const phase=boss.deepPass||0,mate=a!==boss,turn=phase===1?-1:1;
+ const w=Math.min(290,fieldW*.32),h=Math.min(205,fieldH*.29);
+ const k=a.age*(1.53+.14*phase)*turn;
+ // Commit to one side through the cast. Choose a new flank on the next lock.
+ if(a.flankRound!==phase){
+   a.flankRound=phase;
+   a.flank=x<120+w?1:worldW-x<120+w?-1:a.x>=x?1:-1;
+ }
+ let dx,dy;
+ if(z===0){ // Belfry: lobes contract on each downstroke.
+  dx=w*(.88+.23*cos(2*k));dy=h*sin(k);
+ }else if(z===1){
+  dx=w*(.97+.28*sin(k*1.23));dy=.88*h*cos(k*.82);
+ }else if(z===2){ // Foundry: two revolutions in opposite directions.
+  dx=w*cos(k*.91);dy=h*sin(k*.91);
+ }else if(z===3){
+  dx=w*(.8+.19*cos(2*k));dy=h*sin(k)*(mate?-1:1);
+ }else{
+  dx=w*cos(k*.8);dy=h*sin(k*.8)*(.92+.15*cos(k*2.4));
+ }
+ const tx=clamp(x+a.flank*dx,Math.max(82,camX+78),Math.min(worldW-82,camX+fieldW-78));
+ const ty=clamp(y+dy,Math.max(98,camY+92),Math.min(worldH-98,camY+fieldH-92));
+ const advance=Math.min(1,e*3.8,e*(247+phase*32)/Math.max(.01,hypot(tx-a.x,ty-a.y)));
+ const nx=a.x+(tx-a.x)*advance,ny=a.y+(ty-a.y)*advance;
+ // Never close to contact range, even when pinned to a map corner.
+ const min=Math.min(142,hypot(x-a.x,y-a.y));
+ if(hypot(nx-x,ny-y)>=min){a.x=nx;a.y=ny}
+ else if(hypot(nx-x,a.y-y)>=min){a.x=nx}
+ else if(hypot(a.x-x,ny-y)>=min){a.y=ny}
+ if(!mate&&mirrorShielded())placeMirror();
+}
 function tickEnemies(d,e) {
 for(const a of en){
   a.age+=e;a.wait-=e;a.flash-=d;
@@ -2439,15 +2722,23 @@ for(const a of en){
   if(a.courier){if(!a.escaped)stepCourier(a,e);continue;}
   const core=a===boss,ax=x-a.x,ay=y-a.y,distance=hypot(ax,ay),r=Math.atan2(ay,ax);
   if(core){
-    if(phaseGate)continue;
+    if(phaseGate){
+      if(stormActive()){
+        stormTraverse(a,e);
+        if(duet.partner)stormTraverse(duet.partner,e);
+      }
+      continue;
+    }
     if(expert&&(!practice||training?.round===0)&&z===0&&!a.opener){a.opener=true;beginTide(a)}
     if(tide)continue;
+    if(stormActive()&&duet.phrase?.mode==='wind'&&(z===0||z===2||z===4))stormTraverse(a,e);
     if(tickDuet(e))continue;
     const phase=expert?(a.deepPass||0):a.h<a.max*.38?2:a.h<a.max*.69?1:0;
     if(phase>a.phase){a.phase=phase;signal(phase===2?'首領狂暴 ｜ 火力偏轉':'首領進入第二階段',1.8);cue('gate')}
     const theta=r+(z===1?-1:1)*.88;
     const v0=distance>330?110+phase*17:distance<195?-105:55;
-    a.x=clamp(a.x+cos(theta)*e*v0,65,worldW-65);a.y=clamp(a.y+sin(theta)*e*v0,68,worldH-68);
+    if(stormActive()&&z<3)stormTraverse(a,e);
+    else{a.x=clamp(a.x+cos(theta)*e*v0,65,worldW-65);a.y=clamp(a.y+sin(theta)*e*v0,68,worldH-68);}
     if(a.wait<=0){
       a.wait=(1.20-.22*phase)*(raid?.76:1)*(expedition&&z>=2&&phase>0?.93:1);
       if(stormActive())a.wait*=.91;
@@ -2956,6 +3247,7 @@ function thresholdDamage(a,amount){
 function openGate(a,round){
  duet.phrase=null;beam=null;pattern=null;bossRotor=null;gateTotal++;
  phaseGate={round,step:0,max:z>=2?4:3,t:(round===1?1.10:.93),done:false,serial:damageSerial,x:a.x,y:a.y};
+ if(stormActive())a.unfoldAt=a.age;
  initLock(phaseGate);prepGateStep(phaseGate);cue('beam');
 }
 function prepGateStep(p){
@@ -2984,6 +3276,23 @@ function launchGate(p){
    for(let j=0;j<4;j++)for(let i=0;i<(p.round===1?4:5);i++){
      const angle=j*tau/4+p.step*.39+i*.13*side;
      add({x:p.x,y:p.y},angle,186+i*34,z===4&&i===2?'split':'curve',side*(p.round===1?.70:.86));
+   }
+ }
+ // During metamorphosis every other salvo has an undertow. Leave the signed
+ // safe lane exactly as drawn. Interrupting the beat cancels both voices.
+ if(stormActive()&&(p.round===2||p.step%2===1)){
+   if(p.axis==='spin'){
+    if(hypot(x-p.x,y-p.y)>186)for(let j=0;j<4;j++){
+     const a=j*tau/4+p.step*.39;
+     for(let i=0;i<p.round;i++)add(p,a-p.side*(.10+.11*i),157+28*i,'curve',-p.side*.43);
+    }
+   }else{
+    const horizontal=p.axis==='x',angle=horizontal?(p.side>0?Math.PI:0):(p.side>0?-Math.PI/2:Math.PI/2);
+    for(const side of [-1,1])for(let i=0;i<3;i++){
+     const v=p.cut+side*(p.safe+42+i*53);
+     if(v<20||v>(horizontal?worldH:worldW)-20)continue;
+     add(horizontal?{x:p.origin,y:v}:{x:v,y:p.origin},angle,w*(.69+i*.08),'spear');
+    }
    }
  }
  tone(105,.15,{type:'triangle',end:52,vol:.067});
@@ -3815,6 +4124,73 @@ function instrument(a,hull,enamel,charge,tilt){
 
 // A common faceted heart under four different opening mechanisms.
 // The mirror uses its own glass iris. Align mechanical poses to simulation, never the reverse.
+// Each storm guardian unveils one pair of articulated mantle sections per lock.
+// These cast shadows BEHIND the aim lines. Only the original core can be struck.
+function drawRegalia(a){
+ const still=reduceMotion(),mate=a!==boss,round=boss.deepPass||0;
+ const clock=still?0:a.age,k=phaseGate&& !still?clamp((boss.age-boss.unfoldAt)*1.15,0,1):1;
+ const open=round?round-1+k*k*(3-2*k):0;
+ const stage=z,light=['#ffd8ea','#b9ebff','#ffe7a4',mate?'#f5d2ff':'#b2ffef','#ffe1b3'][stage];
+ const mid=['#d5669e','#777ecc','#ce694c',mate?'#b15ed2':'#438893','#8f65bc'][stage];
+ const dark=['#492949','#283164','#712e4e',mate?'#4a2667':'#153f57','#382361'][stage];
+ const skin=fade(0,-88,15,76,light,mid,dark,ink);
+ const brassEdge=fade(0,-104,0,50,pearl,'#eca363','#703b44',gild);
+ const cast=duet.phrase?.mode==='wind'||phaseGate&&!phaseGate.done;
+ const beat=cast?1:clamp(1-a.wait/.5,0,1);
+ g.save();g.translate(a.x,a.y);
+ // Middle register grows with each transformation. Wings hinge, the lens stays fixed.
+ g.scale(.86+.105*open,.88+.08*open);
+ const wave=sin(clock*2.55);
+ for(const side of [-1,1]){
+  g.save();g.scale(side,1);
+  if(stage===0){
+   g.rotate(.068*wave-.12*beat);
+   piece('M24 -32 C69 -103 128 -69 137 -23 Q142 -10 166 -7 C157 26 123 19 113 12 Q70 38 45 7Z',skin,ink,5);
+   piece('M37 -39 Q100 -98 135 -17 Q94 -72 58 -19Z',light);
+   piece('M73 -50 Q106 -46 112 10 Q139 19 155 -3 M90 -42 Q127 -41 134 8',null,brassEdge,4);
+   piece('M92 -15 Q117 13 83 68 Q71 96 106 104 Q88 90 110 51 Q137 10 92 -15Z',skin,ink,4);
+   if(round) {
+    g.translate(112,14);g.rotate(.33*wave);g.scale(1,.45+.33*open);
+    piece('M0 0 Q41 33 13 86 L16 57 Q-4 78 -10 102 Q-17 91 1 53 Q18 25 0 0Z',brassEdge,ink,3);
+   }
+  }else if(stage===1){
+   for(let j=0;j<=1+round;j++){
+    g.save();g.translate(47+j*29,2);
+    g.scale(1,(.8-.1*j+.13*open+.08*beat+.036*sin(clock*4+j))*(j>1&&j===1+round?k:1)+.001);
+    piece('M-24 -63 L-12 -103 L0 -147 L14 -92 L26 -86 L11 42 L0 81 L-14 34Z',skin,ink,5);
+    piece('M-9 -75 L0 -123 L7 -75 L0 -81Z M-6 -58 L7 -63 L0 39Z',light);
+    piece('M-19 -71 L0 -79 L22 -71 L13 -54 L0 -64 L-12 -58Z',brassEdge,ink,2);
+    g.restore();
+   }
+  }else if(stage===2){
+   for(let j=0;j<3;j++){
+    g.save();g.rotate(-.49+.42*j+.17*beat+.06*wave-.13*open);
+    g.scale(1-j*.092+open*.04,1);
+    piece('M21 -14 L87 -28 L145 -56 L174 -93 L159 -31 L126 -8 L57 17Z',skin,ink,5);
+    piece('M52 -7 L135 -40 L164 -70 L147 -35 L91 -13Z',light);
+    piece('M91 3 L155 -26 L107 12Z',brassEdge,ink,3);
+    g.restore();
+   }
+  }else if(stage===3){
+   g.rotate((mate?1:-1)*(.05*wave+.09*beat));
+   piece('M26 -28 Q112 7 145 -83 L132 -11 L97 29 L17 40Z',skin,ink,5);
+   piece('M47 -9 Q111 15 142 -67 M81 -5 L81 22 M99 -15 L99 18 M115 -24 L115 8',null,brassEdge,4);
+   g.translate(119+7*open,-16+5*wave);g.rotate(.17+.12*open);
+   piece('M0 -101 L10 -49 L28 -36 L16 -20 L15 55 L0 119 L-17 44 L-16 -18 L-29 -35 L-8 -51Z',skin,ink,5);
+   piece('M-23 -31 L0 -44 L23 -31 L14 -20 L0 -27 L-14 -20Z M-9 36 L0 84 L9 36 L0 50Z',brassEdge,ink,3);
+   piece('M-8 -14 L0 -21 L8 -14 L0 37Z',beat>.65?pearl:light,ink,2);
+  }else{
+   g.rotate(.32*wave-.17*open);
+   piece('M55 -97 Q145 -82 171 -7 L151 -12 Q127 86 54 99 Q179 0 55 -97Z',skin,ink,5);
+   piece('M80 -80 Q151 -45 141 12 Q135 -39 80 -80Z',light);
+   g.translate(135,0);g.rotate(Math.PI/4);g.scale(.91+.15*beat,.91+.15*beat);
+   piece('M-31 -31 L0 -19 L31 -31 L19 0 L31 31 L0 19 L-31 31 L-19 0Z',brassEdge,ink,4);
+   bellLens(12,light,mid,false);
+  }
+  g.restore();
+ }
+ g.restore();
+}
 function drawAtlasBoss(a){
  const sec=reduceMotion()?0:T;
  const open=!phaseGate&&(mark>0||openCore>0);
@@ -4271,15 +4647,17 @@ function drawFocus(){
 }
 function drawBallistic(a){
  if(a.dashRay)return drawDashRay(a);
- if(a.trail&&a.path?.length>2)for(let i=1;i<a.path.length;i++)chordLine(...a.path[i-1],...a.path[i],'#dac5ff8e',i*.75);
+ const stormInk=stormActive();
+ g.save();if(stormInk)g.globalAlpha*=a.rail||a.lance?.86:.58;
+ if(a.trail&&a.path?.length>2&&(!stormInk||!reduceMotion()))for(let i=1;i<a.path.length;i++)chordLine(...a.path[i-1],...a.path[i],stormInk?'#8de6ff5e':'#dac5ff8e',i*(stormInk?.58:.75));
  if(a.rail)chordLine(a.x-a.u*.12,a.y-a.v*.12,a.x,a.y,'#ffe1ab85',16);
- const color=colors[a.kind];g.save();g.translate(a.x,a.y);g.rotate(Math.atan2(a.v,a.u));
+ const color=stormInk?'#c3ebfa':colors[a.kind];g.save();g.translate(a.x,a.y);g.rotate(Math.atan2(a.v,a.u));
  if(a.lance){poly('#ffca74',24,0,-8,-10,-80,-6,-110,0,-80,6,-8,10);rect(-85,-2,98,4,'#fff')}
- else if(a.kind===0){poly('#c2a3ff',11,0,0,-5,-29,0,0,5);dot(2,0,3.5,'white')}
+ else if(a.kind===0){poly(stormInk?'#a3cee8':'#c2a3ff',11,0,0,-5,-29,0,0,5);dot(2,0,3.5,'white')}
  else if(a.kind===1){rect(-48,-5,59,10,'#e387556f');rect(-48,-2,59,4,'#ffe0a2');dot(6,0,5,'white')}
  else if(a.kind===2){poly(color,11,0,-11,-6,-4,0,-11,6);rect(0,-1.6,8,3.2,'white')}
- else{poly('#ff9e58',12,0,2,-7,-20,-5,-30,0,-20,5,2,7);rect(-16,-2,23,4,'#fff7a4')}
- g.restore();
+ else{poly(stormInk?'#b4d5f4':'#ff9e58',12,0,2,-7,-20,-5,-30,0,-20,5,2,7);rect(-16,-2,23,4,stormInk?'#e0f8ff':'#fff7a4')}
+ g.restore();g.restore();
 }
 ;
 
@@ -4395,7 +4773,8 @@ if(z===0){
   g.stroke();g.restore();
 }
 g.restore();g.restore();rect(0,0,fieldW,fieldH,'#050e2142');g.save();if(!reduceMotion())g.translate(shake*sin(T*81)*.5,shake*cos(T*67)*.5);g.translate(-camX,-camY);
-drawFront();drawPhrases();drawDuet();drawStorm();if(railTrial)drawRail();if(rookie)drawRookie();
+if(stormActive()&&boss){drawRegalia(boss);if(duet.partner)drawRegalia(duet.partner)}
+drawFront();drawPhrases();if(!stormActive())drawDuet();drawStorm();if(railTrial)drawRail();if(rookie)drawRookie();
 if(beam){for(const y0 of beam.lanes){
   const live=beam.l<beam.live;
   rect(camX,y0-beam.half,fieldW,beam.half*2,live?'#ff3c83b8':'#f7496940');
@@ -4431,6 +4810,7 @@ drawContract(contract);drawBeacons();
 for(const m of mines)drawMine(m);
 for(let a of en){if(a.railPlate)continue;if(duet.partner&&(a===boss||a.partner)){drawSingleTower(a);continue}if(a.role>=5){drawPerformer(a);continue}if(a.courier){drawCourier(a);continue}if(a.projector){drawProjector(a);continue}if(a===boss&&mirror){drawMirror();continue}if(a.role!==undefined){drawMob(a);continue}if(a===boss){drawAtlasBoss(a);continue}seaBearer(a)}
 if(mirror&&mirror.boss===boss)mirrorRead();
+if(stormActive())drawDuet();
 for(const a of items)drawSupply(a);
 if(pattern)drawPattern(pattern);drawRotor();
 if(phaseGate&&!phaseGate.silenced)drawGate(phaseGate);drawBeats();
@@ -4561,6 +4941,7 @@ function drawBuffDock(){
  el.hidden=!show;if(!show)return;
  const label='增益 '+current.length+'：'+current.map(p=>p[1]).join('、');
  const text=current.slice(0,4).map(p=>p[0]).join(' ') +(current.length>4?' +'+(current.length-4):'');
+ if(el.dataset.count!==String(current.length))el.dataset.count=String(current.length);
  if(el.textContent!==text)el.textContent=text;
  if(el.getAttribute('aria-label')!==label)el.setAttribute('aria-label',label);
 }
@@ -4569,34 +4950,63 @@ function openBattleBuffs(){if(mode==='run')pause();openBuffs()}
 
 // ui/board
 const archiveScoreURL='https://signal04-scoreboard.jovialcivet2048.chatgpt.site/api/scores';
+const stormScoreVersion='38';
 const scoreRules30='30';
 const rankBoardEnabled=true;
 let rankedRun=false, boardEpoch=0, boardLocked=false, latestRun=null;
 const pendingKey='scoreboard-v30-pending', postedKey='scoreboard-v30-last-published';
+const stormPendingKey='scoreboard-v38-pending', stormPostedKey='scoreboard-v38-last-published';
+function scoreSet(v){return v===stormScoreVersion?[stormPendingKey,stormPostedKey]:[pendingKey,postedKey]}
+function scoreName(v){return v===stormScoreVersion?'風暴 v38':'v'+v}
+function boardKeys(){
+ const v=$('rankVersion').value;
+ if(v===stormScoreVersion||v===scoreRules30)return scoreSet(v);
+ if(v==='all'){
+  const a=storageObject(stormPendingKey),b=storageObject(pendingKey);
+  return a&&(!b||(a.savedAt||0)>=(b.savedAt||0))?scoreSet(stormScoreVersion):scoreSet(scoreRules30);
+ }
+ return [];
+}
 const personalKey=m=>'scoreboard-v30-personal-'+m;
 function storageObject(k){try{return JSON.parse(vault.getItem(k));}catch{return null;}}
 function keepObject(k,v){try{vault.setItem(k,JSON.stringify(v));}catch{}}
 function scoreHex(n){return [...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function markRunForBoard(win){
- if(!win||!expedition||practice||!rankedRun||!Number.isInteger(score)||score<1)return;
- const mode=attemptRestarts?'continue':'clean';const best=Number(storageObject(personalKey(mode)))||0;
- if(score>best)keepObject(personalKey(mode),score);
+ const version=stormActive()?(stormRules===stormScoreVersion?stormScoreVersion:null):(rankedRun?scoreRules30:null);
+ if(!win||!expedition||practice||!version||!Number.isInteger(score)||score<1)return;
+ const mode=attemptRestarts?'continue':'clean';
+ if(version===scoreRules30){
+  const best=Number(storageObject(personalKey(mode)))||0;
+  if(score>best)keepObject(personalKey(mode),score);
+ }
  if(globalThis.crypto?.getRandomValues&&score<=100000){
-  latestRun={run:scoreHex(16),token:scoreHex(32),score,pilot:cast[id][0],mode,retries:attemptRestarts};
-  keepObject(pendingKey,latestRun);
+  latestRun={version,run:scoreHex(16),token:scoreHex(32),score,pilot:cast[id][0],mode,retries:attemptRestarts,savedAt:Date.now()};
+  keepObject(scoreSet(version)[0],latestRun);
  }
 }
-function pendingRank(){return latestRun||storageObject(pendingKey)}
-function publishedRank(){return storageObject(postedKey)}
+function pendingRank(){
+ const [key]=boardKeys();if(!key)return null;
+ const r=storageObject(key);if(!r)return null;
+ return {...r,version:key===stormPendingKey?stormScoreVersion:scoreRules30};
+}
+function publishedRank(){const [,key]=boardKeys();return key?storageObject(key):null}
+function openStormRankBoard(){
+ $('rankVersion').value=stormScoreVersion;
+ $('rankMode').value=attemptRestarts?'continue':'clean';
+ openRankBoard();
+}
 function closeRankBoard(){
  boardEpoch++;
  const dialog=$('fieldScores');if(dialog.open)dialog.close();
 }
 function openRankBoard(){
- const dialog=$('fieldScores');const candidate=pendingRank(),last=publishedRank();
+ const dialog=$('fieldScores');
+ if($('rankVersion').value==='')$('rankVersion').value='all';
+ const candidate=pendingRank(),last=publishedRank();
+ $('rankAvailability').textContent=$('rankVersion').value===stormScoreVersion?'v38 新開並通關的風暴遠征可選擇公開登榜；v37 舊風暴續打仍保留本機成績。':'';
  $('submitRecord').hidden=!rankBoardEnabled||!candidate||candidate.run===last?.run;
  $('removeRecord').hidden=!rankBoardEnabled||!last;
- $('submitSummary').textContent=candidate?candidate.pilot+' · '+candidate.score.toLocaleString()+' 分 · '+(candidate.retries?'接關 '+candidate.retries+' 次':'一命通關'):'';
+ $('submitSummary').textContent=candidate?scoreName(candidate.version)+' · '+candidate.pilot+' · '+candidate.score.toLocaleString()+' 分 · '+(candidate.retries?'接關 '+candidate.retries+' 次':'一命通關'):'';
  $('rankPersonal').textContent='風暴本機：一命 '+(Number(storageObject('signal04-storm-best-clean'))||0).toLocaleString()+'　接關 '+(Number(storageObject('signal04-storm-best-continue'))||0).toLocaleString()+'　／　v30 本機：一命 '+(Number(storageObject(personalKey('clean')))||0).toLocaleString()+'　接關 '+(Number(storageObject(personalKey('continue')))||0).toLocaleString();
  if(!dialog.open)dialog.showModal();
  refreshRankBoard();
@@ -4619,7 +5029,7 @@ function boardRows(out,data){
 async function refreshRankBoard(){
  const ticket=++boardEpoch,out=$('rankResults');out.replaceChildren(guideNode('p','讀取中…'));
  const selected=$('rankVersion').value, category=$('rankMode').value;
- const versions=selected==='all'?[...(rankBoardEnabled?['30']:[]),'25','23']:[selected];
+ const versions=selected==='all'?[...(rankBoardEnabled?[stormScoreVersion,'30']:[]),'25','23']:[selected];
  const modes=category==='all'?['clean','continue']:[category];
  const jobs=versions.flatMap(v=>modes.map(m=>({v,m})));
  const rows=await Promise.allSettled(jobs.map(p=>fetchScoreRows(p.v,p.m)));
@@ -4627,7 +5037,7 @@ async function refreshRankBoard(){
  out.replaceChildren();
  for(let i=0;i<rows.length;i++){
   const {v,m}=jobs[i], result=rows[i];
-  const section=guideNode('section',null,'boardGroup');section.append(guideNode('h4','v'+v+' · '+(m==='clean'?'一命通關':'接關通關')));
+  const section=guideNode('section',null,'boardGroup');section.append(guideNode('h4',scoreName(v)+' · '+(m==='clean'?'一命通關':'接關通關')));
   if(result.status==='fulfilled'&&result.value.length){
    boardRows(section,selected==='all'?result.value.slice(0,3):result.value);
   }else section.append(guideNode('p',result.status!=='fulfilled'?'目前讀不到此分榜，可以重新整理。':'這個分榜還沒有人登榜。'));
@@ -4650,24 +5060,27 @@ async function submitRank(){
  const credential={run:r.run,token:r.token};
  try{
   await sendBoardRequest({action:'ticket',...credential});
-  await sendBoardRequest({action:'submit',...credential,version:scoreRules30,mode:r.mode,nickname:s,score:r.score,pilot:r.pilot,retries:r.retries});
-  keepObject(postedKey,credential);
-  $('rankVersion').value=scoreRules30;$('rankMode').value=r.mode;
-  openRankBoard();msg.textContent='已登上 v30 '+(r.mode==='clean'?'一命':'接關')+'榜。';
+  await sendBoardRequest({action:'submit',...credential,version:r.version,mode:r.mode,nickname:s,score:r.score,pilot:r.pilot,retries:r.retries});
+  keepObject(scoreSet(r.version)[1],credential);
+  if($('fieldScores').open){
+   $('rankVersion').value=r.version;$('rankMode').value=r.mode;
+   openRankBoard();msg.textContent='已登上 '+scoreName(r.version)+' '+(r.mode==='clean'?'一命':'接關')+'榜。';
+  }
  }catch(e){msg.textContent=e.message||'無法登榜，請重試。'}finally{boardLocked=false;}
 }
 async function removeRank(){
  if(!rankBoardEnabled||boardLocked)return;
  const r=publishedRank();if(!r)return;
+ const [pk,sk]=boardKeys();
  const msg=$('rankMessage');boardLocked=true;
  try{
   await sendBoardRequest({action:'remove',...r});
-  keepObject(postedKey,null);
-  if(pendingRank()?.run===r.run){latestRun=null;keepObject(pendingKey,null);}
-  openRankBoard();msg.textContent='已撤下這台裝置最後登榜的紀錄。';
+  keepObject(sk,null);
+  if(storageObject(pk)?.run===r.run){latestRun=null;keepObject(pk,null);}
+  if($('fieldScores').open){openRankBoard();msg.textContent='已撤下此分榜這台裝置最後登榜的紀錄。';}
  }catch(e){msg.textContent=e.message||'無法撤下，請重試。'}finally{boardLocked=false;}
 }
-document.addEventListener('change',e=>{if(['rankVersion','rankMode'].includes(e.target?.id))refreshRankBoard()});
+document.addEventListener('change',e=>{if(e.target?.id==='rankVersion')openRankBoard();else if(e.target?.id==='rankMode')refreshRankBoard()});
 ;
 
 // ui/bossnotes
@@ -4690,6 +5103,7 @@ function actionReadout(el,title,time,extra=null){
  if(el.textContent!==text)el.textContent=text;
  const chip=extra?(extra.includes(' · ')?extra.split(' · ')[0]+(cooling?' '+Math.max(.1,time).toFixed(1)+'s':''):extra):(cooling?Math.max(.1,time).toFixed(1)+'s':'就緒');
  const tip=title==='副武裝'?'武裝':title;
+ if(extra){const stock=extra.split(' · ')[0];if(el.dataset.stock!==stock)el.dataset.stock=stock;}
  if(el.dataset.title!==tip)el.dataset.title=tip;
  if(el.dataset.chip!==chip)el.dataset.chip=chip;
  const refill=extra&&extra.includes(' · ')?extra.split(' · ')[1]:'';if(el.dataset.refill!==refill)el.dataset.refill=refill;
@@ -4699,6 +5113,7 @@ function put(el,s){if(el.textContent!==s)el.textContent=s}
 function combatStatus(){
  if(rookie)return rookieStatus();
  if(railTrial)return railStatus();
+ if(stormActive()&&!boss&&phrase.coda)return codaStatus(phrase.coda);
  if(stormActive()&&!boss&&phrase.terrain){const hint=terrainStatus(phrase.terrain);if(hint)return hint;}
  if(stormCue)return {kind:'warn',tag:stormNames[z]+' '+Math.max(0,stormCue.time).toFixed(1)+'s',line:stormHints[z]};
  if(phaseGate){const p=phaseGate;if(p.silenced)return {kind:'skill',tag:'已阻斷',line:'下一枚六角出現時再衝刺'};return {kind:'warn',tag:deepLabels[z]+' '+Math.min(p.step+1,p.max)+'/'+p.max,line:p.done?'等最後一波通過，才能攻擊本體':p.axis==='x'?'橫掃｜上下找青色缺口':p.axis==='y'?'縱掃｜左右找青色缺口':'旋向交替｜往旋臂間穿'};}
@@ -4831,10 +5246,10 @@ function finish(win){if(training){if(training.round){training.outcome=duet.wins>
    high=Math.max(high,score);try{vault.setItem(scoreKey(raid,expert),String(high))}catch{}
  }
  let j=active.indexOf(Math.max(...active));
- const tag=(stormRun?'風暴遠征 · 本機紀錄':gameMode())+' ・ 本局 '+score+'／'+(expedition?(attemptRestarts?'接關最佳 ':'全程最佳 '):'最佳 ')+high;
+ const tag=(stormRun?(stormRules===stormScoreVersion?'風暴遠征 · v38':'風暴遠征 · 本機紀錄'):gameMode())+' ・ 本局 '+score+'／'+(expedition?(attemptRestarts?'接關最佳 ':'全程最佳 '):'最佳 ')+high;
  const recovery=expedition&&!win?'<br>接關會從第 '+(z+1)+' 關開頭重打，帶回進關時的耐久、配裝和分數。'+(!checkpointDisk?'目前瀏覽器未允許永久儲存，請勿關閉這頁。':''):'';
  const replay=expedition?(win?btn('開始新遠征','newExpedition()'):btn('繼續第 '+(z+1)+' 關　↻','restoreExpedition()')):btn('再飛一次','restart()');
- panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition?'<br>通關時駕駛：'+cast[id][0]+(attemptRestarts?' ｜ 接關 '+attemptRestarts+' 次':''):''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+ (stormRun?btn('風暴航行統計','openBlackbox()'):'')+(win&&expedition&&rankedRun?btn('排行榜與登榜','openRankBoard()'):'')+(!win&&expedition?btn('換人接關','pilotRetry()')+btn('演練本關首領','practiceFromFail()'):'')+btn('返回主選單','goMain()'));$('overlay').querySelector('p').insertAdjacentHTML('afterend','<details class="debriefDetails"><summary>本次戰鬥明細</summary><span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>破拍 '+beatsWon+' 枚 · 提早解封 '+locksCut+' 次<br>本關最高 '+phrase.best+' 連擊 · 斷網 '+phrase.cuts+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span></details>');hero(win?j:id)}
+ panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition?'<br>通關時駕駛：'+cast[id][0]+(attemptRestarts?' ｜ 接關 '+attemptRestarts+' 次':''):''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+(win&&stormRun?btn(stormRules===stormScoreVersion?'風暴排行榜／登榜':'查看風暴排行榜','openStormRankBoard()'):'')+ (stormRun?btn('風暴航行統計','openBlackbox()'):'')+(win&&expedition&&rankedRun?btn('排行榜與登榜','openRankBoard()'):'')+(!win&&expedition?btn('換人接關','pilotRetry()')+btn('演練本關首領','practiceFromFail()'):'')+btn('返回主選單','goMain()'));$('overlay').querySelector('p').insertAdjacentHTML('afterend','<details class="debriefDetails"><summary>本次戰鬥明細</summary><span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>破拍 '+beatsWon+' 枚 · 提早解封 '+locksCut+' 次<br>本關最高 '+phrase.best+' 連擊 · 斷網 '+phrase.cuts+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span></details>');hero(win?j:id)}
 function home(){const leavingStorm=stormRun;stormRun=false;training=null;expert=expedition=false;document.body.dataset.deep='no';queuedBuild=false;gearCD=0;practice=false;transition('title');z=0;reset();if(leavingStorm)syncViewport();choose(id);updateReadout()}
 function pilotRetry(){
  if(mode!=='end'||!readCheckpoint())return;
@@ -5200,7 +5615,7 @@ function openRouteSelect(){
  const cp=checkpointAt(true),classic=checkpointAt(false),d=$('routeSelect');
  const route=(title,body,label,cmd)=>'<article class="routeCard"><h4>'+title+'</h4><p>'+body+'</p>'+btn(label,cmd)+'</article>';
  $('routeStack').innerHTML=
-  route('風暴遠征 · 五關','大戰場、新彈幕和首領機制。分開儲存，一命與接關只記本機。',cp?'重開風暴遠征':'開始風暴遠征','routeStorm()')+
+  route('風暴遠征 · 五關','大戰場、新彈幕和首領機制。分開儲存，一命與接關可選擇登上風暴專屬公開榜。',cp?'重開風暴遠征':'開始風暴遠征','routeStorm()')+
   route('新手試飛 · 45 秒','跟著 Claude 飛進金環、衝刺穿牆、清彈轉盾。無傷練習，不改存點。','開始試飛','startRookie()')+
   route('原版遠征 · v30','沿用原規則及舊存檔；通關可自願登公開榜。',classic?'繼續原版 · 第 '+(classic.z+1)+' 關':'進入原版遠征','routeClassic()')+
   route('先練再出發','選五關首領、單一階段或 Claude 駕駛技巧；不改任何遠征進度。','首領／角色演練','routeDrills()');
@@ -5266,7 +5681,7 @@ function transition(next){
 const actions=Object.freeze({
  startRookie,railBrief,startRail,openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
  pilotRetry,retryWith,start,startRehearsal,startMirrorPractice,startExpeditionPractice,startDeepPractice,
- dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,refreshRankBoard,submitRank,removeRank,
+ dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,openStormRankBoard,refreshRankBoard,submitRank,removeRank,
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
  openRouteSelect,closeRouteSelect:()=>$('routeSelect').close(),routeStorm:()=>{$('routeSelect').close();newExpedition()},routeClassic:()=>{$('routeSelect').close();oldExpedition()},routeDrills:()=>{$('routeSelect').close();openDrills()},
  openBlackbox,blackboxToRanks:()=>{$('flightBlackbox').close();openRankBoard()},closeBlackbox:()=>$('flightBlackbox').close(),
