@@ -205,6 +205,12 @@ body[data-state=title] #overlay:before{background:repeating-linear-gradient(168d
 body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):not([data-cooling="true"])::after{content:attr(data-chip) " · " attr(data-refill);font-size:10px}
 
 .archive30{display:inline-flex;font-size:.8rem;align-items:center;min-height:40px;color:#dbc49e;pointer-events:auto;}
+#flightBlackbox{width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:86dvh;overflow:auto}
+#blackboxRows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flightLogCard{border:1px solid #74839b;border-radius:8px;padding:9px 11px;background:#111b33}
+.flightLogCard h4,.flightLogCard p{margin:0 0 5px}
+.flightLogCard small{color:#ced9eb;display:block}
+@media(max-width:540px){#blackboxRows{grid-template-columns:1fr}}
 #drillDialog{width:min(640px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:clamp(12px,3vw,21px);background:linear-gradient(160deg,#202846,#101728);border:1px solid #8293b3}
 .drillChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .drillChoices button{min-width:0;min-height:56px}
@@ -221,7 +227,70 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
  #overlay h2 .seaSeal{animation:seaRing .66s cubic-bezier(.2,.82,.2,1) both}
  @keyframes seaRing{0%{transform:scaleX(.19) scaleY(1.4);color:transparent;background:#ffebb0}35%{transform:scaleX(1.15) scaleY(.95)}100%{transform:none}}
 }
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v35 · 風暴</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+/* Radio console: retain the battle canvas at full size and group out-of-flight controls. */
+.hangar{width:min(565px,54vw);border-radius:15px;background:linear-gradient(145deg,#162443ef,#0c1429f2 68%,#22203ce9)}
+.hangar>.station{font-size:11px;font-weight:850;letter-spacing:.17em}
+.hangar>h2{font-size:clamp(37px,6vw,77px);letter-spacing:.055em;margin:.12em 0 .22em}
+.hangar .identity{gap:8px;flex-wrap:wrap}
+.hangar .map{margin:10px 0 13px}
+.hangar .record{margin-top:5px;font-variant-numeric:tabular-nums}
+.hangar .buttons{display:grid;grid-template-columns:1fr 1fr;max-width:none;gap:6px}
+.hangar .buttons button{width:100%;min-height:44px}
+.hangar .buttons button[data-mainaction],.hangar .buttons:has(button:nth-child(3)) button:first-child{grid-column:1/-1}
+.hangar .buttons button[data-mainaction]{min-height:54px;text-align:left;padding-inline:13px;letter-spacing:.03em}
+.hangar .buttons button[data-mainaction]::after{content:'›';float:right;font-size:1.3em}
+.hangar .quickSheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.hangar .quickSheet button{min-width:0;min-height:44px;padding:3px 5px;font-size:13px}
+.hangar .archive30{min-height:44px}
+#routeSelect{width:min(580px,calc(100vw - 24px));max-height:85dvh;overflow:auto}
+.routeStack{display:grid;gap:8px}
+.routeCard{padding:8px 11px;background:#0c162f;border:1px solid #607197;border-radius:9px}
+.routeCard h4{margin:0;font-size:1rem;color:#ffe3aa}
+.routeCard p{margin:.25rem 0 .5rem;color:#d0dcf3;font-size:.86rem}
+.routeCard button{min-height:44px;color:#fbe9c9}
+body[data-state=run] #flightHud{min-width:0;background:linear-gradient(120deg,#101a37f5,#0d1428e9);border-color:#798cb0ad;overflow:clip;gap:3px 6px}
+body[data-state=run] #zoneHud{color:#f0d7ac;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body[data-state=run] #scoreGroup{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:3px 6px}
+body[data-state=run] #scoreHud{color:#fff1c7}
+body[data-state=run] .hpTrack,body[data-state=run] .bossTrack{border:1px solid #7383a5;height:19px;box-shadow:inset 0 3px 4px #0006}
+body[data-state=run] .hpTrack strong,body[data-state=run] .bossTrack strong{font-size:13px;line-height:17px;font-weight:900}
+body[data-state=run] .hpTrack i{background:linear-gradient(90deg,#268578,#54bfa7)}
+body[data-state=run] .hpTrack[data-level=mid] i{background:linear-gradient(90deg,#9d5829,#e4a147)}
+body[data-state=run] .hpTrack[data-level=low] i{background:linear-gradient(90deg,#a52c58,#e15b71)}
+body[data-state=run] .bossTrack i{background:linear-gradient(90deg,#ae4161,#d7729e)}
+body[data-state=run] .bossTrack[data-weak=yes] i{background:linear-gradient(90deg,#287b8c,#51bfc4)}
+body[data-state=run] #bossHud{font-size:12px;max-width:63%;line-height:1.2}
+body[data-state=run] #combatFeed{align-items:baseline;border-top:1px solid #7591b66b;padding-top:3px;line-height:1.27}
+body[data-state=run] #combatFeed strong{max-width:55%;font-size:12px}
+body[data-state=run] #combatLine{min-width:0;overflow-wrap:anywhere}
+body[data-state=run] #flightActions button{border-radius:16px;border-width:1.5px;box-shadow:0 2px 8px #070c1d9e}
+body[data-state=run] #flightActions #skill:not([data-cooling=true]){box-shadow:0 0 0 1px #fff4 inset,0 3px 10px #02071cb0}
+body[data-state=run] #flightActions button[data-cooling=true]{box-shadow:none}
+body[data-state=run] #crew button.on{border-top:2px solid var(--c);box-shadow:inset 0 -2px var(--c)}
+body[data-state=end] #overlay>div{width:100%;max-width:600px}
+body[data-state=end] #overlay>div button:first-child{background:var(--pilot);color:#0d132b;font-weight:900}
+body[data-state=end] #overlay .debriefDetails{width:min(100%,600px);margin-top:10px;border:1px solid #7689b2;background:#141e37e8;border-radius:10px;padding:0 12px;color:#dbe5fc}
+.debriefDetails summary{color:#ffe2ad;cursor:pointer;min-height:44px;padding:.63rem 0;font-weight:850}
+.debriefDetails .tactic{font-size:14px;line-height:1.6;margin:0;padding:0 0 9px;overflow-wrap:anywhere}
+@media(max-width:650px) and (orientation:portrait){
+ .hangar{width:100%}
+ .hangar h2{font-size:clamp(35px,11vw,53px)}
+ .hangar>:is(.station,.identity,.map){margin-block:4px 8px}
+ .hangar .buttons button{font-size:13px}
+ .hangar .buttons button[data-mainaction]{font-size:16px}
+ .hangar .quickSheet button{font-size:12px}
+ body[data-state=run] #combatLine{font-size:12px}
+ body[data-state=end] #overlay>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ body[data-state=end] #overlay>div button:first-child{grid-column:1/-1}
+}
+@media(max-height:470px) and (orientation:landscape){
+ .hangar{width:min(510px,63vw)}
+ .hangar>h2{font-size:clamp(28px,7dvh,41px)}
+ .hangar .buttons button[data-mainaction]{min-height:46px}
+ .hangar .quickSheet button{min-height:42px}
+ body[data-state=run] #combatLine{font-size:11px}
+}
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v36 · 回聲暴風</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -236,7 +305,7 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
 <dialog id="audioDialog" aria-label="音量設定"><h3>音量設定</h3><p>音效與配樂可分開調。預覽會依序播放命中、重擊、破甲和擊破。</p>
 <label>戰鬥音效<input type="range" id="sfxVolume" min="0" max="100" step="5"><output id="sfxPercent"></output></label>
 <label>背景配樂<input type="range" id="musicVolume" min="0" max="100" step="5"><output id="musicPercent"></output></label>
-<button type="button" data-cmd="previewHits()">試聽打擊</button> <button type="button" data-cmd="previewRebound()">試聽反擊</button> <button type="button" data-cmd="closeAudio()">完成</button>
+<button type="button" data-cmd="previewHits()">試聽打擊</button> <button type="button" data-cmd="previewRebound()">試聽反擊</button> <button type="button" data-cmd="previewStorm()">試聽終王配樂</button> <button type="button" data-cmd="closeAudio()">完成</button>
 <p id="audioMessage" role="status"></p></dialog><dialog id=gallery></dialog><dialog id=manual><h3>飛行手冊</h3><p>移動會自動瞄準；左側任意滑動，另一隻手點動作鍵。也可用 WASD 或方向鍵，Shift 衝刺、空白技能、Q 武裝、1–4 換人、P 暫停。</p>
 <h4>潮汐樂章</h4><p>雙翼電網可拆一翼，或在電索亮起後衝過；紅線狙擊要側移，音環請跟白色端點間的缺口走。背景收窄時先退回白線內。首次擊破精英可選一次武裝。之後晶片自動提升共用核心，滿級每 8 晶片讓副武裝加速 2.5 秒並加 80 分。關間可自由更換武裝，等級與冷卻保留。護盾上限 14，破盾後 4 秒無法補盾。有盾時維修包僅回 3，無盾時回 9。Claude 低於 80 耐久才修復，否則架盾。擊殺間隔短於 3.2 秒會累積連擊，四連擊掉電池。</p><p>雨港王收傘後會放出音環，走白色缺口可避開，迎著浪衝刺能反彈。武裝升到一級還能解鎖不同反制。四人可隨時接力，放技能後共用 0.85 秒起手時間。</p><h4>破拍不是等倒數</h4><p>金色六角出現時，朝它衝刺可取消這一波攻擊。放開方向鍵或搖桿再衝會自動瞄準附近的六角。追不上就找青色通道，躲完整輪也能解除封鎖。三關後要擊破兩枚。信標則是青色雙環，停留 0.75 秒換取盾和首領破綻。</p>
 <h4>四人共享機體</h4><p>射擊方式、技能和破拍反擊因駕駛而異。每人獨立充能，換人不會丟失改造。Gemini 掃描再換 Grok 能瓦解鏡像；Grok 超載再換 Claude 能補盾。衝刺時短暫無敵，擦彈填滿反相後下次衝刺可消彈。</p>
@@ -249,13 +318,24 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
 </dialog>
 <dialog id="fieldScores" aria-labelledby="fieldScoresTitle" class="fieldSheet">
  <div class="sheetHeader"><div><small>遠征訊號紀錄</small><h3 id="fieldScoresTitle">排行榜與紀錄</h3></div><button data-cmd="closeRankBoard()">關閉</button></div>
- <p id="rankPersonal"></p>
+ <p id="rankPersonal"></p><button type="button" data-cmd="openBlackbox()">風暴航行統計</button>
  <div class="boardControls"><label>版本 <select id="rankVersion"><option value="all">所有版本</option><option value="30">v30</option><option value="25">v25</option><option value="23">v23</option></select></label>
  <label>方式 <select id="rankMode"><option value="all">所有方式</option><option value="clean">一命通關</option><option value="continue">接關通關</option></select></label><button data-cmd="refreshRankBoard()">重新整理</button></div>
- <p class="boardSmall">總覽每個分榜只列前三，選版本可展開前 30。新規則用 v30 分榜，舊榜仍在原版本。成績由遊戲送出，未驗證重播。</p>
+ <p class="boardSmall">總覽每榜顯示前三，選版本可展開前 30。v30 是原版公開榜，風暴只記本機。公開成績未驗證重播。</p>
  <div id="rankResults" aria-live="polite"></div>
  <section id="submitRecord" hidden><h4>用暱稱登榜</h4><p id="submitSummary"></p><label>暱稱 <input id="rankNickname" maxlength="32" autocomplete="off" placeholder="1–16 字"></label><button data-cmd="submitRank()">公開這筆紀錄</button><small>只公開暱稱、成績、通關角色、接關次數。不要填真名、電話或信箱。</small></section>
  <button id="removeRecord" data-cmd="removeRank()" hidden>撤下本機最後登榜紀錄</button><p id="rankMessage" role="status"></p>
+</dialog>
+
+<dialog id="flightBlackbox" aria-labelledby="blackboxTitle" class="fieldSheet">
+ <div class="sheetHeader"><div><small>風暴遠征 · 航行黑盒</small><h3 id="blackboxTitle">每關紀錄</h3></div><button type="button" data-cmd="closeBlackbox()">關閉</button></div>
+ <p>只記本機已結算的風暴戰鬥。演練、暫停或中途退出不算；不登公開榜。</p>
+ <div id="blackboxRows"></div><button type="button" id="blackboxBack" data-cmd="blackboxToRanks()" hidden>返回排行榜</button>
+</dialog>
+
+<dialog id="routeSelect" aria-labelledby="routeTitle" class="fieldSheet">
+ <div class="sheetHeader"><div><small>機庫 · 頻道切換</small><h3 id="routeTitle">航線與演練</h3></div><button type="button" data-cmd="closeRouteSelect()">關閉</button></div>
+ <div class="routeStack" id="routeStack"></div>
 </dialog>
 
 <dialog id="drillDialog" aria-labelledby="drillTitle" class="fieldSheet">
@@ -1080,9 +1160,70 @@ const duetHints=[
  ['衝過兩塔連線，或退到線外','十字合擊，衝過金線斷鏈'],
  ['離開足跡，衝回起點拆星','兩段回溯，衝回首顆星']
 ];
+// Storm finale: one shared geometry for the warning, the cut and the collision.
+function stormDuelHint(q){
+ if(q.swivel){
+  if(q.last)return q.locked?'衝穿星心斷十字，或退開':'十字合體 · 等星心亮起';
+  return q.locked?'衝越金線 · 星心返還衝刺':'衝越金線 · 虛線是落點';
+ }
+ if(q.last&&!q.locked)return '鏡像足跡 · 先離開首星';
+ if(!q.departed)return '離開首星，再衝回星心';
+ return q.locked?'離開紅跡，或衝回首星返還衝刺':'紅跡會追蹤 · 引向外側';
+}
+function startSwivel(q,a,m){
+ // Stay within the current camera even when the map is much wider. Move both
+ // hulls to opposite sides of a pivot, never teleporting to a new arena.
+ const angle=Math.atan2(m.y-a.y,m.x-a.x)+(q.last?-1.02:.82);
+ const sx=cos(angle),sy=sin(angle);
+ const radius=Math.min(204,fieldW*.31,fieldH*.31);
+ const dx=radius*sx,dy=radius*sy;
+ const edgeX=Math.abs(dx)+Math.min(72,fieldW*.15),edgeY=Math.abs(dy)+Math.min(92,fieldH*.16);
+ const cx=clamp(.65*x+.175*(a.x+m.x),Math.max(camX,0)+edgeX,Math.min(worldW,camX+fieldW)-edgeX);
+ const cy=clamp(.65*y+.175*(a.y+m.y),Math.max(camY,0)+edgeY,Math.min(worldH,camY+fieldH)-edgeY);
+ q.swivel={a:{x:a.x,y:a.y},m:{x:m.x,y:m.y},from:{x:cx-dx,y:cy-dy},to:{x:cx+dx,y:cy+dy}};
+ q.stop=q.last?.90:1.02;
+ q.key={x:cx,y:cy,r:Math.min(66,radius*.41)};
+ if(q.last){
+  const reach=Math.min(304,fieldW*.46,fieldH*.46);
+  q.lines[1]={a:{x:cx+sy*reach,y:cy-sx*reach},b:{x:cx-sy*reach,y:cy+sx*reach},r:21};
+ }
+}
+function stepStormDuel(q){
+ if(q.locked)return;
+ if(q.swivel){
+  const s=q.swivel,k=clamp((q.total-q.time)/(q.total-q.stop),0,1),u=k*k*(3-2*k);
+  const move=(a,p,t)=>{a.x=p.x+(t.x-p.x)*u;a.y=p.y+(t.y-p.y)*u};
+  move(q.lines[0].a,s.a,s.from);move(q.lines[0].b,s.m,s.to);
+ }else{
+  // Record the actual swept path at bounded spacing, not a homing beam.
+  const a=q.tail,dist=hypot(a.x-x,a.y-y);
+  if(dist>=30||q.time<=q.stop&&dist>1){
+   const b={x,y};
+   q.lines.push({a,b,r:q.last?26:21,ribbon:true});q.tail=b;
+   if(q.last){
+    // A point reflection around the first star, not the arena or camera centre.
+    const echo=p=>({x:q.origin.x*2-p.x,y:q.origin.y*2-p.y});
+    q.lines.push({a:echo(a),b:echo(b),r:26,ribbon:true,echo:true});
+   }
+  }
+  if(hypot(x-q.origin.x,y-q.origin.y)>112)q.departed=true;
+ }
+ if(q.time>q.stop)return;
+ q.locked=true;
+ tone(545,.10,{type:'triangle',end:312,vol:.048});
+ tone(815,.12,{at:.07,end:941,vol:.047});
+ if(q.tail&&q.last&&hypot(x-q.origin.x,y-q.origin.y)>77){
+  const e=q.lines.at(-1)?.b;
+  q.zones.push({x,y,inner:0,outer:88});
+  if(e)q.zones.push({x:e.x,y:e.y,inner:0,outer:88});
+ }
+ signal(stormDuelHint(q),q.time);
+}
 function duelStatus(){
  const q=duet.phrase;
  if(!q||phaseGate||!boss)return null;
+ if(q.perfect)return {kind:'skill',tag:'完美 +300',line:'衝刺返還 · 核心暴露'};
+ if(q.mode==='wind'&&(q.swivel||q.tail))return {kind:'warn',tag:(q.last?(q.swivel?'Ⅲ 十字':'Ⅲ 雙星'):(q.swivel?'Ⅱ 轉軸':'Ⅱ 星軌'))+(q.locked?'鎖定 ':' ')+q.time.toFixed(1)+'s',line:stormDuelHint(q)};
  if(q.mode==='won')return {kind:'skill',tag:'反制 +180',line:duet.partner?'雙塔斷鏈 · 雙核暴露':'反制成功 · 弱點暴露'};
  return {kind:q.mode==='wind'?'warn':'live',tag:duetNames[z]+' '+q.time.toFixed(1)+'s',
   line:q.mode==='wind'&&q.shift?(q.shift.locked?'紅帶已鎖 · 離開或進青圈':'預判虛線 · 進青圈可煞停'):q.mode==='wind'?duetHints[z][q.last?1:0]:'避開實線與紅區'};
@@ -1205,9 +1346,22 @@ function inviteDuel(a){
   }
  }else{
   disk(x,y,0,99);q.target=point(x,y,46);q.departed=false;
+  if(stormActive()){
+   q.tail=q.origin;q.stop=q.last?1.02:1.11;q.marked=true;
+   // The return star must coincide with the launch mark, even by the map edge.
+   q.target={x,y,r:46};
+  }
+ }
+ if(z===3&&stormActive())startSwivel(q,a,duet.partner);
+ if(q.swivel||q.tail){
+  // Second transformation inverts the interval and unfolds the other wings.
+  a.form=q.last?3:2;
+  a.morphAge=a.age;
+  for(const [i,f] of (q.last?[220,330,440,659]:[392,294,196]).entries())
+   tone(f,.23,{at:.08+i*.088,type:'triangle',end:f*.985,vol:.055});
  }
  a.wait=time+1;cue('beam');
- signal(duetHints[z][last?1:0],time);
+ signal(q.swivel||q.tail?stormDuelHint(q):duetHints[z][last?1:0],time);
 }
 function syncCounter(q){
  if(q.mode!=='wind')return;
@@ -1217,7 +1371,11 @@ function syncCounter(q){
  if(mirror){mirror.open=Math.max(mirror.open,3.1);offerReply("counter")}
  boss.flash=.26;boss.wait=1.29;boss.nextBeam=boss.age+2.8;boss.nextPattern=boss.age+3.2;
  if(duet.partner)duet.partner.flash=.26;
- chordImpact(x,y,duet.partner?'斷鏈 +180':'反制 +180','#adffed');
+ if(q.perfect){
+  score+=120;restoreDash();
+  chordImpact(x,y,'完美 +300','#ffe59b');
+  for(let i=0;i<3;i++)tone([659,988,1318][i],.18,{at:.04+i*.065,type:'triangle',vol:.051});
+ }else chordImpact(x,y,duet.partner?'斷鏈 +180':'反制 +180','#adffed');
  reboundSound();burst(x,y,'#a8ffea',15);tempo.freeze=reduceMotion()?0:.048;
 }
 function watchPass(px,py,dashing,d){
@@ -1229,6 +1387,16 @@ function watchPass(px,py,dashing,d){
   const near=swept(a.x,a.y,b.x,b.y,{x,y},29);
   // A real crossing, not a dash along the link. Keep start-side until the first sign swap.
   const side=(nx,ny)=>(nx-a.x)*(b.y-a.y)-(ny-a.y)*(b.x-a.x);
+  if(q.swivel){
+   // Never count the rotating link passing a stationary or parallel ship.
+   const p=side(px,py),n=side(x,y);
+   if(!dashing||p===n||p*n>0)return;
+   const f=p/(p-n),cx=px+(x-px)*f,cy=py+(y-py)*f;
+   if(!swept(a.x,a.y,b.x,b.y,{x:cx,y:cy},.01))return;
+   q.perfect=!!q.locked&&hypot(cx-q.key.x,cy-q.key.y)<=q.key.r;
+   if(!q.last||q.perfect)syncCounter(q);
+   return;
+  }
   if(!dashing){q.sign=null;return}
   if(q.sign==null)q.sign=side(px,py);
   if(near&&q.sign*side(x,y)<=0)syncCounter(q);
@@ -1237,7 +1405,11 @@ function watchPass(px,py,dashing,d){
   if(q.progress>=.32)syncCounter(q);
  }else{
   if(z===4&&hypot(x-q.origin.x,y-q.origin.y)>112)q.departed=true;
-  if(dashing&&(z!==4||q.departed)&&swept(px,py,x,y,t0,t0.r))syncCounter(q)
+  if(dashing&&(z!==4||q.departed)&&swept(px,py,x,y,t0,t0.r)){
+   if(q.tail&&q.last&&!q.locked)return;
+   if(q.tail)q.perfect=!!q.locked;
+   syncCounter(q)
+  }
  }
 }
 function tickDuet(e){
@@ -1246,6 +1418,7 @@ function tickDuet(e){
  q.time-=e;
  if(q.mode==='wind'){
   if(q.shift)stepRefraction(q,boss);
+  if(q.swivel||q.tail)stepStormDuel(q);
   if(z===4&&q.last&&!q.marked&&q.time<1.13){
    q.marked=true;if(hypot(x-q.origin.x,y-q.origin.y)>77)q.zones.push({x,y,inner:0,outer:93});
   }
@@ -1267,7 +1440,7 @@ damageAdvice.duel=['合擊命中','紅色前兆鎖定位置後先退開；反制
 
 // storm campaign
 // Five-stage storm campaign. Old ranked campaign is run under its original rules.
-const stormMaps=[[2210,1190],[2500,1360],[2680,1490],[2650,1430],[2820,1560]];
+const stormMaps=[[2210,1190],[2500,1360],[2680,1490],[2650,1430],[2820,1560]].map(m=>m.map(n=>Math.round(n*Math.sqrt(5))));
 const stormPaint=['#ffc480','#d9a7ff','#f1a0fc','#a6a9ff','#ffca8a'];
 const stormNames=['斜雨切港','折鏡雙潮','日蝕螺旋','雙塔交網','星裂種陣'];
 const stormHints=['沿青色缺口穿過斜雨','先過第一道，再找反側缺口','從旋臂之間斜穿，不要直退','先過橫網，再轉身穿直網','先辨認停住的種子，別在近處繞圈'];
@@ -1280,6 +1453,141 @@ const stormPhases=[
 ];
 let stormRun=false, stormCue=null, stormSchedule=0;
 function stormActive(){return stormRun&&expedition&&!practice}
+// Local terrain, not projectiles. Anchors are fixed in world space; slow time also
+// slows the warnings. resetPhrase discards the terrain on retry / sector change.
+damageAdvice.quay=['撞上港閘','沿青色航道穿過閘門。正中金菱會清掉身邊的彈。'];
+damageAdvice.corona=['日冕灼傷','退到橙環外，或在脈衝那一刻待在中央的青色日眼。'];
+damageAdvice.fuse=['十字通電','離開兩條紅帶，或在倒數前飛過兩枚菱形接點。'];
+function planTerrain(p){
+ if(p.i===1||![0,2,4].includes(z))return; // leave the central white-line passage alone
+ const q=phrase.terrain={stage:z,x,y,elapsed:0,late:p.i===2,life:0,done:false};
+ if(z===0){
+   const dir=x<420?-1:x>worldW-420?1:(p.i===0?-1:1);
+   q.y=p.sy;q.from=x-dir*392;q.to=x+dir*498;q.dir=dir;q.x=q.from;
+   q.gap=q.late?88:101;q.delay=1.17;q.life=q.delay+(q.late?2.19:2.64);q.prev=x;
+ }else if(z===2){
+   q.x+=x>worldW-264?-143:x<264?143:p.i?-143:143;
+   q.y+=y>worldH-200?-66:y<200?66:p.i?66:-66;
+   q.r=q.late?274:240;q.core=q.late?68:79;q.life=q.late?2.48:2.94;
+ }else{
+   const sx=x>worldW/2?-1:1,sy=y>worldH/2?-1:1;
+   const ax=x+sx*163,ay=y+sy*120,bx=x-sx*163,by=y-sy*120;
+   const nearX=bx<81||bx>worldW-81,nearY=by<105||by>worldH-105;
+   q.pads=nearX&&nearY?[{x:ax,y:y+sy*68},{x:x+sx*68,y:y+sy*227}]:
+    [{x:ax,y:ay},{x:nearX?ax:bx,y:nearY?ay:by}];
+   q.life=q.late?3.06:3.62;q.half=q.late?80:67;
+ }
+}
+function settleTerrain(q,perfect,unsafe){
+ q.done=true;q.after=.38;q.perfect=perfect;
+ if(perfect){
+   const radius=q.stage===4?342:224;
+   for(const b of bad)if(hypot(b.x-x,b.y-y)<radius)b.spent=true;
+   const rebate=q.stage===4?3:2;
+   gearCD=Math.max(0,gearCD-rebate);cd[id]=Math.max(0,cd[id]-rebate);
+   chordImpact(x,y,'清彈 · 冷卻 −'+rebate+'s','#ffe29b');
+   burst(x,y,'#7dfde1',14);tone(540,.23,{end:1170,type:'triangle',vol:.058});
+   q.pulse={x,y,radius};
+ }else{
+   tone(172,.18,{end:59,type:'triangle',vol:.044});
+   if(unsafe&&dashLife<=0)hurt([10,0,13,0,16][q.stage],['quay','','corona','','fuse'][q.stage]);
+ }
+}
+function tickTerrain(e){
+ const q=phrase.terrain;if(!q)return;
+ if(q.done){if((q.after-=e)<=0)phrase.terrain=null;return}
+ q.elapsed+=e;
+ if(q.stage===0){
+   const old=q.x,frac=clamp((q.elapsed-q.delay)/(q.life-q.delay),0,1);
+   q.x=q.from+(q.to-q.from)*frac;
+   // Swept test respects fast dashes; once crossed, neither damage nor a second reward can repeat.
+   if(frac>0&&((old-q.prev)*(q.x-x)<=0||Math.abs(q.x-x)<=12)){
+     const offset=Math.abs(y-q.y);settleTerrain(q,offset<=44,offset>q.gap);return;
+   }
+   q.prev=x;
+ }else if(q.stage===4){
+   for(const a of q.pads)if(!a.on&&hypot(x-a.x,y-a.y)<=57){
+     a.on=true;burst(a.x,a.y,'#ffe8a3',8);tone(430,.12,{end:780,vol:.053});
+   }
+   if(q.pads.every(a=>a.on)){settleTerrain(q,true,false);return}
+ }
+ if(q.elapsed<q.life)return;
+ if(q.stage===2){
+   const r=hypot(x-q.x,y-q.y);settleTerrain(q,r<=q.core,r>q.core&&r<q.r);
+ }else settleTerrain(q,false,q.stage===4&&(Math.abs(x-q.x)<q.half||Math.abs(y-q.y)<q.half));
+}
+function terrainStatus(q){
+ if(q.done)return q.perfect?{kind:'skill',tag:'反轉成功',line:'清除近彈，技能和副武裝加速'}:null;
+ const time=' '+Math.max(0,q.life-q.elapsed).toFixed(1)+'s';
+ if(q.stage===0)return {kind:'warn',tag:'港閘 '+(q.dir>0?'→':'←'),line:'走青色缺口｜穿金菱清彈'};
+ if(q.stage===2)return {kind:'warn',tag:'日冕'+time,line:'退到環外｜留在日眼清彈'};
+ return {kind:'warn',tag:'十字網'+time,line:'避開紅帶｜飛過雙菱解鎖 '+q.pads.filter(a=>a.on).length+'/2'};
+}
+function drawTerrain(q){
+ const glow='#70f9dc',gold='#ffdf88',hot='#ff8764',edge='#152038';
+ const u=clamp(q.elapsed/q.life,0,1),cx=q.x,cy=q.y;
+ function arc(a,b,r,c,w,f=1){
+   g.beginPath();if(f>=1)g.arc(a,b,r,0,tau);else g.arc(a,b,r,-tau/4,tau*(f-.25));g.strokeStyle=c;g.lineWidth=w;g.stroke();
+ }
+ function gem(px,py,lit){
+   g.save();g.translate(px,py);g.rotate(tau/8);
+   rect(-16,-16,32,32,edge);rect(-13,-13,26,26,lit?glow:gold);rect(-8,-8,16,16,edge);
+   if(!lit)rect(-4,-4,8,8,gold);g.restore();
+   if(lit){chordLine(px-11,py,px-2,py+8,glow,5);chordLine(px-2,py+8,px+12,py-10,glow,5);}
+ }
+ g.save();
+ if(q.done){
+   g.globalAlpha=clamp(q.after/.38,0,1);
+   if(q.pulse){
+     const p=q.pulse;arc(p.x,p.y,p.radius*(reduceMotion()?1:1-q.after/.38),glow,6);g.restore();return;
+   }
+ }
+ const imminent=q.life-q.elapsed<.53||q.done;
+ if(q.stage===0){
+   const d=q.dir;
+   for(const s of [-1,1]){
+     const lip=cy+s*q.gap,stop=s<0?camY:camY+fieldH;
+     if((stop-lip)*s<=0)continue;
+     rect(cx-18,lip,36,stop-lip,'#071a32de');
+     rect(cx-11,lip,22,stop-lip,'#a13d37a6');
+     chordLine(cx+12*d,lip,cx+12*d,stop,hot,5);
+     for(let i=Math.max(0,Math.ceil(((s<0?camY+fieldH:camY)-lip)*s/44))*44;i<Math.abs(stop-lip);i+=44){
+       const yy=lip+i*s;
+       poly('#ffb464',cx-12*d,yy,cx+10*d,yy+10*s,cx+10*d,yy+20*s,cx-12*d,yy+10*s);
+     }
+     poly(edge,cx-28,lip+s*26,cx-19,lip,cx+19,lip,cx+28,lip+s*26);
+     chordLine(cx-19,lip,cx+19,lip,glow,6);
+     chordLine(cx,lip,cx+d*210,lip,'#87ffe9b0',2,true);
+   }
+   rect(cx-12,cy-q.gap,24,q.gap*2,'#70f9dc38');arc(cx,cy,44,gold,3);gem(cx,cy,false);
+   for(const j of [65,94,123])seaArrow(cx+j*d,cy,d<0?Math.PI:0,glow);
+ }else if(q.stage===2){
+   const mid=(q.r+q.core)/2;
+   arc(cx,cy,mid,imminent?'#ff735747':'#ff9b542c',q.r-q.core);
+   arc(cx,cy,q.r,hot,4);arc(cx,cy,q.r+10,gold,4,1-u);
+   for(let k=0;k<24;k++){
+     const a=k*tau/24+(reduceMotion()?0:u*.38),c=cos(a),s=sin(a),len=k%3?12:26;
+     chordLine(cx+c*(q.r-len),cy+s*(q.r-len),cx+c*q.r,cy+s*q.r,hot,3);
+   }
+   dot(cx,cy,q.core,'#113a49a8');arc(cx,cy,q.core,glow,5);
+   arc(cx,cy,q.core+(q.r-q.core)*(1-u),'#ffdf928a',3);gem(cx,cy,false);
+ }else{
+   const w=q.half,veil=imminent?'#ff5b7357':'#ff5b732c';
+   rect(camX,cy-w,fieldW,2*w,veil);rect(cx-w,camY,2*w,fieldH,veil);
+   for(const s of [-1,1]){
+     chordLine(camX,cy+s*w,camX+fieldW,cy+s*w,hot,3,!imminent);
+     chordLine(cx+s*w,camY,cx+s*w,camY+fieldH,hot,3,!imminent);
+   }
+   for(const a of q.pads){
+     chordLine(a.x,a.y,cx,cy,a.on?glow:'#ffdf8899',3,true);
+     dot(a.x,a.y,57,'#111a36aa');arc(a.x,a.y,57,a.on?glow:gold,4);
+     if(!a.on)arc(a.x,a.y,48,glow,4,1-u);
+     gem(a.x,a.y,a.on);
+   }
+   arc(cx,cy,37,edge,10);arc(cx,cy,37,hot,7,1-u);
+ }
+ g.restore();
+}
 function stormPlan(){
  const index=stormSchedule++, flip=(index+z)%2?1:-1, d=1.17-(z*.055);
  const p={i:index,phase:0,time:d,total:d,flip,camX,camY,w:fieldW,h:Math.min(fieldH,worldH),origin:{x,y}};
@@ -1287,7 +1595,7 @@ function stormPlan(){
  const ox=flip>0?Math.max(30,camX+85):Math.min(worldW-30,camX+fieldW-85);
  const oy=clamp(y-flip*205,70,worldH-70);
  p.sx=sx;p.sy=sy;p.ox=ox;p.oy=oy;
- stormCue=p;cue('beam');
+ stormCue=p;planTerrain(p);readAttackTone('prepare');
 }
 function stormVolley(p){
  const initial=bad.length;
@@ -1295,12 +1603,15 @@ function stormVolley(p){
  const x0=d>0?Math.max(-35,p.camX-35):Math.min(worldW+35,p.camX+p.w+35);
  const y0=d>0?Math.max(-35,p.camY-35):Math.min(worldH+35,p.camY+fieldH+35);
  function gateY(gap,form,second=false){
-  const edge=second?clamp(p.origin.x+(d>0?1:-1)*440,32,worldW-32):x0;
+  const edge=second?(d>0?Math.min(p.origin.x+440,worldW+35):Math.max(p.origin.x-440,-35)):x0;
   const dir=second?(d>0?Math.PI:0):(d>0?0:Math.PI);
   const sep=z===3?53:55,cut=z===1?93:z===3?110:106;
   const base=Math.floor(Math.max(42,p.origin.y-400)/sep)*sep;
   for(let yy=base;yy<=Math.min(worldH-30,p.origin.y+400);yy+=sep)if(Math.abs(yy-gap)>cut)
-   enemyShot({x:edge+(form==='spear'?d*(yy-p.origin.y)*.23:0),y:yy},dir,v*(form==='spear'?1.32:1),form);
+   {
+    const xx=edge+(form==='spear'?d*(yy-p.origin.y)*.23:0);
+    if(hypot(xx-x,yy-y)>128)enemyShot({x:xx,y:yy},dir,v*(form==='spear'?1.32:1),form);
+   }
  }
  if(z===0)gateY(p.sy,'spear');
  if(z===1)gateY(p.phase?clamp(p.sy-2*d*110,90,worldH-90):p.sy,'wall',!!p.phase);
@@ -1319,13 +1630,14 @@ function stormVolley(p){
   }
  }
  for(let i=initial;i<bad.length;i++)bad[i].storm=stormPaint[z];
- tone(147,.21,{type:'triangle',end:55,vol:.065});
+ readAttackTone('strike');
 }
 function stepStorm(e){
  if(!stormActive())return;
- if(boss){stormCue=null;return}
+ if(boss){stormCue=null;phrase.terrain=null;return}
  const times=stormPhases[z][stormSchedule];
  if(!stormCue&&times&&t>=times[0])stormPlan();
+ tickTerrain(e);if(mode!=='run')return;
  if(!stormCue)return;
  const p=stormCue;p.time-=e;
  if(p.time>0)return;
@@ -1334,6 +1646,7 @@ function stepStorm(e){
  else stormCue=null;
 }
 function drawStorm(){
+ if(stormActive()&&!boss&&phrase.terrain)drawTerrain(phrase.terrain);
  const p=stormCue;if(!p)return;
  const u=clamp(1-p.time/p.total,0,1), red='#ffb095a0', safe='#84f4d8be';
  if(z===0||z===1||z===3){
@@ -1529,7 +1842,62 @@ function grit(d,f,volume,offset=0,music=false){
 }
 const chordRoots=[0,3,5,8,7];
 const pilotTone=[735,460,1000,320];
+// Own synthesized score. Music follows the boss state; it never drives hit timing.
+const radioThemes=[
+ {root:0,seq:[0,3,7,10,7,3,12,7],sub:[0,0,5,3]},
+ {root:3,seq:[0,7,10,15,12,10,7,3],sub:[0,3,0,5]},
+ {root:5,seq:[0,5,12,15,17,12,10,5],sub:[0,0,-2,3]},
+ {root:8,seq:[0,7,15,12,10,7,3,0],sub:[0,5,3,-2]},
+ {root:7,seq:[0,3,6,10,12,15,10,6],sub:[0,-2,3,6]}
+];
+let radioMode='';
+function stormRhythm(){
+ if(muted)return;
+ const phase=boss?(boss.deepPass||0)+1:0, tag=z+':'+phase;
+ if(radioMode!==tag){radioMode=tag;beatN=0;nextBeat=T;}
+ if(T<nextBeat)return;
+ const step=[.238,.212,.193,.171][phase];
+ nextBeat=T+step;
+ playStormBeat(z,phase,beatN++,step,0,!!(stormCue||duet.phrase?.mode==='wind'||phaseGate));
+}
+function playStormBeat(stage,phase,k,beat,at=0,warning=false){
+ const n=k%8,th=radioThemes[stage],root=65.41*2**((th.root+th.sub[(k>>4)%4])/12);
+ const anchor=phase===3?n===0||n===3||n===5:n===0||n===4;
+ if(anchor)tone(phase?118:92,.123,{type:'sine',end:phase===3?32:42,vol:warning?.045:.078,music:true,at});
+ if(n===2||n===6)grit(.075,phase>=2?1470:1030,warning?.019:.038,at,true);
+ if(n%2||phase===3&&n===4)grit(.03,6100,warning?.008:.016,at,true);
+ if(n%2===0){const hz=root*2**((phase>=2&&n===6?12:n===4?7:0)/12);tone(hz,beat*.93,{end:hz*.99,type:phase===3?'sawtooth':'triangle',vol:warning?.024:.046,music:true,at});}
+ if(n===1||n===4||n===7||phase>=2&&n===5){
+  const f=root*4*2**(th.seq[(k>>1)%8]/12);
+  tone(f,beat*.76,{type:phase>=2?'triangle':'sine',vol:warning?.016:.030,music:true,at});
+ }
+ if(phase>=2&&(n===0||n===5))tone(root*(n===0?3:4),beat*1.4,{type:'sine',vol:warning?.016:.032,music:true,at});
+}
+let stormPreviewUntil=0;
+async function previewStorm(){
+ if(!await soundOn())return;
+ const message=$('audioMessage');
+ if(!mix.music){message.textContent='配樂音量為 0，調高後再試聽。';return;}
+ if(ac.currentTime<stormPreviewUntil)return;
+ let at=.05;
+ for(const phase of [1,2,3]){
+  const beat=[.238,.212,.193,.171][phase];
+  for(let k=0;k<8;k++)playStormBeat(4,phase,k,beat,at+k*beat);
+  at+=8*beat;
+ }
+ stormPreviewUntil=ac.currentTime+at+.3;
+ message.textContent='終王配樂試聽：依序播放一、二、三階，共約 5 秒。';
+}
+function readAttackTone(kind){
+ if(kind==='prepare'){
+  tone(366,.15,{type:'sine',end:503,vol:.041});tone(534,.16,{at:.105,type:'triangle',end:610,vol:.045});
+ }else if(kind==='strike'){
+  grit(.10,1170,.045);tone(210,.19,{type:'triangle',end:48,vol:.076});
+ }
+}
+
 function rhythm(){
+  if(stormActive()){stormRhythm();return}
   if(muted||T<nextBeat)return;
   const m=maps[z],bossBeat=!!boss,step=bossBeat?.179:raid?.226:.255,beat=beatN++,sub=beat%8;
  nextBeat=T+step;
@@ -1909,11 +2277,11 @@ function aimAssist(){
 ;
 
 // engine/stages
-function reset(){stormCue=null;stormSchedule=0;railTrial=null;resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
+function reset(){radioMode='';sectorStarted=T;sectorLogged=false;stormCue=null;stormSchedule=0;railTrial=null;resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
   contract=null;pattern=null;phaseGate=null;beacons=[];phaseShellSpent=false;beaconBreak=0;bossRotor=null;aftershockAt=0;counterLife=0;bladeCycle=0;gearPulse=null;jammers=[];jammed=false;escort=null;
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactDebris=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
-  skillUntil=scanHits=0;hitNote=null;lastHit=null;mines=[];mirror=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0];if(stormActive()){[worldW,worldH]=stormMaps[z];x=380;y=worldH*.48;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH)}}
+  skillUntil=scanHits=0;hitNote=null;lastHit=null;mines=[];mirror=null;mark=shield=drones=droneFire=bossCycle=openCore=signalTime=0;relay=-1;t=0;x=370;y=270;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);inv=2;cd=[0,0,0,0];fire=boost=slow=blink=shake=0;dx=1;dy=0;en=[];shots=[];bad=[];fx=[];items=[];next=1;boss=beam=drag=null;active??=[0,0,0,0];if(stormActive()){[worldW,worldH]=stormMaps[z];x=worldW*.25;y=worldH*.47;camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH)}}
 function start(hard=raid,deep=false,long=false,skipSave=false){const leavingStorm=stormRun;stormRun=false;training=null;rankedRun=!!long&&!skipSave;freshDraft();rehearsal=false;beatsWon=locksCut=0;attemptRestarts=0;expedition=!!long;expert=!!deep||expedition;beaconsTaken=0;document.body.dataset.deep=expert?'yes':'no';flux=counterUse=cleanGates=gateTotal=damageSerial=0;xp=gear=gearCD=collection=kills=contractsWon=0;ranks=expedition?[0,0,0,0]:[0,0,0];queuedBuild=false;practice=false;mirrorFlanks=mirrorRelays=0;stickHint.dataset.show='yes';rolesSeen=new Set();raid=!!hard||expert;high=bestFor(raid,expert,expedition);seed=0x51a104;modules=new Set();secured=missed=flawless=0;relays=breaks=near=shotCount=0;routeBonus=-1;z=score=armor=0;speed=power=1;hp=100;active=null;resume();reset();signal(expedition?'拖曳自動開火 · 靠近目標優先瞄準':expert?'深域 ｜ 擦彈充反相、首領兩次封鎖':raid?'突襲 ｜ 四向包抄・高壓火力':'標準 ｜ 雷達提示來敵方向',3.4);say(cast[id][5]);beep(800);if(leavingStorm)syncViewport();if(!skipSave)saveCheckpoint();}
 function startMirrorPractice(){
  start(false);practice=true;z=1;reset();worldW=maps[1].w;worldH=maps[1].h;
@@ -2040,7 +2408,7 @@ function tickEnemies(d,e) {
 for(const a of en){
   a.age+=e;a.wait-=e;a.flash-=d;
   if(a.partner){
-    if(!phaseGate&&hypot(a.x-x,a.y-y)<a.r+9)hurt(15,'contact');
+    if(!phaseGate&&!duet.phrase?.swivel&&hypot(a.x-x,a.y-y)<a.r+9)hurt(15,'contact');
     continue;
   }
   if(a.projector)continue;
@@ -2154,7 +2522,7 @@ if(boss&&boss.h<=0){
  if(salvage){missed++;salvage=null}
  if(contract?.state==='live')finishContract(false);
  cue('clear');if(z===zoneTotal()-1||practice){finish(true);mirrorCoda();return}
- showSectorClear();saveCheckpoint('reward');mirrorCoda();
+ logStormSector(true);showSectorClear();saveCheckpoint('reward');mirrorCoda();
 }else if(queuedBuild){showLoadout();}
 
 }
@@ -3435,6 +3803,7 @@ function drawAtlasBoss(a){
  const p={sec,open,ext,heat,crown,lacquer};
  g.save();g.translate(a.x,a.y);
  if(!reduceMotion()&&a.flash>0)g.translate(4*sin(a.flash*75),0);
+ if(z===4&&a.form)drawAscension(a,false);
  if(z===0)medusaBelfry(p);
  else if(z===2)foundryAngel(p);
  else if(z===3)pairedKeep(p);
@@ -3574,6 +3943,50 @@ function brokenOrrery(p){
 ;
 
 // render/duet
+// Mechanical rear vanes persist between skills. Animation cannot move the hurtbox.
+function drawAscension(a,tower){
+ const final=a.form===3,still=reduceMotion(),k=still?1:clamp((a.age-a.morphAge)*1.9,0,1);
+ const span=1-(1-k)**3,trim=final?'#ffbc7a':'#a2f6ff';
+ g.save();
+ if(!tower)g.rotate(still?0:T*(final?-.16:.15));
+ const blade=fade(0,-114,0,-52,trim,final?'#ab3763':'#5553af','#241b45');
+ for(let i=0;i<4;i++){
+  g.save();g.rotate(tau*(i+.5)/4);
+  if(!final&&i%2){g.restore();continue}
+  g.scale(tower?.8:1,span*(tower?.77:1)+.001);
+  piece('M-17 -47 Q-41 -71 -8 -106 L0 -135 L8 -106 Q41 -71 17 -47 L0 -62Z',blade,ink,4);
+  piece('M-8 -78 L0 -119 L8 -78 L0 -88Z',trim,ink,2);
+  g.translate(0,-91);diamondStar(10,pearl,ink);g.restore();
+ }
+ if(!still&&k<1){
+  g.globalAlpha=(1-k)*.64;
+  strokeArc(0,0,60+k*116,0,tau,4,trim);
+ }
+ g.restore();
+}
+function drawStormLock(q){
+ const s=q.swivel;
+ if(s&&!q.locked){
+  const a=s.from,b=s.to;
+  chordLine(a.x,a.y,b.x,b.y,'#ff936d',4,true);
+  for(const [ship,t] of [[q.lines[0].a,a],[q.lines[0].b,b]]){
+   chordLine(ship.x,ship.y,t.x,t.y,'#ffe1aa',2,true);
+   strokeArc(t.x,t.y,32,0,tau,3,'#ff976e');
+   for(let i=0;i<4;i++)seaArrow(t.x+37*cos(tau*i/4),t.y+37*sin(tau*i/4),tau*i/4+Math.PI,'#ffe9b2');
+  }
+ }
+ if(q.tail&&q.lines.length){
+  const b=q.tail;
+  dot(b.x,b.y,11,'#752342');strokeArc(b.x,b.y,12,0,tau,3,'#ffca8b');
+ }
+ if(s&&q.locked){
+  const {x:cx,y:cy,r}=q.key;
+  dot(cx,cy,r,'#261334cd');
+  strokeArc(cx,cy,r,0,tau,6,ink);strokeArc(cx,cy,r,0,tau,3,'#ffdf77');
+  strokeArc(cx,cy,r+7,-tau/4,tau*q.time/q.stop-tau/4,4,'#fff3ca');
+  g.save();g.translate(cx,cy);diamondStar(22,'#ffdf77',ink);g.restore();
+ }
+}
 function drawDuet(){
  const q=duet.phrase;
  if(!q)return;
@@ -3585,13 +3998,20 @@ function drawDuet(){
  if(ok)g.globalAlpha=clamp(q.time*2,0,1);
  for(const [i,l] of q.lines.entries()){
   const {a,b,r}=l;
+  if(l.ribbon){
+   g.save();g.lineCap='round';
+   chordLine(a.x,a.y,b.x,b.y,fill,r*2);
+   chordLine(a.x,a.y,b.x,b.y,warn&&l.echo?"#ff9cd9":danger,warn?3:6);
+   dot(b.x,b.y,4,danger);g.restore();continue;
+  }
   const ang=Math.atan2(b.y-a.y,b.x-a.x),len=hypot(b.x-a.x,b.y-a.y);
   g.save();g.translate(a.x,a.y);g.rotate(ang);
   rect(0,-r,len,r*2,fill);
   for(const side of [-1,1])chordLine(0,r*side,len,r*side,danger,warn?2:4,warn);
   if(z===3&&i===0){
-   chordLine(0,0,len,0,ink,11);chordLine(0,0,len,0,warn?'#ffdc78':danger,4,ok);
-   if(warn)for(let u=65;u<len-53;u+=83){
+   const needsStar=q.swivel&&q.last;
+   chordLine(0,0,len,0,ink,11);chordLine(0,0,len,0,warn&&!needsStar?'#ffdc78':danger,4,ok);
+   if(warn&&!needsStar)for(let u=65;u<len-53;u+=83){
     for(const side of [-1,1]){g.save();g.translate(u,(31+sin(T*6)*5)*side);g.scale(1,side);
      piece('M-10 4 L0 -6 L10 4 L0 0Z','#ffe494',ink,2);g.restore()}
    }
@@ -3602,8 +4022,9 @@ function drawDuet(){
   strokeArc(s.x,s.y,(s.inner+s.outer)/2,0,tau,s.outer-s.inner,fill);
   strokeArc(s.x,s.y,s.outer,0,tau,3,danger);if(s.inner)strokeArc(s.x,s.y,s.inner,0,tau,3,danger);
  }
+ if(warn&&(q.swivel||q.tail))drawStormLock(q);
  if(q.target&&warn){
-  const m=q.target,hold=z===1||z===2,col=hold?'#86ffed':'#ffd45d';
+  const m=q.target,hold=z===1||z===2,col=hold?'#86ffed':q.tail&&(!q.departed||q.last&&!q.locked)?'#bab0c9':'#ffd45d';
   dot(m.x,m.y,m.r,hold?'#40dacf3f':'#291a39a9');strokeArc(m.x,m.y,m.r,0,tau,6,ink);
   strokeArc(m.x,m.y,m.r,0,tau,3,col);
   g.save();g.translate(m.x,m.y);
@@ -3622,6 +4043,7 @@ function drawSingleTower(a){
  const q=duet.phrase;
  const hot=q?.mode==='live',open=!phaseGate&&(openCore>0||mark>0);
  g.save();g.translate(a.x,a.y);
+ if(boss.form)drawAscension(boss,true);
  if(a.flash>.05&&!reduceMotion())g.translate(3*sin(T*75),0);
  const p=fade(-36,-48,20,57,mate?'#e7c6fc':'#defeee',mate?'#9446af':'#2a9094','#232449');
  const lit=hot?'#ff8751':mate?'#ddb6ff':'#a2fff5';
@@ -4245,6 +4667,7 @@ function actionReadout(el,title,time,extra=null){
 function put(el,s){if(el.textContent!==s)el.textContent=s}
 function combatStatus(){
  if(railTrial)return railStatus();
+ if(stormActive()&&!boss&&phrase.terrain){const hint=terrainStatus(phrase.terrain);if(hint)return hint;}
  if(stormCue)return {kind:'warn',tag:stormNames[z]+' '+Math.max(0,stormCue.time).toFixed(1)+'s',line:stormHints[z]};
  if(phaseGate){const p=phaseGate;if(p.silenced)return {kind:'skill',tag:'已阻斷',line:'下一枚六角出現時再衝刺'};return {kind:'warn',tag:deepLabels[z]+' '+Math.min(p.step+1,p.max)+'/'+p.max,line:p.done?'等最後一波通過，才能攻擊本體':p.axis==='x'?'橫掃｜上下找青色缺口':p.axis==='y'?'縱掃｜左右找青色缺口':'旋向交替｜往旋臂間穿'};}
  const encounter=typeof duelStatus==='function'?duelStatus():null;if(encounter)return encounter;
@@ -4330,9 +4753,9 @@ function btn(s,f){return '<button data-cmd="'+f+'">'+s+'</button>'}
 function titleControls(i){
  const practiceButton=expeditionStage?btn('開始遠征演練','startExpeditionPractice('+expeditionStage+')'):expertStage?btn('開始深域演練','startDeepPractice('+expertStage+')'):mirrorLink?btn('開始鏡海演練','startMirrorPractice()'):'';
  if(oldModes)return practiceButton+btn('開始飛行','start(false)')+btn('突襲・高難','start(true)')+btn('深域試煉','start(true,true)')+btn('全身立繪','gallery('+i+')');
- const cp=readCheckpoint(),classic=checkpointAt(false);
- const label=cp?(cp.phase==='reward'?'繼續遠征・選第 '+(cp.z+2)+' 關改造':'繼續遠征・第 '+(cp.z+1)+' 關（關卡開頭）'):'';
- return practiceButton+(cp?.storm?btn(label.replace('繼續遠征','繼續風暴遠征'),'restoreExpedition()'):'')+btn(cp?.storm?'重新開始風暴':'開始五關風暴遠征','newExpedition()')+btn(classic?'繼續舊遠征・v30 榜':'原版遠征・v30 榜','oldExpedition()')+btn('首領演練','openDrills()')+btn('全身立繪','gallery('+i+')');
+ const cp=checkpointAt(true);
+ const label=cp?(cp.phase==='reward'?'繼續風暴 · 選下一關改造':'繼續風暴 · 第 '+(cp.z+1)+' 關'):'開始五關風暴遠征';
+ return practiceButton+btn(label,cp?'restoreExpedition()':'newExpedition()')+btn('航線與演練','openRouteSelect()')+btn('角色立繪','gallery('+i+')');
 }
 
 
@@ -4358,7 +4781,7 @@ function openBuffs(){
 function resume(){transition('run');$('overlay').innerHTML='';clearInput();}
 function pause(){if(mode=='run'){transition('pause');panel(zone[z]+'　／　'+score+' 分','暫停播送',cast[id][0]+'　·　'+kit[id]+'<br>'+arsenal[gear][0]+' Lv.'+ranks[gear]+'　晶片 '+xp+'/'+xpNeed()+(expedition?'<br>核心'+(coreLevel()===3?'滿級，每 8 晶片加速武裝 2.5 秒':'自動升級')+' · 盾上限 '+reserveLimit()+'，破盾冷卻 4 秒':'')+(expert?'<br>'+pilotStyles[id].passive+'　'+tempo.charges[id]+'/'+pilotStyles[id].hits+'<br>'+pilotStyles[id].echo:''),btn('繼續','resume()')+btn('手冊與數值','showFieldGuide()')+btn('觸控設定','openControls()')+btn('音量設定','openAudio()')+(expedition?btn('本局增益','openBuffs()'):'')+btn(expedition&&!practice?'重打本關':'重新開始','restart()')+btn(expedition&&!practice?'返回主選單・保留紀錄':'返回主選單','goMain()'))}else if(mode=='pause')resume()}
 function help(){showFieldGuide()}
-function finish(win){if(training){if(training.round){training.outcome=duet.wins>0?'counter':'hit';drillEnd(duet.wins>0)}else drillEnd(win);return}transition('end');markRunForBoard(win);
+function finish(win){if(training){if(training.round){training.outcome=duet.wins>0?'counter':'hit';drillEnd(duet.wins>0)}else drillEnd(win);return}logStormSector(win);transition('end');markRunForBoard(win);
  if(practice){
    panel((expert?'深域演練':'鏡海演練')+' ・ 不計最佳分數',win?(expert?'試煉通過':'拆盾成功'):'演練中斷',expert?(win?'成功擊破首領。':'讀清陣型預警，封鎖解除再輸出。')+'<br>破拍 '+beatsWon+' · 提早解封 '+locksCut+' 次<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ｜ 反相 '+counterUse+' 次':(win?'鏡面已解除。':'再試一次：先讓投影器失效，再攻擊本體。')+'<br>拆投影 '+mirrorFlanks+' 次 ｜ 掃描接力 '+mirrorRelays+' 次',btn('再練這一關','restart()')+btn('返回主選單','goMain()'));hero(id);return;
  }
@@ -4377,7 +4800,7 @@ function finish(win){if(training){if(training.round){training.outcome=duet.wins>
  const tag=(stormRun?'風暴遠征 · 本機紀錄':gameMode())+' ・ 本局 '+score+'／'+(expedition?(attemptRestarts?'接關最佳 ':'全程最佳 '):'最佳 ')+high;
  const recovery=expedition&&!win?'<br>接關會從第 '+(z+1)+' 關開頭重打，帶回進關時的耐久、配裝和分數。'+(!checkpointDisk?'目前瀏覽器未允許永久儲存，請勿關閉這頁。':''):'';
  const replay=expedition?(win?btn('開始新遠征','newExpedition()'):btn('繼續第 '+(z+1)+' 關　↻','restoreExpedition()')):btn('再飛一次','restart()');
- panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition?'<br>通關時駕駛：'+cast[id][0]+(attemptRestarts?' ｜ 接關 '+attemptRestarts+' 次':''):''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+(win&&expedition&&rankedRun?btn('排行榜與登榜','openRankBoard()'):'')+(!win&&expedition?btn('換人接關','pilotRetry()')+btn('演練本關首領','practiceFromFail()'):'')+btn('返回主選單','goMain()'));$('overlay').querySelector('p').insertAdjacentHTML('beforeend','<span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>破拍 '+beatsWon+' 枚 · 提早解封 '+locksCut+' 次<br>本關最高 '+phrase.best+' 連擊 · 斷網 '+phrase.cuts+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span>');hero(win?j:id)}
+ panel(tag,win?'日出，通話中':'訊號中斷',win?cast[j][0]+'「'+endings[j]+'」'+(expedition?'<br>通關時駕駛：'+cast[id][0]+(attemptRestarts?' ｜ 接關 '+attemptRestarts+' 次':''):''):'在'+zone[z]+'失去訊號。<span class="tactic cause">'+(damageAdvice[lastHit]??['機體失去訊號',''])[0]+'：'+(damageAdvice[lastHit]??['',''])[1]+'</span>'+recovery,replay+ (stormRun?btn('風暴航行統計','openBlackbox()'):'')+(win&&expedition&&rankedRun?btn('排行榜與登榜','openRankBoard()'):'')+(!win&&expedition?btn('換人接關','pilotRetry()')+btn('演練本關首領','practiceFromFail()'):'')+btn('返回主選單','goMain()'));$('overlay').querySelector('p').insertAdjacentHTML('afterend','<details class="debriefDetails"><summary>本次戰鬥明細</summary><span class="tactic">回收 '+secured+'／'+zoneTotal()+' ・ 無傷 '+flawless+' 關 ・ 反制 '+breaks+' 次<br>破拍 '+beatsWon+' 枚 · 提早解封 '+locksCut+' 次<br>本關最高 '+phrase.best+' 連擊 · 斷網 '+phrase.cuts+' 次<br>晶片 '+collection+' ・ 合約 '+contractsWon+' 成功<br>副武裝 '+arsenal[gear][0]+' Lv.'+ranks[gear]+(expert?'<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ・ 反相 '+counterUse+' 次':'')+(expedition?'<br>啟動信標 '+beaconsTaken+'/4<br>改造：'+[...modules].map(i=>moduleNames[i].split('｜')[0]).join('／'):'')+'</span></details>');hero(win?j:id)}
 function home(){const leavingStorm=stormRun;stormRun=false;training=null;expert=expedition=false;document.body.dataset.deep='no';queuedBuild=false;gearCD=0;practice=false;transition('title');z=0;reset();if(leavingStorm)syncViewport();choose(id);updateReadout()}
 function pilotRetry(){
  if(mode!=='end'||!readCheckpoint())return;
@@ -4394,11 +4817,11 @@ function retryWith(i){
 function hangar(i){
  const cp=readCheckpoint(),p=pilotStyles[i],s=cp?cp.z:0;
  const track=zone.map((name,k)=>'<span class="'+(s===k?'active':s>k?'done':'')+'"><i>0'+(k+1)+'</i>'+name.slice(0,2)+'</span>').join('');
- const tagline=oldModes?'經典三關':('全程最高 '+bestFor(true,true,true)+'　接關最高 '+assistBest());
+ const tagline=oldModes?'經典三關':('風暴最佳：一命 '+(Number(storageObject('signal04-storm-best-clean'))||0)+'　接關 '+(Number(storageObject('signal04-storm-best-continue'))||0));
  state();
  $('overlay').innerHTML=`<img class="hero" src="${source(i)}" alt="${titles[i]}">
  <article class="hangar">
- <div class="station"><i></i>零時電台　/　潮汐樂章</div>
+ <div class="station"><i></i>風暴遠征　 /　 SIGNAL 04</div>
  <h2>逆光航線</h2>
  <div class="identity"><b>${cast[i][0]}</b><span>${titles[i]}</span><em>${p.job}</em></div>
  <p>${oldModes?tactics[i]:flightKits[i].name+' · '+flightKits[i].desc+'<br>'+p.echo}</p>
@@ -4589,6 +5012,55 @@ function drawRail(){
  }
 }
 
+// Local expedition telemetry only. Independent of save versions and leaderboard submission.
+const blackboxKey='signal04-storm-flight-log';
+let sectorStarted=0, sectorLogged=false;
+const blackboxCount=n=>Number.isFinite(n)?Math.min(9999,Math.max(0,Math.floor(n))):0;
+function flightLog(){
+ const data=storageObject(blackboxKey);
+ return zone.map((_,i)=>{
+  const n=data?.[i];
+  const m=n?.last;
+  return {clear:blackboxCount(n?.clear),fail:blackboxCount(n?.fail),clean:blackboxCount(n?.clean),
+    best:Number.isFinite(n?.best)&&n.best>0&&n.best<=7200?n.best:0,
+    last:m&&Number.isInteger(m.pilot)&&cast[m.pilot]?{pilot:m.pilot,hits:blackboxCount(m.hits),hp:Math.min(100,blackboxCount(m.hp)),win:m.win===true}:null};
+ });
+}
+function logStormSector(won){
+ if(!stormActive()||sectorLogged)return;
+ sectorLogged=true;
+ const all=flightLog(),n=all[z];
+ const sec=Math.max(.1,Math.min(7200,Math.round((T-sectorStarted)*10)/10));
+ if(won){n.clear=Math.min(9999,n.clear+1);if(!stageHits)n.clean=Math.min(9999,n.clean+1);n.best=Math.min(n.best||sec,sec);}
+ else n.fail=Math.min(9999,n.fail+1);
+ n.last={pilot:id,hits:stageHits,hp:Math.ceil(hp),win:won};
+ keepObject(blackboxKey,all);
+}
+function openBlackbox(){
+ if(mode==='run')pause();
+ const fromRank=$('fieldScores').open;$('blackboxBack').hidden=!fromRank;
+ if(fromRank)$('fieldScores').close();
+ const root=$('blackboxRows');
+ root.replaceChildren(...flightLog().map((n,i)=>{
+  const card=guideNode('article',null,'flightLogCard');
+  card.append(guideNode('h4','0'+(i+1)+'　'+zone[i]),
+   guideNode('p',n.clear+n.fail?'通過 '+n.clear+' · 中斷 '+n.fail+' · 無傷 '+n.clean:'還沒有結算紀錄。'));
+  if(n.best)card.append(guideNode('p','最快 '+n.best.toFixed(1)+' 秒'));
+  if(n.last)card.append(guideNode('small','最近：'+cast[n.last.pilot][0]+' · '+(n.last.win?'通過':'中斷')+' · 機體受擊 '+n.last.hits+' 次 · 剩 '+n.last.hp+' HP'));
+  return card;
+ }));
+ if(!$('flightBlackbox').open)$('flightBlackbox').showModal();
+}
+
+function openRouteSelect(){
+ const cp=checkpointAt(true),classic=checkpointAt(false),d=$('routeSelect');
+ const route=(title,body,label,cmd)=>'<article class="routeCard"><h4>'+title+'</h4><p>'+body+'</p>'+btn(label,cmd)+'</article>';
+ $('routeStack').innerHTML=
+  route('風暴遠征 · 五關','大戰場、新彈幕和首領機制。分開儲存，一命與接關只記本機。',cp?'重開風暴遠征':'開始風暴遠征','routeStorm()')+
+  route('原版遠征 · v30','沿用原規則及舊存檔；通關可自願登公開榜。',classic?'繼續原版 · 第 '+(classic.z+1)+' 關':'進入原版遠征','routeClassic()')+
+  route('先練再出發','選五關首領、單一階段或 Claude 駕駛技巧；不改任何遠征進度。','首領／角色演練','routeDrills()');
+ if(!d.open)d.showModal();
+}
 // ui/router
 // The sole boundary for menu-driven state changes. No string evaluation or executable attributes.
 function transition(next){
@@ -4605,9 +5077,11 @@ const actions=Object.freeze({
  pilotRetry,retryWith,start,startRehearsal,startMirrorPractice,startExpeditionPractice,startDeepPractice,
  dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,refreshRankBoard,submitRank,removeRank,
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
+ openRouteSelect,closeRouteSelect:()=>$('routeSelect').close(),routeStorm:()=>{$('routeSelect').close();newExpedition()},routeClassic:()=>{$('routeSelect').close();oldExpedition()},routeDrills:()=>{$('routeSelect').close();openDrills()},
+ openBlackbox,blackboxToRanks:()=>{$('flightBlackbox').close();openRankBoard()},closeBlackbox:()=>$('flightBlackbox').close(),
  closeFieldGuide:()=>$('fieldGuide').close(),closeRankBoard:()=>$('fieldScores').close(),
  rerollModules:()=>{if(typeof rerollModules==='function')rerollModules()},
- choose,goMain,help,defaultDock,previewHits,previewRebound,openAudio,openControls,pause,openBuffs,
+ choose,goMain,help,defaultDock,previewHits,previewRebound,previewStorm,openAudio,openControls,pause,openBuffs,
  dockWeapons,switchWeapon,returnToModules,restoreExpedition,newExpedition,startStorm,oldExpedition,home,restart,resume,gallery,upgrade,fieldSupply,planRoute,pickGear,
  closeControls:()=>$('controlsDialog').close(),closeBuff:()=>$('buffDialog').close(),
  closeAudio:()=>$('audioDialog').close(),closeGallery:()=>$('gallery').close(),
@@ -4641,6 +5115,7 @@ function update(d){
  }
  moveCamera(d);
  directWave(d,enemyTime);
+ if(mode!=='run')return;
  automaticFire(movement,d);
  tickSignal(enemyTime);
  tickEnemies(d,enemyTime);
