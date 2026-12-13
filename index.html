@@ -244,6 +244,10 @@ body[data-state=run] #flightActions #dashBtn[data-refill]:not([data-refill=""]):
 .hangar .quickSheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .hangar .quickSheet button{min-width:0;min-height:44px;padding:3px 5px;font-size:13px}
 .hangar .archive30{min-height:44px}
+body:is([data-lesson=move],[data-lesson=dash],[data-lesson=clear],[data-lesson=done]) :is(#gearBtn,#crew,#chipCompact),
+body:is([data-lesson=move],[data-lesson=clear],[data-lesson=done]) #dashBtn,
+body:is([data-lesson=move],[data-lesson=dash],[data-lesson=done]) #skill{display:none!important}
+body[data-lesson=dash] #dashBtn,body[data-lesson=clear] #skill{outline:3px solid #a9fff1;outline-offset:2px}
 #routeSelect{width:min(580px,calc(100vw - 24px));max-height:85dvh;overflow:auto}
 .routeStack{display:grid;gap:8px}
 .routeCard{padding:8px 11px;background:#0c162f;border:1px solid #607197;border-radius:9px}
@@ -292,7 +296,17 @@ body[data-state=end] #overlay .debriefDetails{width:min(100%,600px);margin-top:1
  .hangar .quickSheet button{min-height:42px}
  body[data-state=run] #combatLine{font-size:11px}
 }
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v36.1 · 回聲暴風</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+#combatAtlas{width:min(630px,calc(100vw - 24px));max-height:86dvh;overflow:auto}
+.atlasTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.atlasTabs button{padding:3px;min-width:0;line-height:1.15}
+.atlasTabs small{display:block;font-size:11px;margin-top:2px}
+#atlasBody .routeCard{margin-bottom:8px}
+#atlasBody .atlasBonus{color:#97e4d6}
+.atlasPhases{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
+.atlasPhases li{margin:0;padding:4px 5px;border-bottom:2px solid #b89770;background:#182846;font-size:13px}
+.atlasPhases b{display:block;color:#ffe2ac}
+.dossierCard .pilotPair{margin-top:6px;border-left:2px solid #a2aac8;padding-left:6px;color:#afe5de}
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v37 · 航務手冊</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -316,7 +330,11 @@ body[data-state=end] #overlay .debriefDetails{width:min(100%,600px);margin-top:1
 <dialog id="fieldGuide" aria-labelledby="dossierTitle" class="fieldSheet">
  <div class="sheetHeader"><div><small>航務手冊 / FIELD NOTES</small><h3 id="dossierTitle">操作與設定</h3></div><button data-cmd="closeFieldGuide()">關閉</button></div>
  <nav id="dossierTabs" aria-label="手冊分類"><button data-guide="0" data-cmd="dossier(0)">操作</button><button data-guide="1" data-cmd="dossier(1)">機體</button><button data-guide="2" data-cmd="dossier(2)">敵情</button><button data-guide="3" data-cmd="dossier(3)">增益</button></nav>
- <div id="dossierContent"></div><div class="sheetFooter"><button data-cmd="guideTouch()">觸控設定</button><button data-cmd="guideAudio()">音量設定</button><button data-cmd="guideClassic()">經典模式</button></div>
+ <div id="dossierContent"></div><div class="sheetFooter"><button data-cmd="guideTouch()">觸控設定</button><button data-cmd="guideAudio()">音量設定</button><button data-cmd="openAtlas()">作戰圖鑑</button></div>
+</dialog>
+<dialog id="combatAtlas" aria-labelledby="atlasTitle" class="fieldSheet">
+ <div class="sheetHeader"><div><small>風暴遠征 · COMBAT ATLAS</small><h3 id="atlasTitle">作戰圖鑑</h3></div><button type="button" data-cmd="closeAtlas()">關閉</button></div>
+ <div id="atlasBody"></div>
 </dialog>
 <dialog id="fieldScores" aria-labelledby="fieldScoresTitle" class="fieldSheet">
  <div class="sheetHeader"><div><small>遠征訊號紀錄</small><h3 id="fieldScoresTitle">排行榜與紀錄</h3></div><button type="button" data-cmd="closeRankBoard()">關閉</button></div>
@@ -2120,6 +2138,7 @@ document.addEventListener('visibilitychange',()=>{
 
 // engine/actions
 function dash(){
+ if(rookie&&(rookie.step!=='dash'||T<rookie.ready))return false;
  if(mode!=='run'||afterDash>0)return false;
  if(id===3){rig.ammo=6;rig.reload=0;fire=0}
  const {u,v}=inputVector();const strength=hypot(u,v);
@@ -2175,6 +2194,7 @@ function equipGear(i,keep=false){
  resume();signal((keep?'備用武裝已升級｜':'武裝就緒｜')+arsenal[i][0]+' Lv.'+ranks[i],1.9);cue('clear');return true;
 }
 function useGear(){
+ if(rookie)return false;
  if(mode!=='run'||gearCD>0)return false;
  const lv=ranks[gear], c=arsenal[gear][2];if(gear===1&&lv&&tide?.phase==='travel')breakTide('磁軌破浪');
  gearCD=([10,8.7,9.2,11][gear]-lv*.52)*(expert?1.12:1)*(modules.has(8)?.75:1);
@@ -2224,6 +2244,7 @@ function updateLoot(e){
 }
 function shoot(a,b,r,v,d,kind=id){shots.push({x:a,y:b,u:v*cos(r),v:v*sin(r),kind,d:d*power,hit:new Set})}
 function special(){
+  if(rookie&&rookie.step!=='clear')return;
   if(mode!=='run'||cd[id]>0||rig.lockout>0)return;
   rig.lockout=.85;
   relay=id;skillUntil=T+2;cd[id]=(raid?[10,16,13,12]:[9,13,11,10])[id]*(modules.has(8)?1.15:1);
@@ -2265,7 +2286,8 @@ function recoverSignal(){
 }
 function makeSalvage(){
  const options=[[worldW-174,135],[156,worldH-132],[worldW-190,worldH-152]];
- const best=options[z]??(z===3?[worldW-210,worldH*.48]:[170,worldH*.44]);
+ const pick=stormActive()?nearbyStormSignal():null;
+ const best=pick?[pick.x,pick.y]:options[z]??(z===3?[worldW-210,worldH*.48]:[170,worldH*.44]);
  salvage={x:best[0],y:best[1],ttl:raid?8.8:11.6};salvageIssued=true;
  signal('青色航標｜回收可充能，不回收也能過關',3.2);cue('gate');
 }
@@ -2279,7 +2301,7 @@ function aimAssist(){
 ;
 
 // engine/stages
-function reset(){radioMode='';sectorStarted=T;sectorLogged=false;stormCue=null;stormSchedule=0;railTrial=null;resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
+function reset(){radioMode='';sectorStarted=T;sectorLogged=false;stormCue=null;stormSchedule=0;railTrial=null;rookie=null;document.body.dataset.lesson='';resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
   contract=null;pattern=null;phaseGate=null;beacons=[];phaseShellSpent=false;beaconBreak=0;bossRotor=null;aftershockAt=0;counterLife=0;bladeCycle=0;gearPulse=null;jammers=[];jammed=false;escort=null;
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactDebris=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
@@ -4373,7 +4395,7 @@ if(z===0){
   g.stroke();g.restore();
 }
 g.restore();g.restore();rect(0,0,fieldW,fieldH,'#050e2142');g.save();if(!reduceMotion())g.translate(shake*sin(T*81)*.5,shake*cos(T*67)*.5);g.translate(-camX,-camY);
-drawFront();drawPhrases();drawDuet();drawStorm();if(railTrial)drawRail();
+drawFront();drawPhrases();drawDuet();drawStorm();if(railTrial)drawRail();if(rookie)drawRookie();
 if(beam){for(const y0 of beam.lanes){
   const live=beam.l<beam.live;
   rect(camX,y0-beam.half,fieldW,beam.half*2,live?'#ff3c83b8':'#f7496940');
@@ -4494,6 +4516,7 @@ function guideCards(root,rows){
   const item=guideNode('article',null,'dossierCard');
   item.append(guideNode('span',row[0],'sigil'),guideNode('h4',row[1]),guideNode('p',row[2]));
   if(row[3])item.append(guideNode('small',row[3]));
+  if(row[4])item.append(guideNode('p',row[4],'pilotPair'));
   root.append(item);
  }
 }
@@ -4504,11 +4527,13 @@ function dossier(i=0){
  const titles=['操作與設定','飛船數值','敵情手冊','改造與增益']; $('dossierTitle').textContent=titles[i]||titles[0];
  if(i===1){
   root.append(guideNode('p','四架機體共用 100 耐久；遠征預設盾上限 14。速度為每秒戰場單位。武器為每發基礎值，不含改造、弱點、護甲。','dossierIntro'));
-  guideCards(root,flightKits.map((p,k)=>[['✦','◇','⬡','✶'][k],cast[k][0]+'｜'+titlesForPilot(k),'移速 '+p.top+'　｜　技能 CD '+baseSkillCD(k)+' 秒\n普攻 '+pilotNumbers[k][0]+'　｜　'+pilotNumbers[k][1],pilotNumbers[k][2]]));
+  guideCards(root,flightKits.map((p,k)=>[['✦','◇','⬡','✶'][k],cast[k][0]+'｜'+titlesForPilot(k),'移速 '+p.top+'　｜　技能 CD '+baseSkillCD(k)+' 秒\n普攻 '+pilotNumbers[k][0]+'　｜　'+pilotNumbers[k][1],pilotNumbers[k][2],pilotPairing[k].join('｜')]));
  }else if(i===2){
   root.append(guideNode('p','雜兵列的是出場基礎耐久；遠征一般型隨關次加 7–28，編隊型每關再加 4。首領作戰條件看當前階段提示。','dossierIntro'));
   guideCards(root,manualMobs.map((m,k)=>[['›','◇','◌','↶','✦','⌁','⌖','◯'][k],m[0],'基礎耐久 '+m[1]+'　｜　'+m[2]]));
-  if(typeof bossGuideRows==='function')guideCards(root,bossGuideRows());
+  guideCards(root,bossGuideRows());
+  const route=guideNode('button','查風暴各關與轉階對策','atlasLink');
+  route.type='button';route.dataset.cmd='openAtlas()';root.append(route);
  }else if(i===3){
   root.append(guideNode('p','圖示會出現在選卡、手冊和本局增益。永久改造跨關且不因換駕駛消失；關間可用整局 2 次額度重抽未領取的三張，限時效果暫停不扣。','dossierIntro'));
   guideCards(root,moduleNames.map((n,k)=>[guideSymbols[k]||'◆',n,moduleInfo[k]]));
@@ -4672,6 +4697,7 @@ function actionReadout(el,title,time,extra=null){
 }
 function put(el,s){if(el.textContent!==s)el.textContent=s}
 function combatStatus(){
+ if(rookie)return rookieStatus();
  if(railTrial)return railStatus();
  if(stormActive()&&!boss&&phrase.terrain){const hint=terrainStatus(phrase.terrain);if(hint)return hint;}
  if(stormCue)return {kind:'warn',tag:stormNames[z]+' '+Math.max(0,stormCue.time).toFixed(1)+'s',line:stormHints[z]};
@@ -4703,7 +4729,8 @@ function updateReadout(){
  if(mode!=='run'&&!$('beatCard').hidden)$('beatCard').hidden=true;const phase='0'+(z+1)+' / 0'+zoneTotal();
   drawBuffDock();
  if(mode==='run'){
-  put($('zoneHud'),railTrial?'演練 · 日冕雙鎖':practice?(training?(training.drift?'逐浪 · ':'演練 · ')+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
+  if(rookie)document.body.dataset.lesson=rookie.step;
+  put($('zoneHud'),rookie?'試飛 · '+Math.max(0,Math.ceil(rookie.deadline-T))+'s':railTrial?'演練 · 日冕雙鎖':practice?(training?(training.drift?'逐浪 · ':'演練 · ')+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
   put($('hpHud'),val+' / 100 HP');
   const meter=$('hpMeter');
   if(meter.getAttribute('aria-valuenow')!==val){meter.setAttribute('aria-valuenow',val);meter.dataset.level=health<=30?'low':health<=60?'mid':'high';$('hpFill').style.width=val+'%'}
@@ -4742,7 +4769,7 @@ function updateReadout(){
     put(label,ready?kit[i].split(' · ')[1]:cd[i].toFixed(1)+' 秒');
     const card=label.parentElement;
     if(card){
-      const disabled=!!railTrial&&mode==='run';if(card.disabled!==disabled)card.disabled=disabled;
+      const disabled=!!(railTrial||rookie)&&mode==='run';if(card.disabled!==disabled)card.disabled=disabled;
       const sec=ready?'':Math.ceil(cd[i])+'s';
       if(card.dataset.wait!==sec)card.dataset.wait=sec;
     }
@@ -4766,17 +4793,18 @@ function titleControls(i){
 
 
 function goMain(){
+ if(rookie)id=rookie.previous;
  expeditionStage=expertStage=0;mirrorLink=oldModes=false;
 
  home();
 }
-function choose(i){if(!['run','title'].includes(mode)||(railTrial&&mode==='run'))return;const previous=id;id=i;document.body.style.setProperty('--pilot',colors[id]);if(mode==='run'&&id!==previous){relays++;if(previous===relay){if(modules.has(0)){drones=Math.max(drones,2.5);mark=Math.max(mark,1.15);}if(previous===0&&id===2){mark=Math.max(mark,3.8);signal('接力・Dot 鎖定掃描')}
+function choose(i){if(!['run','title'].includes(mode)||((railTrial||rookie)&&mode==='run'))return;const previous=id;id=i;document.body.style.setProperty('--pilot',colors[id]);if(mode==='run'&&id!==previous){relays++;if(previous===relay){if(modules.has(0)){drones=Math.max(drones,2.5);mark=Math.max(mark,1.15);}if(previous===0&&id===2){mark=Math.max(mark,3.8);signal('接力・Dot 鎖定掃描')}
 if(previous===2&&id===3){if(!mirror){openCore=Math.max(openCore,3.4);signal('接力・破綻超載')}else if(mirror.scan>0&&mirror.open<=0){openMirror('relay');}}
 if(previous===3&&id===1){recharge(expedition?9:19,true);signal('接力・緊急校對')}
 if(previous===1&&id===0){drones=Math.max(drones,2.6);signal('接力・偵察自律')}}relay=-1;}$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" aria-pressed="'+(i===j)+'" data-cmd="choose('+j+')">'+art(j)+'<span>'+n+'</span><small id="c'+j+'">'+kit[j].split(' · ')[1]+'</small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' ｜ '+tactics[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600) }else{return hangar(i);}}
 function hero(i){$('overlay').innerHTML+='<img class="hero" src="'+source(i)+'" alt="'+titles[i]+'">'}
 function say(s){line=s;until=T+2.5}
-function restart(){if(railTrial)return startRail();if(training)return startDrill(training.stage,training.round);if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
+function restart(){if(rookie)return startRookie();if(railTrial)return startRail();if(training)return startDrill(training.stage,training.round);if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
 function openBuffs(){
  const list=$('buffList');list.replaceChildren();
  for(const i of modules){const li=document.createElement('li');li.append(guideNode('span',guideSymbols[i]||'◆','sigil'),document.createTextNode(moduleNames[i]+'：'+moduleInfo[i]));list.append(li);}
@@ -4942,6 +4970,116 @@ function drillEnd(win){
 // Pilot technique: reuse Claude's actual charged volley and the normal flight controls.
 // Runs without enemy spawns, score writes, or expedition saving.
 const railKey='pilot-claude-rail-v34';
+// Rookie flight: use real movement, dash, Claude's clear and shield. No score or save writes.
+let rookie=null;
+function startRookie(){
+ const previous=rookie?.previous??id;
+ if($('routeSelect').open)$('routeSelect').close();
+ start(false,false,false,true);
+ practice=true;z=1;reset();choose(1);
+ worldW=maps[z].w;worldH=maps[z].h;
+ x=worldW*.40;y=worldH*.42;
+ camX=centerCamera(x,fieldW,worldW);camY=centerCamera(y,fieldH,worldH);
+ rookie={previous,step:'move',count:0,since:T,deadline:T+45,target:{x:x+172,y},px:x,py:y};
+ updateReadout();
+}
+function rookieWall(q){
+ q.step='dash';
+ q.ready=T+1.3;
+ // Even a missed crossing can be retried from the other side. Leave room for the actual dash.
+ const h=q.count===1,pos=h?y:x,span=h?worldH:worldW;
+ q.wall=pos+(pos<span*.5?148:-148);
+ q.h=h;q.miss=false;
+}
+function rookieRing(){
+ const r=rookie.step==='clear'?Math.max(85,162-(T-rookie.ringAt)*28):85;
+ for(const b of bad){
+  const a=b.rookieAngle+(reduceMotion()?0:.34*(T-rookie.ringAt));
+  b.x=x+r*cos(a);b.y=y+r*sin(a);
+ }
+}
+function tickRookie(d){
+ const q=rookie,wasDashing=dashLife>0;
+ const enemyTime=tickTimers(d),movement=fly(d);
+ moveCamera(d);automaticFire(movement,d);tickAllies(d);
+ if(q.step==='clear')rookieRing();
+ // No hostile collision loop. The ring is real ammunition for special(), but never hurts trainees.
+ endTick(d,enemyTime);
+ if(q.step==='done'){if(T>=q.until)finishRookie(true);return}
+ if(T>=q.deadline){finishRookie(false);return}
+ if(q.step==='move'){
+  if(swept(q.px,q.py,x,y,q.target,46)){
+   burst(q.target.x,q.target.y,'#ffdf96',16);beep(694);
+   if(++q.count===1)q.target={x:q.target.x,y:q.target.y+174};
+   else{q.count=0;rookieWall(q)}
+  }
+ }else if(q.step==='dash'){
+  const from=q.h?q.py:q.px,to=q.h?y:x;
+  if((from<q.wall)!==(to<q.wall)){
+   if(wasDashing&&T>=q.ready){
+    burst(x,y,'#74fff2',22);cue('clear');
+    if(++q.count===1)rookieWall(q);
+    else{
+     q.step='clear';q.ringAt=T;
+     bad=Array.from({length:10},(_,i)=>({rookieAngle:i*tau/10,form:'dot',u:0,v:0}));
+     rookieRing();
+    }
+   }else q.miss=true;
+  }
+ }else if(q.step==='clear'&&cd[1]>0&&!bad.length&&shield>0){
+  q.step='done';q.until=T+1.7;q.elapsed=T-q.since;
+ }
+ q.px=x;q.py=y;
+}
+function finishRookie(won){
+ const q=rookie;
+ cue(won?'clear':'hit');
+ const help={move:'靠近金環中央，先向右、再向下。',dash:'等金線亮青，再朝箭頭方向按衝刺。走過頭可以反向穿回。',clear:'紅彈包圍時，按技能或空白鍵清彈轉盾。'};
+ transition('end');
+ panel('新手試飛 · Claude',won?'試飛合格':'時間到', (won?'穿過兩道光牆，清掉 10 枚彈，獲得 '+shield+' 點護盾。<br>實戰中，低血量時校對也能修復機體。':help[q.step])+
+  '<span class="tactic">'+(won?q.elapsed.toFixed(1)+' 秒 · ':'')+'不影響遠征存點與排行榜。</span>',btn('再試一次','startRookie()')+btn('返回主選單','goMain()'));
+}
+function rookieStatus(){
+ const q=rookie;
+ if(q.step==='move')return {kind:'notice',tag:'① 移動 '+q.count+'/2',line:(dock.hand==='left'?'右':'左')+'側拖曳或方向鍵，飛進金環'};
+ if(q.step==='dash'){
+  const offset=q.wall-(q.h?y:x);
+  const direction=q.h?(offset>0?'↓':'↑'):(offset>0?'→':'←');
+  const wait=Math.max(q.ready-T,afterDash);
+  return {kind:wait>0?'warn':'notice',tag:'② 穿牆 '+q.count+'/2',line:wait>0?'等亮青 '+wait.toFixed(1)+' 秒 · 安全演練':Math.abs(offset)>195?'先靠近青牆 '+direction+' 再衝刺':(q.miss?'反向補穿 ':'朝青牆 ')+direction+' 衝刺 / Shift'};
+ }
+ if(q.step==='clear')return {kind:'warn',tag:'③ 校對',line:'按技能或空白鍵，清彈轉盾'};
+ return {kind:'skill',tag:'✓ 完成',line:'清彈 10 枚 · 護盾 +'+shield};
+}
+function drawRookie(){
+ const q=rookie;
+ const mark=(dx,dy,c)=>{
+  const a=Math.atan2(dy,dx),length=hypot(dx,dy);
+  for(let i=65;i<Math.min(188,length-14);i+=40)seaArrow(x+i*cos(a),y+i*sin(a),a,c);
+ };
+ if(q.step==='move'){
+  const p=q.target,c='#ffdf96';
+  mark(p.x-x,p.y-y,c);
+  dot(p.x,p.y,48,'#281d41bb');
+  g.save();g.strokeStyle=c;g.lineWidth=6;
+  g.beginPath();g.arc(p.x,p.y,46,0,tau);g.stroke();
+  g.setLineDash([17,10]);g.lineWidth=3;
+  g.beginPath();g.arc(p.x,p.y,59,0,tau);g.stroke();
+  g.textAlign='center';label(String(q.count+1),p.x,p.y+13,c,38);g.restore();
+ }else if(q.step==='dash'){
+  const active=T>=q.ready&&afterDash<=0,c=active?'#79ffee':'#ffd088';
+  const w=q.wall;
+  const line=(width,color,dash)=>q.h?chordLine(camX,w,camX+fieldW,w,color,width,dash):chordLine(w,camY,w,camY+fieldH,color,width,dash);
+  line(38,c+'33');line(13,'#081427cd');line(7,c,!active);
+  const offset=w-(q.h?y:x);
+  mark(q.h?0:offset,q.h?offset:0,c);
+  seaArrow(q.h?x:w+Math.sign(offset)*42,q.h?w+Math.sign(offset)*42:y,q.h?(offset>0?tau/4:-tau/4):(offset>0?0:tau/2),c);
+ }else if(q.step==='done'){
+  dot(x,y,90,'#91fff135');
+  g.save();g.strokeStyle='#a4ffff';g.lineWidth=5;g.beginPath();g.arc(x,y,90,0,tau);g.stroke();g.restore();
+ }
+}
+
 let railTrial=null;
 function railRecord(){
  const r=storageObject(railKey)||{};
@@ -5063,10 +5201,57 @@ function openRouteSelect(){
  const route=(title,body,label,cmd)=>'<article class="routeCard"><h4>'+title+'</h4><p>'+body+'</p>'+btn(label,cmd)+'</article>';
  $('routeStack').innerHTML=
   route('風暴遠征 · 五關','大戰場、新彈幕和首領機制。分開儲存，一命與接關只記本機。',cp?'重開風暴遠征':'開始風暴遠征','routeStorm()')+
+  route('新手試飛 · 45 秒','跟著 Claude 飛進金環、衝刺穿牆、清彈轉盾。無傷練習，不改存點。','開始試飛','startRookie()')+
   route('原版遠征 · v30','沿用原規則及舊存檔；通關可自願登公開榜。',classic?'繼續原版 · 第 '+(classic.z+1)+' 關':'進入原版遠征','routeClassic()')+
   route('先練再出發','選五關首領、單一階段或 Claude 駕駛技巧；不改任何遠征進度。','首領／角色演練','routeDrills()');
  if(!d.open)d.showModal();
 }
+const atlasChapters=[
+ {name:'港閘掃線',risk:'閘門掃進來前先找青色缺口；不要沿著紅閘一起跑。',bonus:'衝過金菱中心：清近彈，兩種冷卻各退 2 秒。',phase:['音浪收傘','金鐘反制','雙帶夾擊'],boss:'走音環缺口，或迎浪衝回。亮金鐘時衝穿鐘擺，不追就退離紅帶。'},
+ {name:'折鏡雙潮',risk:'第一道彈牆過了以後，第二道會從反側出來。',bonus:'先看第二道缺口，不必貼著第一道牆走。',phase:['投影護體','移位折鏡','反向鎖線'],boss:'沿兩個投影連線用 Claude 貫穿；或 Gemini 開掃描立刻切 Grok。紅線鎖定前踏青圈停 0.32 秒，可煞停。'},
+ {name:'日冕環',risk:'橙環內會灼傷，先決定是退到環外，還是往圈心鑽。',bonus:'脈衝時留在青色日眼：清近彈，兩種冷卻各退 2 秒。',phase:['旋臂拋射','日眼洩壓','雙層環線'],boss:'青圈停 0.32 秒可洩壓。只求生存就優先躲熱環，末段留意第二層。'},
+ {name:'橫直交網',risk:'先來橫向彈牆，再從另一軸入場。別走回第一條路。',bonus:'不要追敵機過頭，預留一次衝刺給後續的直網。',phase:['合體','分翼轉軸','鎖定十字'],boss:'二階衝穿金線任一處可斷鏈；三階先等鎖定，再穿中央星心。不硬拆就退離紅帶。'},
+ {name:'十字電網',risk:'交會處會封住起點。斜向移動可同時離開橫、直紅帶。',bonus:'倒數前飛過兩個金菱接點：清近彈，兩種冷卻各退 3 秒。',phase:['裂星輪轉','航跡回溯','鏡射雙星'],boss:'先離開首星。三階會複製成雙向航跡，鎖定後繞開紅線，或衝回第一顆星反制。'}
+];
+const pilotPairing=[
+ ['追散敵','兩翼會分頭鎖敵，最後一個敵人會吃到合流。','先部署 Dot，再切 Gemini 延長標記窗口；適合開路清群。'],
+ ['守窄口','放開移動約半秒，會把下一發變成能貫穿、清沿路敵彈的長軌。','清彈時低耐久會修復，否則架盾。適合短停輸出，不適合長時間貼線。'],
+ ['快移與接力','持續移動會留分身，分身從舊位置補射。','鏡海開掃描立即切 Grok 拆盾；掃描不是傷害技，別拿它當炸彈。'],
+ ['近距離爆發','連打六發後會換匣，衝刺可立刻裝滿。','超載時承傷 +2，先確認可退的位置；放技能後可立刻切 Claude 接力補盾。']
+];
+let atlasIndex=0;
+function atlasView(i=atlasIndex){
+ if(!Number.isInteger(i)||!atlasChapters[i])return;
+ atlasIndex=i;const d=$('combatAtlas'),row=atlasChapters[i],root=$('atlasBody');
+ const selected=atlasChapters.map((_,k)=>'<button type="button" data-cmd="atlasView('+k+')" aria-pressed="'+(i===k)+'" aria-label="'+zone[k]+'">0'+(k+1)+'<small>'+zone[k].slice(0,2)+'</small></button>').join('');
+ const phases=row.phase.map((name,k)=>'<li><b>'+['Ⅰ','Ⅱ','Ⅲ'][k]+'</b>'+name+'</li>').join('');
+ const dim=stormMaps[i];
+ root.innerHTML='<nav class="atlasTabs" aria-label="關卡">'+selected+'</nav><section class="routeCard"><p>風暴遠征 · 0'+(i+1)+'</p><h4>'+zone[i]+' · '+row.name+'</h4><p>可飛範圍 '+dim[0]+' × '+dim[1]+' 戰場單位</p><p>'+row.risk+'</p><p class="atlasBonus">'+row.bonus+'</p></section>'+
+ '<section class="routeCard"><h4>'+bossNames[i]+'</h4><ol class="atlasPhases">'+phases+'</ol><p>'+row.boss+'</p>'+(i>=3?'<p>風暴首領完美反制可返還一格衝刺；不反制也可過。</p>':'')+'</section>'+
+ (mode==='title'||mode==='end'?btn('前往本關基礎演練','atlasDrill('+i+')')+'<p class="boardSmall">演練不改存檔；後兩關風暴變形以正式遠征為準。</p>':'');
+ if(!d.open)d.showModal();
+}
+function openAtlas(){
+ if(mode==='run')pause();
+ if($('fieldGuide').open)$('fieldGuide').close();
+ atlasView(expedition?z:atlasIndex);
+}
+function atlasDrill(i){
+ if(!Number.isInteger(i)||!atlasChapters[i]||!['title','end'].includes(mode))return;
+ $('combatAtlas').close();chooseDrillBoss(i);
+}
+function nearbyStormSignal(){
+ const rangeX=Math.min(430,fieldW*.4),rangeY=Math.min(330,fieldH*.4);
+ const cx0=Math.max(74,camX+70),cy0=Math.max(88,camY+78);
+ const cx1=Math.min(worldW-74,camX+fieldW-70),cy1=Math.min(worldH-76,camY+fieldH-68);
+ const bearing=[-.37,2.78,-1.08,1.42,.54][z];
+ const points=Array.from({length:8},(_,i)=>{
+  const a=bearing+i*tau/8;
+  return {x:clamp(x+cos(a)*rangeX,cx0,cx1),y:clamp(y+sin(a)*rangeY,cy0,cy1),i};
+ });
+ return points.sort((a,b)=>(hypot(b.x-x,b.y-y)-b.i*27)-(hypot(a.x-x,a.y-y)-a.i*27))[0];
+}
+
 // ui/router
 // The sole boundary for menu-driven state changes. No string evaluation or executable attributes.
 function transition(next){
@@ -5079,12 +5264,13 @@ function transition(next){
  }
 }
 const actions=Object.freeze({
- railBrief,startRail,openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
+ startRookie,railBrief,startRail,openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
  pilotRetry,retryWith,start,startRehearsal,startMirrorPractice,startExpeditionPractice,startDeepPractice,
  dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,refreshRankBoard,submitRank,removeRank,
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
  openRouteSelect,closeRouteSelect:()=>$('routeSelect').close(),routeStorm:()=>{$('routeSelect').close();newExpedition()},routeClassic:()=>{$('routeSelect').close();oldExpedition()},routeDrills:()=>{$('routeSelect').close();openDrills()},
  openBlackbox,blackboxToRanks:()=>{$('flightBlackbox').close();openRankBoard()},closeBlackbox:()=>$('flightBlackbox').close(),
+ openAtlas,atlasView,atlasDrill,closeAtlas:()=>$('combatAtlas').close(),
  closeFieldGuide:()=>$('fieldGuide').close(),closeRankBoard,
  rerollModules:()=>{if(typeof rerollModules==='function')rerollModules()},
  choose,goMain,help,defaultDock,previewHits,previewRebound,previewStorm,openAudio,openControls,pause,openBuffs,
@@ -5113,6 +5299,7 @@ document.addEventListener('click',event=>{
 // main
 // The simulation is DOM-free except transitions to modal menus. Time scaling applies only to hostile entities.
 function update(d){
+ if(rookie)return tickRookie(d);
  const enemyTime=tickTimers(d);
  const movement=fly(d);
  if(railTrial){
