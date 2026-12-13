@@ -12,7 +12,7 @@ header h1{font-size:14px;letter-spacing:.05em;margin:0;font-weight:650;text-shad
 header h1 small{color:var(--pilot);border-left:1px solid var(--line);padding-left:8px}
 header>div{display:flex;gap:5px;margin-left:auto}
 header button{font-size:13px;background:#141b31dd;padding:5px 10px;pointer-events:auto}
-section,#screen,#overlay{position:absolute;inset:0;width:100%;height:100%;margin:0}
+body>section[aria-label="戰場"],#screen,#overlay{position:absolute;inset:0;width:100%;height:100%;margin:0}
 #screen{display:block;touch-action:none}
 #overlay:empty{display:none}
 #overlay{isolation:isolate;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:safe center;padding:calc(var(--top) + 54px) max(var(--right),7vw) calc(var(--bottom) + 14px) max(var(--left),7vw);background:radial-gradient(ellipse at 90% 30%,#393754a8,transparent 65%),linear-gradient(110deg,#080d1ffd,#11152eec);z-index:3}
@@ -185,6 +185,8 @@ body[data-state=run] #buffReadout:not([hidden]){display:inline-flex;align-items:
 .dossierCard p{margin:.35rem 0;color:#f4f4ff;white-space:pre-line}
 .dossierCard small,.boardSmall{color:#c2cce8;font-size:.84rem}
 .fieldSheet .sheetFooter,.boardControls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#fieldScores .sheetHeader{position:sticky;top:0;z-index:5;margin-top:0;padding:4px 0 10px;background:#17213a;box-shadow:0 4px 8px #07091f45}
+#fieldScores .sheetHeader button{flex:none;min-width:60px}
 #rankResults{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
 #rankResults h4{margin:0;color:#eaddb8}
 .boardRows{padding-left:1.55rem;margin:.2rem 0}
@@ -290,7 +292,7 @@ body[data-state=end] #overlay .debriefDetails{width:min(100%,600px);margin-top:1
  .hangar .quickSheet button{min-height:42px}
  body[data-state=run] #combatLine{font-size:11px}
 }
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v36 · 回聲暴風</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v36.1 · 回聲暴風</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -317,7 +319,7 @@ body[data-state=end] #overlay .debriefDetails{width:min(100%,600px);margin-top:1
  <div id="dossierContent"></div><div class="sheetFooter"><button data-cmd="guideTouch()">觸控設定</button><button data-cmd="guideAudio()">音量設定</button><button data-cmd="guideClassic()">經典模式</button></div>
 </dialog>
 <dialog id="fieldScores" aria-labelledby="fieldScoresTitle" class="fieldSheet">
- <div class="sheetHeader"><div><small>遠征訊號紀錄</small><h3 id="fieldScoresTitle">排行榜與紀錄</h3></div><button data-cmd="closeRankBoard()">關閉</button></div>
+ <div class="sheetHeader"><div><small>遠征訊號紀錄</small><h3 id="fieldScoresTitle">排行榜與紀錄</h3></div><button type="button" data-cmd="closeRankBoard()">關閉</button></div>
  <p id="rankPersonal"></p><button type="button" data-cmd="openBlackbox()">風暴航行統計</button>
  <div class="boardControls"><label>版本 <select id="rankVersion"><option value="all">所有版本</option><option value="30">v30</option><option value="25">v25</option><option value="23">v23</option></select></label>
  <label>方式 <select id="rankMode"><option value="all">所有方式</option><option value="clean">一命通關</option><option value="continue">接關通關</option></select></label><button data-cmd="refreshRankBoard()">重新整理</button></div>
@@ -4561,6 +4563,10 @@ function markRunForBoard(win){
 }
 function pendingRank(){return latestRun||storageObject(pendingKey)}
 function publishedRank(){return storageObject(postedKey)}
+function closeRankBoard(){
+ boardEpoch++;
+ const dialog=$('fieldScores');if(dialog.open)dialog.close();
+}
 function openRankBoard(){
  const dialog=$('fieldScores');const candidate=pendingRank(),last=publishedRank();
  $('submitRecord').hidden=!rankBoardEnabled||!candidate||candidate.run===last?.run;
@@ -5079,7 +5085,7 @@ const actions=Object.freeze({
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
  openRouteSelect,closeRouteSelect:()=>$('routeSelect').close(),routeStorm:()=>{$('routeSelect').close();newExpedition()},routeClassic:()=>{$('routeSelect').close();oldExpedition()},routeDrills:()=>{$('routeSelect').close();openDrills()},
  openBlackbox,blackboxToRanks:()=>{$('flightBlackbox').close();openRankBoard()},closeBlackbox:()=>$('flightBlackbox').close(),
- closeFieldGuide:()=>$('fieldGuide').close(),closeRankBoard:()=>$('fieldScores').close(),
+ closeFieldGuide:()=>$('fieldGuide').close(),closeRankBoard,
  rerollModules:()=>{if(typeof rerollModules==='function')rerollModules()},
  choose,goMain,help,defaultDock,previewHits,previewRebound,previewStorm,openAudio,openControls,pause,openBuffs,
  dockWeapons,switchWeapon,returnToModules,restoreExpedition,newExpedition,startStorm,oldExpedition,home,restart,resume,gallery,upgrade,fieldSupply,planRoute,pickGear,
