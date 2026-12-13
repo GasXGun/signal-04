@@ -1,4 +1,4 @@
-const cacheName='signal04-public-v41';
+const cacheName='signal04-public-v42';
 const files=['./','./index.html','./legacy.html','./classic.html','./astra.html','./pilot0.webp','./pilot1.webp','./pilot2.webp','./pilot3.webp','./game.webmanifest','./game-192.png','./game-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
