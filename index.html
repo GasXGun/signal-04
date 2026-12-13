@@ -460,7 +460,8 @@ body[data-state=run] .vitals{flex-wrap:wrap;gap:0 4px}
 .atlasPhases li{margin:0;padding:4px 5px;border-bottom:2px solid #b89770;background:#182846;font-size:13px}
 .atlasPhases b{display:block;color:#ffe2ac}
 .dossierCard .pilotPair{margin-top:6px;border-left:2px solid #a2aac8;padding-left:6px;color:#afe5de}
-</style><body><header><h1>零時電台 II  <small id="buildVersion">v39 · 極夜燈塔</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
+body[data-echo=yes] #crew,body[data-echo=yes] #gearBtn,body[data-echo=yes] #gearHud{display:none!important}
+</style><body><header><h1>零時電台 II  <small id="buildVersion">v40 · 殘影回聲</small></h1><div><button id="mainMenuBtn" class="menuSetup" type="button" data-cmd="goMain()" hidden>主選單</button> <button id=audioBtn class="menuSetup" aria-label="音效與配樂" aria-pressed="false">音效 關</button> <button id="fullscreenBtn" class="menuSetup" type="button" aria-pressed="false">滿版</button> <button class="menuSetup" data-cmd="help()">說明</button> <button id="pauseBtn" data-cmd="pause()">暫停</button></div></header>
 <dialog id="controlsDialog" aria-label="觸控設定"><h3>觸控設定</h3><p>調整按鈕群，不改戰場大小。設定只存在這台裝置。</p>
 <label>動作鍵在<select id="handChoice"><option value="right">右手側</option><option value="left">左手側</option></select></label>
 <label>按鈕大小<select id="sizeChoice"><option value="48">精簡 48</option><option value="52">小 52</option><option value="60">中 60</option><option value="62">新版預設 62</option><option value="72">特大 72</option></select></label>
@@ -2699,7 +2700,7 @@ function equipGear(i,keep=false){
  resume();signal((keep?'備用武裝已升級｜':'武裝就緒｜')+arsenal[i][0]+' Lv.'+ranks[i],1.9);cue('clear');return true;
 }
 function useGear(){
- if(rookie)return false;
+ if(echoStory)return; if(rookie)return false;
  if(mode!=='run'||gearCD>0)return false;
  const lv=ranks[gear], c=arsenal[gear][2];if(gear===1&&lv&&tide?.phase==='travel')breakTide('磁軌破浪');
  gearCD=([10,8.7,9.2,11][gear]-lv*.52)*(expert?1.12:1)*(modules.has(8)?.75:1);
@@ -2767,7 +2768,7 @@ function special(){
     }
     inv=Math.max(inv,raid?.33:.65);signal('校對完成 ｜ '+(hp>was?'修復 +'+(hp-was):shield>before?'護盾 +'+(shield-before):'清彈 '+count+' 枚'));
   }
-  if(id===2){slow=raid?2.55:3.15;mark=5.1;scanHits=0;if(mirror&&mirror.open<=0){mirror.scan=4.6;signal('掃描窗｜集中打投影，或切 Grok 接力')}else{openCore=Math.max(openCore,3);signal('掃描｜核心已標記')}}
+  if(id===2){slow=raid?2.55:3.15;mark=5.1;scanHits=0;if(echoStory){echoCapture();return;}if(mirror&&mirror.open<=0){mirror.scan=4.6;signal('掃描窗｜集中打投影，或切 Grok 接力')}else{openCore=Math.max(openCore,3);signal('掃描｜核心已標記')}}
   if(id===3){boost=raid?3.25:3.6;signal('超載 ｜ 射速、移速提升 / 承傷增加')}
 }
 function hurt(n,source='bullet'){
@@ -2806,7 +2807,7 @@ function aimAssist(){
 ;
 
 // engine/stages
-function reset(){spReset();radioMode='';sectorStarted=T;sectorLogged=false;stormCue=null;stormSchedule=0;railTrial=null;polar=null;rookie=null;document.body.dataset.lesson='';resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
+function reset(){spReset();radioMode='';sectorStarted=T;sectorLogged=false;stormCue=null;stormSchedule=0;railTrial=null;polar=null;rookie=null;echoStory=null;document.body.dataset.echo='';document.body.dataset.lesson='';resetDrive();resetDuet();barrierLock=0;resetPhrase();resetRig();tide=waterline=null;resetBeats();
   contract=null;pattern=null;phaseGate=null;beacons=[];phaseShellSpent=false;beaconBreak=0;bossRotor=null;aftershockAt=0;counterLife=0;bladeCycle=0;gearPulse=null;jammers=[];jammed=false;escort=null;
   dashLife=moveX=moveY=moveLastX=moveLastY=nextAfter=impactClock=0;dashCount=0;afterImages=[];impacts=[];impactDebris=[];impactSfxAt=-1;
  worldW=VIEW_W;worldH=VIEW_H;aim=0;wave=-1;salvage=null;stageHits=0;salvagedHere=false;salvageIssued=false;hitFlash=lockHold=afterDash=0;lock=null;squad=[];detected=new Set();nextBeat=T;beatN=0;lastShotSound=-99;
@@ -5025,7 +5026,7 @@ g.setTransform(cv.width/fieldW,0,0,cv.height/fieldH,0,0);
 g.save();g.scale(fieldW/VIEW_W,fieldH/VIEW_H);
 let c=colors[id],title=mode=='title',sky=g.createLinearGradient(0,0,0,540);sky.addColorStop(0,'#080e2a');sky.addColorStop(.7,['#593780','#0b597c','#9b365f','#226459','#47356f'][z]);sky.addColorStop(1,'#ff987f');rect(0,0,1000,540,sky)
 g.save();if(!reduceMotion())g.translate(shake*sin(T*81)*.5,shake*cos(T*67)*.5)
-if(!title&&polar)polarSky();else if(!title)stageBackdrop();else{
+if(!title&&echoStory)echoSky();else if(!title&&polar)polarSky();else if(!title)stageBackdrop();else{
 for(let j=1;j<136;j++)rect(1020-(j*137+T*(j%4+1)*16)%1030,j*j%436,j%4+1,1,'#c8eaff99')
 let sun=g.createLinearGradient(0,75,0,355);sun.addColorStop(0,'#fff6c2');sun.addColorStop(1,'#ff638a');if(z===0){if(portraitBattle){g.save();g.translate(735,217);g.scale(1,Math.min(1,540/1000*surfaceW/surfaceH));const roundSun=g.createLinearGradient(0,-139,0,139);roundSun.addColorStop(0,'#fff6c2');roundSun.addColorStop(1,'#ff638a');dot(0,0,139,roundSun);g.restore()}else dot(735,217,139,sun);
 for(let i=0;i<10;i++){const v=portraitBattle?Math.min(1,540/1000*surfaceW/surfaceH):1;rect(590,217+(i*15-4)*v,290,(1+i*.9)*v,sky)}
@@ -5038,7 +5039,7 @@ if(z===0){
 }
 g.restore();g.restore();rect(0,0,fieldW,fieldH,'#050e2142');g.save();if(!reduceMotion())g.translate(shake*sin(T*81)*.5,shake*cos(T*67)*.5);g.translate(-camX,-camY);
 if(stormActive()&&boss){drawRegalia(boss);if(duet.partner)drawRegalia(duet.partner)}
-drawFront();drawPhrases();if(!stormActive())drawDuet();drawStorm();if(railTrial)drawRail();if(rookie)drawRookie();if(polar)polarIslands();if(spectrum)spDrawEffects();
+drawFront();drawPhrases();if(!stormActive())drawDuet();drawStorm();if(railTrial)drawRail();if(rookie)drawRookie();if(polar)polarIslands();if(echoStory)echoArena();if(spectrum)spDrawEffects();
 if(beam){for(const y0 of beam.lanes){
   const live=beam.l<beam.live;
   rect(camX,y0-beam.half,fieldW,beam.half*2,live?'#ff3c83b8':'#f7496940');
@@ -5122,7 +5123,7 @@ if(portraitBattle){
 }
 const nextMarker=beacons.filter(b=>!b.taken).sort((a,b)=>hypot(a.x-x,a.y-y)-hypot(b.x-x,b.y-y))[0];if(nextMarker)drawBearing(nextMarker,'信標','#cbffb7',24);
 if(contract?.state==='live')drawBearing(contract,contract.type===0?'救援':'信使',contract.type===0?'#94ffe9':'#ffe8a9',32);
-if(!polar){rect(mapX,mapY,mapW,mapH,'#0a102ad9');
+if(!polar&&!echoStory){rect(mapX,mapY,mapW,mapH,'#0a102ad9');
 g.strokeStyle='#8da6d9a8';g.lineWidth=1;g.strokeRect(mapX,mapY,mapW,mapH);
 g.strokeStyle='#eab5ff88';g.strokeRect(mapX+Math.max(0,camX)/worldW*mapW,mapY+Math.max(0,camY)/worldH*mapH,Math.min(1,fieldW/worldW)*mapW,Math.min(1,fieldH/worldH)*mapH);
 for(const a of en)dot(mapX+clamp(a.x/worldW,0,1)*mapW,mapY+clamp(a.y/worldH,0,1)*mapH,a===boss?3:1.5,'#ff829f');
@@ -5379,6 +5380,7 @@ function actionReadout(el,title,time,extra=null){
 }
 function put(el,s){if(el.textContent!==s)el.textContent=s}
 function combatStatus(){
+ if(echoStory)return echoStatus();
  if(polar)return polarStatus();
  if(rookie)return rookieStatus();
  if(railTrial)return railStatus();
@@ -5414,7 +5416,7 @@ function updateReadout(){
   drawBuffDock();
  if(mode==='run'){
   if(rookie)document.body.dataset.lesson=rookie.step;
-  put($('zoneHud'),polar?'06 極夜燈塔':rookie?'試飛 · '+Math.max(0,Math.ceil(rookie.deadline-T))+'s':railTrial?'演練 · 日冕雙鎖':practice?(training?(training.drift?'逐浪 · ':'演練 · ')+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
+  put($('zoneHud'),echoStory?'支線 · '+echoStages[echoStory.part].name:polar?'06 極夜燈塔':rookie?'試飛 · '+Math.max(0,Math.ceil(rookie.deadline-T))+'s':railTrial?'演練 · 日冕雙鎖':practice?(training?(training.drift?'逐浪 · ':'演練 · ')+zone[z]+' · '+drillModes[training.round]:rehearsal?'破拍演練 · 單首領':'單關演練 · '+zone[z]):phase+' '+zone[z]);const health=Math.max(0,Math.ceil(hp)),val=String(health);
   put($('hpHud'),val+' / 100 HP');
   const meter=$('hpMeter');
   if(meter.getAttribute('aria-valuenow')!==val){meter.setAttribute('aria-valuenow',val);meter.dataset.level=health<=30?'low':health<=60?'mid':'high';$('hpFill').style.width=val+'%'}
@@ -5428,15 +5430,15 @@ function updateReadout(){
     if($('bossMeter').getAttribute('aria-valuenow')!==pct){$('bossMeter').setAttribute('aria-valuenow',pct);$('bossFill').style.width=pct+'%'}
     put($('bossValue'),pct+'%');$('bossMeter').dataset.weak=(!phaseGate&&(mirror?mirror.open>0:(mark>0||openCore>0)))?'yes':'no';
   }else{put($('bossHud'),'');put($('bossValue'),'');}
-  put($('scoreHud'),practice?'':('分數 '+score));put($('grazeHud'),expert?(practice?'':' · ')+(flux>=100?'反相就緒':'反相 '+Math.floor(flux)+'%'):'');$('dashBtn').dataset.counter=expert&&flux>=100?'yes':'no';put($('chipCompact'),polar?'反照 '+polar.counters:' · 晶 '+(!expedition&&ranks.every(v=>v>=3)?'滿':xp+'/'+xpNeed()));
+  put($('scoreHud'),practice?'':('分數 '+score));put($('grazeHud'),expert?(practice?'':' · ')+(flux>=100?'反相就緒':'反相 '+Math.floor(flux)+'%'):'');$('dashBtn').dataset.counter=expert&&flux>=100?'yes':'no';put($('chipCompact'),echoStory?'接點 '+echoStory.n+'/'+echoStages[echoStory.part].count:polar?'反照 '+polar.counters:' · 晶 '+(!expedition&&ranks.every(v=>v>=3)?'滿':xp+'/'+xpNeed()));
   updateBeatCard();const status=combatStatus(),feed=$('combatFeed');
   feed.hidden=!status;document.body.dataset.feed=status?'yes':'no';
   if(status){feed.dataset.kind=status.kind;put($('combatLabel'),status.tag);put($('combatLine'),status.line);}
   put($('flightNoteTitle'),salvage?'支線訊號 '+Math.ceil(salvage.ttl)+' 秒':boss?'首領交戰':phase+' '+zone[z]);
-  put($('flightNote'),polar?polarStatus().line:signalTime>0?signalAct:salvage?'青色航標可回收，略過也能過關。':boss?'看到紅帶就離開，或抓準時機衝刺。':'用搖桿移動，輕推慢走；武器會自動瞄準。');
-  const d=typeof dashStatus==='function'?dashStatus():null;actionReadout($('dashBtn'),'衝刺',afterDash,d?d.charges+'/'+d.max+(d.remaining>0?' · '+d.remaining.toFixed(1)+'s':''):null);actionReadout($('skill'),'技能',Math.max(rig.lockout,cd[id]));actionReadout($('gearBtn'),'副武裝',gearCD);
+  put($('flightNote'),echoStory?echoStatus().line:polar?polarStatus().line:signalTime>0?signalAct:salvage?'青色航標可回收，略過也能過關。':boss?'看到紅帶就離開，或抓準時機衝刺。':'用搖桿移動，輕推慢走；武器會自動瞄準。');
+  const d=typeof dashStatus==='function'?dashStatus():null;actionReadout($('dashBtn'),'衝刺',afterDash,d?d.charges+'/'+d.max+(d.remaining>0?' · '+d.remaining.toFixed(1)+'s':''):null);actionReadout($('skill'),echoStory?'留影':'技能',Math.max(rig.lockout,cd[id]));actionReadout($('gearBtn'),'副武裝',gearCD);
   const maxed=!expedition&&ranks.every(v=>v>=3), stat=arsenal[gear][0]+' Lv.'+ranks[gear]+' · 晶片 '+(maxed?'滿級':xp+'/'+xpNeed());
-  put($('gearHud'),polar?'護環 Lv.1 · 反照 '+polar.counters:stat);const wide=(maxed?100:Math.min(100,xp/xpNeed()*100)).toFixed(0)+'%';if($('gearFill').style.width!==wide)$('gearFill').style.width=wide;
+  put($('gearHud'),echoStory?'Gemini · 殘影回聲':polar?'護環 Lv.1 · 反照 '+polar.counters:stat);const wide=(maxed?100:Math.min(100,xp/xpNeed()*100)).toFixed(0)+'%';if($('gearFill').style.width!==wide)$('gearFill').style.width=wide;
  }else{
   if($('hpHud').textContent){
    $('combatFeed').hidden=true;document.body.dataset.feed='no';
@@ -5477,18 +5479,19 @@ function titleControls(i){
 
 
 function goMain(){
+ if(echoStory)id=echoStory.previous;
  if(rookie)id=rookie.previous;
  expeditionStage=expertStage=0;mirrorLink=oldModes=false;
 
  home();
 }
-function choose(i){if(!['run','title'].includes(mode)||((railTrial||rookie)&&mode==='run'))return;const previous=id;id=i;document.body.style.setProperty('--pilot',colors[id]);if(mode==='run'&&id!==previous){relays++;if(spectrum)spRelay(previous);if(previous===relay){if(modules.has(0)){drones=Math.max(drones,2.5);mark=Math.max(mark,1.15);}if(previous===0&&id===2){mark=Math.max(mark,3.8);signal('接力・Dot 鎖定掃描')}
+function choose(i){if(!['run','title'].includes(mode)||((railTrial||rookie||echoStory)&&mode==='run'))return;const previous=id;id=i;document.body.style.setProperty('--pilot',colors[id]);if(mode==='run'&&id!==previous){relays++;if(spectrum)spRelay(previous);if(previous===relay){if(modules.has(0)){drones=Math.max(drones,2.5);mark=Math.max(mark,1.15);}if(previous===0&&id===2){mark=Math.max(mark,3.8);signal('接力・Dot 鎖定掃描')}
 if(previous===2&&id===3){if(!mirror){openCore=Math.max(openCore,3.4);signal('接力・破綻超載')}else if(mirror.scan>0&&mirror.open<=0){openMirror('relay');}}
 if(previous===3&&id===1){recharge(expedition?9:19,true);signal('接力・緊急校對')}
 if(previous===1&&id===0){drones=Math.max(drones,2.6);signal('接力・偵察自律')}}relay=-1;}$('crew').innerHTML=cast.map(([n,c],j)=>'<button style="--c:'+c+'" class="'+(i==j?'on':'')+'" aria-pressed="'+(i===j)+'" data-cmd="choose('+j+')">'+art(j)+'<span>'+n+'</span><small id="c'+j+'">'+kit[j].split(' · ')[1]+'</small></button>').join('');$('bio').innerText=titles[i]+' ｜ '+cast[i][4]+' ｜ '+tactics[i];if(mode=='run'){burst(x,y,colors[i],18);say(cast[i][5]);beep(600) }else{return hangar(i);}}
 function hero(i){$('overlay').innerHTML+='<img class="hero" src="'+source(i)+'" alt="'+titles[i]+'">'}
 function say(s){line=s;until=T+2.5}
-function restart(){if(polar)return startPolar();if(rookie)return startRookie();if(railTrial)return startRail();if(training)return startDrill(training.stage,training.round);if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
+function restart(){if(echoStory)return startEchoStory(echoStory.part);if(polar)return startPolar();if(rookie)return startRookie();if(railTrial)return startRail();if(training)return startDrill(training.stage,training.round);if(practice){if(rehearsal)return startRehearsal();if(expedition)startExpeditionPractice(z+1);else if(expert)startDeepPractice(z+1);else startMirrorPractice();}else if(expedition)restoreExpedition();else start(raid,expert);}
 function openBuffs(){
  const list=$('buffList');list.replaceChildren();
  for(const i of modules){const li=document.createElement('li');li.append(guideNode('span',spIcon(i),'sigil'),document.createTextNode(spCardName(i)+'：'+(spectrum?spDetail(i):moduleInfo[i])));list.append(li);}
@@ -5497,9 +5500,9 @@ function openBuffs(){
  $('buffDialog').showModal();
 }
 function resume(){transition('run');$('overlay').innerHTML='';clearInput();}
-function pause(){if(mode=='run'){transition('pause');panel(polar?'06 極夜燈塔 · 反照 '+polar.counters:zone[z]+'　／　'+score+' 分','暫停播送',polar?polarHelp:cast[id][0]+'　·　'+kit[id]+'<br>'+arsenal[gear][0]+' Lv.'+ranks[gear]+'　晶片 '+xp+'/'+xpNeed()+(expedition?'<br>核心'+(coreLevel()===3?'滿級，每 8 晶片加速武裝 2.5 秒':'自動升級')+' · 盾上限 '+reserveLimit()+'，破盾冷卻 4 秒':'')+(expert?'<br>'+pilotStyles[id].passive+'　'+tempo.charges[id]+'/'+pilotStyles[id].hits+'<br>'+pilotStyles[id].echo:''),btn('繼續','resume()')+btn('手冊與數值','showFieldGuide()')+btn('觸控設定','openControls()')+btn('音量設定','openAudio()')+(expedition?btn('本局增益','openBuffs()'):'')+btn(expedition&&!practice?'重打本關':'重新開始','restart()')+btn(expedition&&!practice?'返回主選單・保留紀錄':'返回主選單','goMain()'))}else if(mode=='pause')resume()}
+function pause(){if(mode=='run'){transition('pause');panel(echoStory?'殘影回聲 · '+echoStages[echoStory.part].name:polar?'06 極夜燈塔 · 反照 '+polar.counters:zone[z]+'　／　'+score+' 分','暫停播送',echoStory?echoHelp:polar?polarHelp:cast[id][0]+'　·　'+kit[id]+'<br>'+arsenal[gear][0]+' Lv.'+ranks[gear]+'　晶片 '+xp+'/'+xpNeed()+(expedition?'<br>核心'+(coreLevel()===3?'滿級，每 8 晶片加速武裝 2.5 秒':'自動升級')+' · 盾上限 '+reserveLimit()+'，破盾冷卻 4 秒':'')+(expert?'<br>'+pilotStyles[id].passive+'　'+tempo.charges[id]+'/'+pilotStyles[id].hits+'<br>'+pilotStyles[id].echo:''),btn('繼續','resume()')+btn('手冊與數值','showFieldGuide()')+btn('觸控設定','openControls()')+btn('音量設定','openAudio()')+(expedition?btn('本局增益','openBuffs()'):'')+btn(expedition&&!practice?'重打本關':'重新開始','restart()')+btn(expedition&&!practice?'返回主選單・保留紀錄':'返回主選單','goMain()'))}else if(mode=='pause')resume()}
 function help(){showFieldGuide()}
-function finish(win){if(polar)return polarEnd(win);if(spectrum)return spFinish(win);if(training){if(training.round){training.outcome=duet.wins>0?'counter':'hit';drillEnd(duet.wins>0)}else drillEnd(win);return}logStormSector(win);transition('end');markRunForBoard(win);
+function finish(win){if(echoStory)return echoEnd(win);if(polar)return polarEnd(win);if(spectrum)return spFinish(win);if(training){if(training.round){training.outcome=duet.wins>0?'counter':'hit';drillEnd(duet.wins>0)}else drillEnd(win);return}logStormSector(win);transition('end');markRunForBoard(win);
  if(practice){
    panel((expert?'深域演練':'鏡海演練')+' ・ 不計最佳分數',win?(expert?'試煉通過':'拆盾成功'):'演練中斷',expert?(win?'成功擊破首領。':'讀清陣型預警，封鎖解除再輸出。')+'<br>破拍 '+beatsWon+' · 提早解封 '+locksCut+' 次<br>無傷封鎖 '+cleanGates+'/'+gateTotal+' ｜ 反相 '+counterUse+' 次':(win?'鏡面已解除。':'再試一次：先讓投影器失效，再攻擊本體。')+'<br>拆投影 '+mirrorFlanks+' 次 ｜ 掃描接力 '+mirrorRelays+' 次',btn('再練這一關','restart()')+btn('返回主選單','goMain()'));hero(id);return;
  }
@@ -5905,6 +5908,178 @@ function polarTower(){
  g.restore();
 }
 
+// Pilot chapter 01. Reuses the normal flight inputs, collision and Gemini's scan.
+// Everything persistent is confined to this chapter's small, local record.
+let echoStory=null;
+const echoKey='signal04-gemini-story-v1';
+const echoHelp='先飛進青色「回聲點」，按技能放出殘影；趁它留在青圈，自己飛到金圈，停半秒接通。紅色掃線有青色缺口。';
+const echoStages=[
+ {name:'雙人閘',count:2,delay:4.5,warning:1.48},
+ {name:'移動月台',count:3,delay:4.15,warning:1.34}
+];
+const echoPositions=[[.27,.34,.73,.64],[.70,.35,.28,.64],[.29,.58,.70,.34],[.70,.62,.29,.36],[.32,.37,.69,.62]];
+function echoRecord(){
+ const a=storageObject(echoKey)||{};
+ return {rail:a.rail===true,done:a.done===true,best:Number.isFinite(a.best)&&a.best>0?a.best:0};
+}
+function echoRecordLabel(){
+ const a=echoRecord();return a.done?'本機已完成 · 月台最快 '+a.best.toFixed(1)+' 秒':a.rail?'已解鎖第二段，可從月台接續。':'兩段獨立支線 · 不登榜';
+}
+function openEchoStory(){
+ if($('routeSelect').open)$('routeSelect').close();
+ const a=echoRecord();echoStory=null;
+ transition('route');
+ panel('駕駛支線 01 · Gemini','殘影回聲','<span class="tactic">「最後一班車在等兩個人。就我一個？那得請剛才的我幫忙。」</span>'+echoHelp+'<br>'+echoRecordLabel(),
+   btn('從雙人閘開始','startEchoStory()')+(a.rail?btn('接續第二段・移動月台','startEchoStory(1)'):'')+btn('返回主選單','goMain()'));
+}
+function startEchoStory(part=0){
+ part=part===1&&echoRecord().rail?1:0;
+ const previous=echoStory?.previous??id;
+ if($('routeSelect').open)$('routeSelect').close();
+ start(false,false,false,true);practice=true;z=1;reset();choose(2);
+ worldW=fieldW;worldH=fieldH;camX=camY=0;
+ document.body.dataset.echo='yes';echoStory={previous,part,n:0,age:0,hold:0,ghost:null,tail:[],beat:0,sweep:null,ready:0,end:false};
+ x=worldW*.47;y=worldH*.52;echoPlace();
+ signal(part?'「它等的不是列車。是有人記得回來。」':'「別怕跟不上，叫上一秒的自己留下。」',2.2);
+ echoNotes(part?[349,523,698]:[294,440,587]);updateReadout();
+}
+function echoNotes(notes){notes.forEach((f,i)=>tone(f,.29,{at:.077*i,type:'triangle',vol:.075,end:f*1.01}));}
+// The later platform section adds an off-beat and a train-like low double knock.
+const echoChimes=[[0,null,7,12,null,10,7,null,3,null,7,null,12,14,null,10],[0,7,null,12,3,14,10,null,0,5,null,10,15,null,12,7]];
+function echoMusic(q){
+ if(muted||T<(q.musicAt||0))return;
+ const note=q.musicN||0,i=note%16,cut=q.sweep?.left<.95?.38:1,beat=q.part?.196:.252;
+ const transpose=[0,-2,3,5][Math.floor(note/16)%4],base=73.42*2**(transpose/12);
+ q.musicN=note+1;q.musicAt=T+beat;
+ const n=echoChimes[q.part][i];
+ if(n!==null)tone(base*4*2**(n/12),beat*.88,{vol:.051*cut,type:i%3===0?'sine':'triangle',music:true});
+ if(i%4===0){tone(base,beat*2.4,{vol:.046*cut,type:'triangle',music:true});tone(base*2.996,beat*2.2,{vol:.012*cut,type:'sine',music:true});}
+ if(q.part&&i%4===2){tone(95,.10,{end:43,at:.01,vol:.052*cut,music:true});grit(.052,1240,.036*cut,.095,true);}
+}
+function echoPlace(){
+ const q=echoStory,[a,b,c,d]=echoPositions[(q.part?2:0)+q.n],s=q.part?sin((q.age-q.ready)*1.45):0;
+ const portrait=worldH>worldW;
+ q.r=clamp(Math.min(worldW,worldH)*.085,40,68);
+ q.a={x:worldW*a,y:worldH*b};
+ q.b={x:worldW*(c+(portrait?s*.098:s*.047)),y:worldH*(d+(portrait?s*.034:s*.15))};
+}
+function echoInside(px,py,node,f=1){return hypot(px-node.x,py-node.y)<=echoStory.r*f;}
+function echoCapture(){
+ const q=echoStory;
+ cd[2]=echoInside(x,y,q.a)?2.25:4.2;
+ if(!echoInside(x,y,q.a))return;
+ q.ghost={x:x/worldW,y:y/worldH,t:0,life:7.8,tail:q.tail.slice()};
+ q.hold=0;burst(x,y,'#a6faff',16);echoNotes([622,831,1245]);
+}
+function echoHazard(q,e){
+ if(q.age<q.ready+1.3)return;
+ if(!q.sweep){
+   if((q.beat-=e)>0)return;
+   const axis=q.part?(q.sweeps||0)%2:(worldH>worldW?0:1),dim=axis?worldH:worldW;
+   q.sweeps=(q.sweeps||0)+1;
+   // Center on the pilot once, then lock. Cyan gap follows the current platform at warning time.
+   q.sweep={axis,c:clamp((axis?y:x),dim*.12,dim*.88)/dim,gap:axis?q.b.x/worldW:q.b.y/worldH,
+      left:echoStages[q.part].warning,fire:false};
+   echoNotes([261,196]);return;
+ }
+ const h=q.sweep;
+ if((h.left-=e)>0)return;
+ if(!h.fire){
+   h.fire=true;h.left=.31;
+   const p=h.axis?y:x,o=h.axis?x:y,dim=h.axis?worldH:worldW,other=h.axis?worldW:worldH;
+   if(Math.abs(p-h.c*dim)<q.r*.91&&Math.abs(o-h.gap*other)>q.r*1.16)hurt(q.part?22:17,'echo sweep');
+   tone(132,.19,{type:'triangle',end:58,vol:.105});return;
+ }
+ q.sweep=null;q.beat=echoStages[q.part].delay;
+}
+function tickEcho(d){
+ const q=echoStory,oldW=worldW,oldH=worldH,e=tickTimers(d);
+ if(oldW!==fieldW||oldH!==fieldH){
+   x*=fieldW/oldW;y*=fieldH/oldH;worldW=fieldW;worldH=fieldH;camX=camY=0;
+   q.sweep=null;q.beat=2;bad=[];afterImages=[];impacts=[];inv=Math.max(inv,.55);
+ }
+ q.age+=d;echoMusic(q);const len=fly(d);flightPrep(d,len);echoPlace();
+ q.tail.push({x:x/worldW,y:y/worldH});if(q.tail.length>39)q.tail.shift();
+ if(q.ghost){
+   q.ghost.t+=d;if(q.ghost.t>=q.ghost.life)q.ghost=null;
+ }
+ q.hold=q.ghost&&q.ghost.t>=.43&&echoInside(x,y,q.b)?q.hold+d:0;
+ if(q.hold>=.50){
+   q.n++;q.hold=0;q.ghost=null;q.sweep=null;q.ready=q.age;q.beat=1.9;
+   cd[2]=0;shield=Math.min(30,shield+8);inv=Math.max(inv,.6);
+   burst(q.b.x,q.b.y,'#ffce83',24);echoNotes([440,587,698,880]);shake=6;
+   if(q.n>=echoStages[q.part].count){echoEnd(true);return;}
+   echoPlace();signal('接通！月台已鎖定下一個接點。',1.8);
+ }
+ echoHazard(q,e);if(mode!=='run')return;
+ endTick(d,e);
+}
+function echoEnd(win){
+ const q=echoStory;if(mode!=='run'||q.end)return;q.end=true;
+ const a=echoRecord(),time=q.age.toFixed(1);
+ if(win){a.rail=true;if(q.part){a.done=true;a.best=Math.min(a.best||q.age,q.age);}keepObject(echoKey,a);}
+ transition('end');
+ panel('殘影回聲 · '+echoStages[q.part].name,
+ win?(q.part?'往回聲的那一側':'雙人閘已開'):'廣播中斷',
+ win?(q.part?'「上一秒的我留在月台。這一秒的我，接她回家。」':'「驗票機真的認了兩張票。好，去追那台車吧。」')+'<br>'+time+' 秒 · 剩餘 '+Math.ceil(hp)+' HP · '+echoRecordLabel()
+    :echoHelp+'<br>這次接通 '+q.n+'/'+echoStages[q.part].count+'；重試從這一段開始。',
+ (win&&!q.part?btn('追上列車・第二段','startEchoStory(1)'):'')+btn('重玩本段','restart()')+btn('返回主選單','goMain()'));
+}
+function echoStatus(){
+ const q=echoStory,h=q.sweep,base='接點 '+q.n+'/'+echoStages[q.part].count;
+ if(h&&!h.fire&&h.left<.9)return {kind:'warn',tag:'掃線 '+h.left.toFixed(1)+'s',line:'橫移避開紅帶，或進青色缺口。'};
+ if(q.ghost)return {kind:'skill',tag:'殘影 '+(q.ghost.life-q.ghost.t).toFixed(1)+'s',line:q.hold>0?'正在接通 '+Math.round(Math.min(1,q.hold/.50)*100)+'%':'趁殘影還在，飛去金圈停半秒。'};
+ return {kind:'notice',tag:base,line:echoInside(x,y,q.a)?'現在按技能，留下殘影。':'先到青圈，再按技能。'};
+}
+function echoSky(){
+ const q=echoStory,grad=g.createLinearGradient(0,0,0,540);
+ grad.addColorStop(0,'#070d23');grad.addColorStop(.68,q.part?'#181b3e':'#122b40');grad.addColorStop(1,q.part?'#493051':'#255268');
+ rect(0,0,1000,540,grad);
+ for(let i=1;i<=55;i++)dot((73*i)%1000,(89*i)%423,i%7===0?1.9:1,i%7===0?'#e7c2ff9b':'#acc9ea38');
+ const moon=g.createLinearGradient(700,55,775,243);
+ moon.addColorStop(0,'#fafaef');moon.addColorStop(1,'#ae89cd55');dot(755,141,76,moon);dot(783,113,68,q.part?'#111831':'#102138');
+ for(let i=0;i<14;i++){
+   const bx=i*79,bt=245+((i*137)%79);
+   poly(i%2?'#132036':'#192640',bx,540,bx,bt,bx+22,bt-23,bx+39,bt-23,bx+51,bt,bx+61,bt,bx+61,540);
+   for(let j=0;j<5;j++)if((i+j)%3!==0)rect(bx+15,bt+25+j*18,13,2,q.part?'#af95d060':'#7397c973');
+ }
+ g.save();g.strokeStyle='#8db8e22f';g.lineWidth=2;
+ for(const base of [360,390,432]){g.beginPath();g.moveTo(0,base);g.quadraticCurveTo(515,base-160,1000,base+49);g.stroke()}
+ g.restore();
+}
+function echoArena(){
+ const q=echoStory;if(q.end)return;const h=q.sweep,r=q.r;
+ if(h){
+  const dim=h.axis?worldH:worldW,other=h.axis?worldW:worldH,pos=h.c*dim,gap=h.gap*other,pad=r*1.16;
+  const band=(a,b,color)=>{if(b>a){if(h.axis)rect(a,pos-r*.91,b-a,r*1.82,color);else rect(pos-r*.91,a,r*1.82,b-a,color);}};
+  band(0,gap-pad,h.fire?'#f865a0bc':'#531b45b9');band(gap+pad,other,h.fire?'#f865a0bc':'#531b45b9');band(gap-pad,gap+pad,'#45ffd627');
+  g.save();g.setLineDash([8,6]);g.lineWidth=3;g.strokeStyle='#ff83a9bb';g.beginPath();
+  if(h.axis){g.moveTo(0,pos);g.lineTo(gap-pad,pos);g.moveTo(gap+pad,pos);g.lineTo(worldW,pos)}
+  else{g.moveTo(pos,0);g.lineTo(pos,gap-pad);g.moveTo(pos,gap+pad);g.lineTo(pos,worldH)}g.stroke();g.restore();
+ }
+ if(q.part){
+  const p=echoPositions[2+q.n],portrait=worldH>worldW;
+  const sx=(portrait?.098:.047)*worldW,sy=(portrait?.034:.15)*worldH;
+  for(const a of [-8,8])chordLine(p[2]*worldW-sx+a,p[3]*worldH-sy,p[2]*worldW+sx+a,p[3]*worldH+sy,'#d19ab591',3);
+  g.save();g.translate(q.b.x,q.b.y);g.rotate(Math.atan2(sy,sx));
+  poly('#492e52',-r*1.9,-r*.57,r*1.51,-r*.57,r*1.85,0,r*1.51,r*.57,-r*1.9,r*.57);
+  for(const j of [-1,1]){rect(j*r*1.18-r*.22,-r*.35,r*.46,r*.70,'#ab779f');rect(j*r*1.59-2,-r*.24,4,r*.48,'#f4af77');}
+  g.restore();
+ }
+ for(const [node,c,ink,tag] of [[q.a,'#80f4ff','#0c3450','留影'],[q.b,'#ffcd88','#452e3d','接通']]){
+   dot(node.x,node.y,r,ink);g.save();g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.arc(node.x,node.y,r-2,-Math.PI/2,tau-Math.PI/2);g.stroke();
+   g.globalAlpha=.44;g.lineWidth=2;g.setLineDash([4,8]);g.beginPath();g.arc(node.x,node.y,r+8,0,tau);g.stroke();g.restore();
+   label(tag,node.x-19,node.y+6,c,18);
+ }
+ if(q.ghost){
+   const a=q.ghost,old=a.tail[Math.floor(clamp(a.t/.43,0,1)*(a.tail.length-1))]||a;
+   const gx=(a.t>=.43?a.x:old.x)*worldW,gy=(a.t>=.43?a.y:old.y)*worldH;
+   g.save();g.globalAlpha=reduceMotion()?.52:.52+.14*cos(a.t*9);dot(gx,gy,23,'#b3f5ff');
+   poly('#def7ff',gx-30,gy,gx+9,gy-22,gx+26,gy,gx+9,gy+22);dot(gx,gy,7,'#7d64df');g.restore();
+ }
+ if(q.hold>0){g.save();g.strokeStyle='#fffece';g.lineWidth=7;g.beginPath();g.arc(q.b.x,q.b.y,r+6,-Math.PI/2,-Math.PI/2+tau*Math.min(1,q.hold/.50));g.stroke();g.restore();}
+}
+
 let rookie=null;
 function startRookie(){
  const previous=rookie?.previous??id;
@@ -6137,6 +6312,7 @@ function openRouteSelect(){
  $('routeStack').innerHTML=
   route('風暴遠征 · 五關','大戰場、新彈幕和首領機制。分開儲存，一命與接關可選擇登上風暴專屬公開榜。',cp?'重開風暴遠征':'開始風暴遠征','routeStorm()')+
   route('06 加開航線 · 極夜燈塔',polarHelp+'<br>'+polarRecordLabel(),'直飛第六關','startPolar()')+
+  route('駕駛支線 · Gemini','雙人閘與移動月台：利用殘影同時接通兩個地方。<br>'+echoRecordLabel(),'開啟殘影回聲','openEchoStory()')+
   route('異頻改造 · 20 種','開局選一張，四次關間三選一，整局可重抽兩次。獨立存點，不登榜。',spRead()?'繼續或重開異頻':'開始異頻改造','openSpectrum()')+
   route('新手試飛 · 45 秒','跟著 Claude 飛進金環、衝刺穿牆、清彈轉盾。無傷練習，不改存點。','開始試飛','startRookie()')+
   route('原版遠征 · v30','沿用原規則及舊存檔；通關可自願登公開榜。',classic?'繼續原版 · 第 '+(classic.z+1)+' 關':'進入原版遠征','routeClassic()')+
@@ -6202,7 +6378,7 @@ function transition(next){
 }
 const actions=Object.freeze({
  openSpectrum,spNew,spContinue,spReroll,spLaunch,
- startPolar,startRookie,railBrief,startRail,openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
+ openEchoStory,startEchoStory,startPolar,startRookie,railBrief,startRail,openHexDrill:()=>{$('drillDialog').close();startRehearsal()},openDrills,chooseDrillBoss,chooseDrillPhase,chooseDrift,startDrill,closeDrills:()=>$('drillDialog').close(),practiceFromFail:()=>{if(mode==='end'){drillZone=z;drillRound=1;drillChooser()}},
  pilotRetry,retryWith,start,startRehearsal,startMirrorPractice,startExpeditionPractice,startDeepPractice,
  dossier,showFieldGuide,guideAudio,guideTouch,openBattleBuffs,openRankBoard,openStormRankBoard,refreshRankBoard,submitRank,removeRank,
  guideClassic:()=>{$('fieldGuide').close();if(mode==='title'){oldModes=true;home();}},
@@ -6237,6 +6413,7 @@ document.addEventListener('click',event=>{
 // main
 // The simulation is DOM-free except transitions to modal menus. Time scaling applies only to hostile entities.
 function update(d){
+ if(echoStory)return tickEcho(d);
  if(polar){polarMusic(polar.p,polar.left<1.28||polar.pulse>0);return tickPolar(d);}
  if(rookie)return tickRookie(d);
  const enemyTime=tickTimers(d);
